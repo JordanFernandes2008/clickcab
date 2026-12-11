@@ -167,26 +167,23 @@ function injectStyles() {
   if (stylesInjected) return;
   stylesInjected = true;
   const css = document.createElement("style");
+  /* Only the honeypot is styled here, so it stays hidden even on a page
+     that forgot css/cc.css. The reference ticket is styled in cc.css. */
   css.textContent = [
     ".cc-hp{position:absolute!important;left:-9999px!important;top:auto!important;",
-    "width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;}",
-    ".cc-ref{margin-top:0.9rem;border-radius:10px;padding:0.85rem 1rem;",
-    "background:#f2f8f4;border:1px solid #cfe6d8;color:#1c5334;",
-    "font-family:'Inter',system-ui,sans-serif;font-size:0.82rem;line-height:1.55;",
-    "opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease;}",
-    ".cc-ref.in{opacity:1;transform:none;}",
-    ".cc-ref.warn{background:#fff8ec;border-color:#f0d9ad;color:#7a5312;}",
-    ".cc-ref strong{display:block;font-size:1.05rem;letter-spacing:0.06em;margin:0.15rem 0 0.3rem;}",
-    ".cc-ref .cc-ref-sub{display:block;font-size:0.74rem;opacity:0.85;}",
-    "@media (max-width:767px){.cc-ref{font-size:13px;}.cc-ref .cc-ref-sub{font-size:13px;}}"
+    "width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;}"
   ].join("");
   document.head.appendChild(css);
 }
 
 /* `saved` is null while the write is still in flight, then true or false. */
-function showRef(host, ref, saved) {
+/* `waUrl`, when given, adds a "WhatsApp didn't open?" link to the ticket, for
+   the rare browser that blocks the new tab. */
+const BOX = "[data-cc-form], .booking-widget, .cc-box, .tour-form, .tm-right";
+
+function showRef(host, ref, saved, waUrl) {
   injectStyles();
-  const box = host && (host.closest(".booking-widget, .cc-box, .tour-form, .tm-right") || host);
+  const box = host && (host.closest(BOX) || host);
   if (!box) return null;
 
   let el = box.querySelector(".cc-ref");
@@ -206,6 +203,17 @@ function showRef(host, ref, saved) {
     "Your booking reference<strong></strong><span class=\"cc-ref-sub\"></span>";
   el.querySelector("strong").textContent = ref;
   el.querySelector(".cc-ref-sub").textContent = tail;
+  if (waUrl) el.dataset.wa = waUrl;
+  if (el.dataset.wa) {
+    const a = document.createElement("a");
+    a.className = "cc-ref-wa";
+    a.href = el.dataset.wa;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "WhatsApp didn\u2019t open? Tap here";
+    el.appendChild(a);
+  }
+  el.setAttribute("role", "status");
   return el;
 }
 
@@ -231,12 +239,11 @@ function send(opts) {
   /* --- open WhatsApp first, and unconditionally -------------------
      Everything after this point can fail without costing the lead. */
   let waOpened = false;
+  let waUrl = "";
   try {
     const text = opts.message(ref);
-    window.open(
-      "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text),
-      "_blank"
-    );
+    waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
+    window.open(waUrl, "_blank");
     waOpened = true;
   } catch (e) {
     console.error("WhatsApp handoff failed:", e);
@@ -246,11 +253,11 @@ function send(opts) {
      A filled honeypot or an impossibly fast submit skips the database
      write only. A real person who somehow beat the timer still gets
      their WhatsApp message through. */
-  const hp = host.closest && host.closest(".booking-widget, .cc-box, .tour-form, .tm-right");
+  const hp = host.closest && host.closest(BOX);
   const trap = hp && hp.querySelector(".cc-hp");
   const tooFast = (Date.now() - loadedAt) < MIN_FILL_MS;
   if ((trap && trap.value) || tooFast) {
-    if (waOpened) showRef(host, ref, null);
+    if (waOpened) showRef(host, ref, null, waUrl);
     return ref;
   }
 
@@ -272,7 +279,7 @@ function send(opts) {
     }
   });
 
-  const panel = showRef(host, ref, null);
+  const panel = showRef(host, ref, null, waUrl);
 
   addDoc(collection(db, "bookings"), doc)
     .then(function () { if (panel) showRef(host, ref, true); })

@@ -1,1563 +1,333 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Outstation Cabs from Mumbai — One Way &amp; Round Trip | Click Cabs</title>
-  <meta name="theme-color" content="#01456c" />
-  <meta name="description" content="Comfortable one-way and round-trip outstation cabs to Pune, Nashik, Goa, Surat and across India. Toll-inclusive options and experienced drivers." />
+  <meta name="description" content="One-way and round-trip outstation cabs from Mumbai to Pune, Nashik, Goa, Surat and across India. Toll-inclusive options, experienced drivers, fare confirmed on WhatsApp." />
   <link rel="canonical" href="https://clickcabs.in/outstation.html" />
+  <meta name="theme-color" content="#01456c" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
   <meta property="og:site_name" content="Click Cabs" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content="Outstation Cabs from Mumbai — One Way &amp; Round Trip | Click Cabs" />
-  <meta property="og:description" content="Comfortable one-way and round-trip outstation cabs to Pune, Nashik, Goa, Surat and across India. Toll-inclusive options and experienced drivers." />
+  <meta property="og:description" content="One-way and round-trip outstation cabs from Mumbai to Pune, Nashik, Goa, Surat and across India. Toll-inclusive options, experienced drivers, fare confirmed on WhatsApp." />
   <meta property="og:url" content="https://clickcabs.in/outstation.html" />
   <meta property="og:image" content="https://clickcabs.in/images/innova.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Outstation Cabs from Mumbai — One Way &amp; Round Trip | Click Cabs" />
-  <meta name="twitter:description" content="Comfortable one-way and round-trip outstation cabs to Pune, Nashik, Goa, Surat and across India. Toll-inclusive options and experienced drivers." />
+  <meta name="twitter:description" content="One-way and round-trip outstation cabs from Mumbai to Pune, Nashik, Goa, Surat and across India. Toll-inclusive options, experienced drivers, fare confirmed on WhatsApp." />
   <meta name="twitter:image" content="https://clickcabs.in/images/innova.jpg" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --blue: #01456c;
-      --blue-dark: #012e48;
-      --yellow: #f5a200;
-      --yellow-hover: #d48e00;
-      --white: #ffffff;
-      --offwhite: #f5f5f5;
-      --text: #1a1a1a;
-      --gray: #666;
-      --border: #e0e0e0;
-    }
-
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; background: #fff; color: var(--text); overflow-x: hidden; }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
-      background: var(--blue);
-      height: 56px;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 2rem;
-    }
-    .logo {
-      display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0;
-    }
-    .logo img { height: 34px; width: auto; display: block; }
-    .footer-brand .logo img { height: 46px; }
-
-    .nav-links { display: flex; list-style: none; }
-    .nav-links a {
-      color: #d4e3eb; text-decoration: none; font-size: 0.8rem; font-weight: 500;
-      padding: 0.3rem 0.5rem; transition: color 0.2s;
-    }
-    .nav-links a:hover { color: #fff; }
-    .nav-links a.active { color: var(--yellow); border-bottom: 2px solid var(--yellow); }
-
-    .nav-phone {
-      display: flex; align-items: center; gap: 0.6rem;
-      background: var(--yellow); color: #000;
-      font-size: 0.75rem; font-weight: 700;
-      padding: 0.45rem 1rem; border-radius: 6px; text-decoration: none;
-    }
-    /* ── "Log in" menu. Customers and cab partners get separate doors, the
-       way Uber separates riders from drivers. Staff (admin) log in at their
-       own address and are deliberately not listed here. It is a <details>
-       element, so it opens and works from the keyboard with no JavaScript;
-       js/cc-site.js only adds close-on-outside-click and close-on-Esc. ── */
-    .nav-account { position: relative; margin-right: 0.7rem; }
-    /* An account chip: a pill exactly as tall as the phone button (28px), a
-       yellow avatar disc that echoes it, and a hairline outline so it stays
-       clearly the secondary action. Open, it turns white to join the menu. */
-    .nav-account-btn {
-      list-style: none; cursor: pointer; user-select: none; box-sizing: border-box;
-      display: flex; align-items: center; gap: 0.5rem;
-      height: 28px; padding: 0 0.75rem 0 2px; border-radius: 999px;
-      color: #fff; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap;
-      border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.06);
-      transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
-    }
-    .nav-account-btn::-webkit-details-marker { display: none; }
-    .nav-account-avatar {
-      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--yellow, #f5a200); color: var(--blue, #01456c); font-size: 0.62rem;
-    }
-    .nav-account-btn:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.55); }
-    .nav-account[open] .nav-account-btn {
-      background: #fff; border-color: #fff; color: var(--blue, #01456c);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
-    }
-    .nav-account-btn:focus-visible { outline: 2px solid var(--yellow, #f5a200); outline-offset: 3px; }
-    .nav-account-caret { font-size: 0.56rem; opacity: 0.7; transition: transform 0.2s; }
-    .nav-account[open] .nav-account-caret { transform: rotate(180deg); opacity: 1; }
-    /* the menu grows out of the chip: a small pointer and a short slide-in */
-    .nav-account-menu::before {
-      content: ''; position: absolute; top: -5px; right: 16px; width: 11px; height: 11px;
-      background: #fff; transform: rotate(45deg); border-radius: 2px;
-    }
-    .nav-account[open] .nav-account-menu { animation: ccAcctIn 0.18s ease-out; }
-    @keyframes ccAcctIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) {
-      .nav-account[open] .nav-account-menu { animation: none; }
-      .nav-account-btn, .nav-account-caret { transition: none; }
-    }
-    .nav-account-menu {
-      position: absolute; right: 0; top: calc(100% + 10px); width: 300px; z-index: 1001;
-      background: #fff; border-radius: 12px; padding: 0.6rem;
-      box-shadow: 0 18px 48px rgba(1,30,50,0.28);
-    }
-    .nav-acct-head { font-size: 0.66rem; font-weight: 700; color: #8a97a3; text-transform: uppercase; letter-spacing: 0.08em; margin: 0.35rem 0.6rem 0.4rem; }
-    .nav-acct-role { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.6rem; border-radius: 9px; text-decoration: none; color: var(--text, #1a1a1a); }
-    .nav-acct-role:hover, .nav-acct-role:focus-visible { background: var(--offwhite, #f5f5f5); outline: none; }
-    .nav-acct-icon { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #e8f1f8; color: var(--blue, #01456c); font-size: 0.95rem; }
-    .nav-acct-icon--partner { background: #fff6e0; color: #b87800; }
-    .nav-acct-text { display: flex; flex-direction: column; line-height: 1.3; }
-    .nav-acct-text strong { font-size: 0.86rem; font-weight: 700; }
-    .nav-acct-text small { font-size: 0.74rem; color: var(--gray, #666); }
-    .nav-acct-new { border-top: 1px solid var(--border, #e0e0e0); margin-top: 0.4rem; padding: 0.7rem 0.6rem 0.35rem; font-size: 0.74rem; color: var(--gray, #666); line-height: 1.6; }
-    .nav-acct-new a { color: var(--blue, #01456c); font-weight: 700; text-decoration: none; }
-    .nav-acct-newlabel { display: block; margin-bottom: 0.1rem; }
-    .nav-acct-new a:hover { text-decoration: underline; }
-    .mobile-menu-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--yellow, #f5a200); margin-top: 0.8rem; padding-top: 0.9rem; border-top: 1px solid rgba(255,255,255,0.15); }
-
-    /* ── HERO ── */
-    .hero {
-      padding-top: 56px;
-      background: url('images/innova.jpg') center/cover no-repeat;
-      position: relative; overflow: hidden;
-      min-height: 520px;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.25) 100%);
-      pointer-events: none; z-index: 1;
-    }
-
-    .hero-inner {
-      max-width: 1200px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr;
-      min-height: 460px;
-      position: relative; z-index: 2;
-    }
-
-    .hero-left {
-      display: flex; flex-direction: column; justify-content: center;
-      padding: 3rem 2rem 2rem 2.5rem;
-      position: relative; z-index: 2;
-      max-width: 560px;
-    }
-
-    .hero-label {
-      color: var(--yellow); font-size: 0.7rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1rem;
-    }
-    .hero-h1 {
-      font-size: clamp(1.8rem, 2.8vw, 2.6rem);
-      font-weight: 900; color: #fff;
-      line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 0.2rem;
-    }
-    .hero-h1 .yellow { color: var(--yellow); display: block; }
-    .hero-p { font-size: 0.82rem; color: #ddd; line-height: 1.7; margin-top: 0.9rem; max-width: 400px; }
-
-    /* ── BOOKING BAR ── */
-    .booking-bar-wrap {
-      background: linear-gradient(to bottom, rgba(0,0,0,0.0) 0%, #fff 0%);
-      padding: 0 2rem;
-      margin-top: -1px;
-    }
-
-    .booking-bar {
-      max-width: 1200px; margin: 0 auto;
-      background: #fff; border-radius: 12px;
-      box-shadow: 0 6px 32px rgba(0,0,0,0.14);
-      padding: 1.2rem 1.5rem;
-      display: flex; align-items: center; gap: 1rem;
-      position: relative; z-index: 10;
-      margin-top: -40px;
-    }
-
-    .trip-tabs { display: flex; gap: 0.5rem; flex-shrink: 0; }
-    .trip-tab {
-      padding: 0.38rem 1rem;
-      border: 2px solid #ddd; border-radius: 100px;
-      background: transparent;
-      font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 600;
-      color: #555; cursor: pointer; transition: all 0.2s;
-    }
-    .trip-tab.active { background: var(--yellow); border-color: var(--yellow); color: #000; }
-
-    .divider-v { width: 1px; height: 36px; background: #e0e0e0; flex-shrink: 0; }
-
-    /* Uber/Rapido style trigger pill */
-    .ride-pill {
-      flex: 1; display: flex; align-items: center; gap: 0.9rem;
-      background: var(--offwhite); border: 1.5px solid var(--border);
-      border-radius: 100px; padding: 0.7rem 1.3rem; cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .ride-pill:hover { border-color: var(--blue); background: #eef4f7; }
-    .ride-pill-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; }
-    .ride-pill-text { flex: 1; text-align: left; }
-    .ride-pill-main { font-size: 0.84rem; font-weight: 700; color: var(--text); }
-    .ride-pill-sub { font-size: 0.7rem; color: var(--gray); margin-top: 0.1rem; }
-    .ride-pill-chevron { color: var(--gray); font-size: 0.8rem; }
-
-    /* Modal */
-    .ride-modal-overlay {
-      position: fixed; inset: 0; background: rgba(1,14,22,0.55);
-      display: none; align-items: center; justify-content: center;
-      z-index: 2000; padding: 1rem;
-    }
-    .ride-modal-overlay.open { display: flex; }
-    .ride-modal {
-      background: #fff; border-radius: 18px; width: 100%; max-width: 420px;
-      padding: 1.6rem 1.5rem 1.4rem; box-shadow: 0 30px 80px rgba(0,0,0,0.35);
-      position: relative;
-    }
-    .ride-modal-close {
-      position: absolute; top: 1rem; right: 1rem; width: 32px; height: 32px;
-      border-radius: 50%; background: var(--offwhite); border: none;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-      color: var(--text); font-size: 0.9rem;
-    }
-    .ride-modal h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 1.2rem; color: var(--blue); }
-    .ride-input-group { position: relative; margin-bottom: 0.9rem; }
-    .ride-line { position: absolute; left: 17px; top: 36px; bottom: 36px; width: 2px; background: var(--border); z-index: 0; }
-    .ride-row { display: flex; align-items: center; gap: 0.7rem; background: var(--offwhite); border: 1.5px solid var(--border); border-radius: 10px; padding: 0.75rem 0.9rem; position: relative; z-index: 1; margin-bottom: 0.6rem; }
-    .ride-row:focus-within { border-color: var(--blue); background: #fff; }
-    .ride-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
-    .ride-dot.pickup { background: var(--blue); }
-    .ride-dot.drop { background: #c62828; }
-    .ride-row input { border: none; outline: none; background: transparent; font-family: 'Inter', sans-serif; font-size: 0.85rem; width: 100%; color: var(--text); }
-    .ride-row input::placeholder { color: #999; }
-    .ride-datetime { display: flex; gap: 0.6rem; margin-top: 0.9rem; }
-    .ride-dt-field { flex: 1; background: var(--offwhite); border: 1.5px solid var(--border); border-radius: 10px; padding: 0.65rem 0.8rem; }
-    .ride-dt-field label { display: block; font-size: 0.62rem; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.25rem; }
-    .ride-dt-field input { border: none; outline: none; background: transparent; font-family: 'Inter', sans-serif; font-size: 0.8rem; width: 100%; color: var(--text); }
-    .ride-confirm-btn {
-      width: 100%; margin-top: 1.2rem; background: var(--yellow); color: #000; border: none;
-      border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 800;
-      padding: 0.85rem; cursor: pointer; transition: background 0.2s;
-    }
-    .ride-confirm-btn:hover { background: var(--yellow-hover); }
-
-    .search-btn {
-      background: var(--yellow); color: #000; border: none; border-radius: 8px;
-      font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 800;
-      padding: 0.75rem 1.6rem; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .search-btn:hover { background: var(--yellow-hover); transform: translateY(-1px); }
-
-    /* ── SECTIONS ── */
-    .section { padding: 4.5rem 2rem; }
-    .section-inner { max-width: 1200px; margin: 0 auto; }
-    .sec-head { text-align: center; margin-bottom: 2.8rem; }
-    .sec-head h2 { font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 900; letter-spacing: -0.02em; color: var(--text); }
-    .sec-line { width: 44px; height: 3px; background: var(--yellow); border-radius: 2px; margin: 0.6rem auto 0; }
-
-    /* ── WHY CHOOSE ── */
-    .why-section { background: #fff; padding-top: 5rem; }
-    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-    .why-card {
-      text-align: center; padding: 2rem 1.2rem;
-      border: 1.5px solid var(--border); border-radius: 12px;
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-    }
-    .why-card:hover { border-color: var(--yellow); box-shadow: 0 6px 24px rgba(245,162,0,0.1); transform: translateY(-3px); }
-    .why-icon-wrap {
-      width: 62px; height: 62px; border-radius: 50%;
-      background: #eaf2f6; border: 1.5px solid rgba(1,69,108,0.25);
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 1.1rem; font-size: 1.4rem; color: var(--blue);
-    }
-    .why-card h3 { font-size: 0.88rem; font-weight: 700; margin-bottom: 0.45rem; }
-    .why-card p { font-size: 0.76rem; color: var(--gray); line-height: 1.65; }
-
-    /* ── ROUTES ── */
-    .routes-section { background: var(--offwhite); }
-    .routes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
-    .route-card {
-      background: #fff; border-radius: 12px;
-      border: 1.5px solid var(--border); overflow: hidden;
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; cursor: pointer;
-    }
-    .route-card:hover { border-color: var(--yellow); box-shadow: 0 6px 24px rgba(245,162,0,0.1); transform: translateY(-3px); }
-    .route-img { width: 100%; height: 120px; object-fit: cover; display: block; }
-    .route-body { padding: 0.9rem 1rem; }
-    .route-name { font-size: 0.88rem; font-weight: 700; display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.5rem; }
-    .route-name i { color: var(--yellow); font-size: 0.7rem; }
-    .route-meta { display: flex; gap: 0.8rem; font-size: 0.7rem; color: var(--gray); margin-bottom: 0.75rem; }
-    .route-meta span { display: flex; align-items: center; gap: 0.3rem; }
-    .route-meta i { color: var(--yellow); font-size: 0.65rem; }
-    .route-footer { display: flex; align-items: center; justify-content: center; border-top: 1px solid var(--border); padding-top: 0.7rem; }
-    .route-price { font-size: 0.95rem; font-weight: 800; color: var(--blue); }
-    .route-price-lbl { font-size: 0.62rem; color: var(--gray); }
-    .btn-sm {
-      background: var(--yellow); color: #000; border: none;
-      font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 700;
-      padding: 0.3rem 0.7rem; border-radius: 5px; cursor: pointer; transition: background 0.2s;
-    }
-    .btn-sm:hover { background: var(--yellow-hover); }
-
-    /* ── FLEET ── */
-    .fleet-section { background: #fff; }
-    .fleet-grid {
-      display: grid; gap: 1.1rem;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    }
-    .fleet-card {
-      border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden;
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-    }
-    .fleet-card:hover { border-color: var(--yellow); box-shadow: 0 6px 24px rgba(245,162,0,0.1); transform: translateY(-3px); }
-    .fleet-img-box {
-      background: #fff; border-bottom: 1px solid var(--border);
-      height: 150px; position: relative;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-    }
-    .fleet-car {
-      width: 100%; height: 100%; object-fit: contain;
-      padding: 0.5rem 0.7rem; position: relative; z-index: 1;
-    }
-    .fleet-body { padding: 1.2rem 1.3rem; }
-    .fleet-tag { font-size: 0.62rem; font-weight: 700; color: var(--yellow); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.2rem; }
-    .fleet-name { font-size: 1rem; font-weight: 800; margin-bottom: 0.8rem; }
-    .fleet-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
-    .chip { background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 4px; padding: 0.16rem 0.42rem; font-size: 0.68rem; color: #444; }
-    .fleet-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 0.85rem; }
-    .fleet-price { font-size: 1rem; font-weight: 900; color: var(--yellow); }
-    .fleet-price-lbl { font-size: 0.62rem; color: var(--gray); }
-
-    /* ── APP STRIP ── */
-    .app-strip { background: var(--blue-dark); padding: 1.5rem 2rem; }
-    .app-strip-inner {
-      max-width: 1200px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 2rem;
-    }
-    .app-number { font-size: 1.4rem; font-weight: 900; color: #fff; line-height: 1; }
-    .app-number small { display: block; font-size: 0.65rem; font-weight: 400; color: #aaa; margin-bottom: 0.2rem; }
-    .app-url { font-size: 0.7rem; color: #888; margin-top: 0.2rem; }
-    .app-center h4 { color: var(--yellow); font-size: 0.82rem; font-weight: 700; margin-bottom: 0.3rem; }
-    .app-center p { font-size: 0.72rem; color: #aaa; margin-bottom: 0.7rem; }
-    .app-badges { display: flex; gap: 0.6rem; }
-    .app-badge {
-      background: #222; border: 1px solid #333; border-radius: 6px;
-      padding: 0.35rem 0.8rem; display: flex; align-items: center; gap: 0.4rem;
-      font-size: 0.7rem; color: #ccc; text-decoration: none;
-    }
-    .app-badge i { font-size: 1rem; color: #fff; }
-    .app-right img { height: 80px; object-fit: contain; }
-    .app-right img.app-logo { width: auto; max-width: 100%; }
-
-    /* ── FOOTER ── */
-    footer { background: var(--blue-dark); border-top: 1px solid rgba(255,255,255,0.08); padding: 3rem 2rem 1.5rem; }
-    .footer-grid {
-      max-width: 1200px; margin: 0 auto;
-      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem;
-    }
-    .footer-brand p { font-size: 0.78rem; color: #fff; margin-top: 0.85rem; line-height: 1.75; max-width: 230px; }
-    .footer-col h4 { font-size: 0.68rem; font-weight: 700; color: var(--yellow); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.9rem; }
-    .footer-col ul { list-style: none; }
-    .footer-col li { margin-bottom: 0.45rem; }
-    .footer-col a { color: #fff; text-decoration: none; font-size: 0.78rem; transition: color 0.2s; }
-    .footer-col a:hover { color: var(--yellow); }
-    .footer-bottom {
-      max-width: 1200px; margin: 0 auto;
-      border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.3rem;
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 0.72rem; color: #fff;
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 960px) {
-      .why-grid { grid-template-columns: repeat(2, 1fr); }
-      .routes-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      .nav-links { display: none; }
-      .booking-bar { flex-direction: column; align-items: stretch; }
-      .booking-bar { flex-wrap: wrap; }
-      .ride-pill { flex-basis: 100%; order: 1; }
-      .search-btn { flex-basis: 100%; order: 2; }
-      .app-strip-inner { flex-direction: column; text-align: center; }
-      .app-badges { justify-content: center; }
-    }
-    @media (max-width: 520px) {
-      .why-grid, .routes-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ---- Address search panel (Uber / Rapido style) ---- */
-    .cc-search-panel {
-      position: absolute; z-index: 100000; display: none;
-      background: #fff; border-radius: 12px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.22);
-      overflow: hidden auto; max-height: 320px;
-      font-family: 'Inter', sans-serif;
-      border: 1px solid #ececec;
-    }
-    .cc-search-row {
-      display: flex; align-items: flex-start; gap: 0.7rem;
-      padding: 0.65rem 0.9rem; cursor: pointer;
-      border-top: 1px solid #f4f4f4;
-    }
-    .cc-search-row:first-child { border-top: none; }
-    .cc-search-row:hover, .cc-search-row.on { background: #f6f8fa; }
-    .cc-search-ico {
-      width: 30px; height: 30px; border-radius: 50%;
-      background: #f1f3f5; color: #666;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; flex-shrink: 0; margin-top: 1px;
-    }
-    .cc-search-current .cc-search-ico { background: #e7f0f6; }
-    .cc-search-current .cc-search-main { color: #01456c; font-weight: 700; }
-    .cc-search-txt { min-width: 0; flex: 1; }
-    .cc-search-main {
-      font-size: 0.84rem; color: #1a1a1a; font-weight: 600;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .cc-search-sub {
-      font-size: 0.72rem; color: #8a8a8a; margin-top: 1px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .cc-search-head {
-      font-size: 0.62rem; font-weight: 800; color: #aaa;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      padding: 0.6rem 0.9rem 0.3rem; background: #fafafa;
-    }
-    .cc-search-note {
-      padding: 0.65rem 0.9rem; font-size: 0.76rem; color: #999;
-    }
-
-
-    /* ---- inline notice (instead of browser alert popups) ---- */
-    .cc-notice {
-      display: flex; align-items: center; gap: 0.5rem;
-      margin-top: 0.85rem; padding: 0.65rem 0.85rem;
-      background: #fff4f4; border: 1px solid #f3c9c9; border-radius: 8px;
-      color: #b3261e; font-size: 0.8rem; font-weight: 600;
-      font-family: 'Inter', sans-serif;
-      opacity: 0; transform: translateY(-4px);
-      transition: opacity .25s ease, transform .25s ease;
-    }
-    .cc-notice.in { opacity: 1; transform: translateY(0); }
-    .cc-notice i { font-size: 0.85rem; flex-shrink: 0; }
-    .cc-invalid {
-      outline: none !important;
-      box-shadow: 0 0 0 2px rgba(179,38,30,0.35) !important;
-      border-radius: 6px;
-    }
-
-  </style>
-<style>
-
-
-  /* ---- Booking box (real, feeds the form below - no popup) ---- */
-  .cc-box-wrap { padding: 0 2rem; }
-  .cc-box {
-    max-width: 1180px; margin: -40px auto 0; position: relative; z-index: 10;
-    background: #fff; border-radius: 14px; padding: 1.1rem 1.3rem;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.18);
-    display: flex; align-items: flex-end; gap: 0.9rem; flex-wrap: wrap;
-  }
-  .cc-field { flex: 1; min-width: 170px; display: flex; flex-direction: column; gap: 0.3rem; }
-  .cc-field label {
-    font-size: 0.6rem; font-weight: 700; color: #999;
-    text-transform: uppercase; letter-spacing: 0.08em;
-  }
-  .cc-input {
-    display: flex; align-items: center; gap: 0.5rem;
-    border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 0.6rem 0.8rem;
-  }
-  .cc-input:focus-within { border-color: #01456c; }
-  .cc-input i { color: #bbb; font-size: 0.8rem; flex-shrink: 0; }
-  .cc-input input, .cc-input select {
-    border: none; outline: none; flex: 1; background: transparent;
-    font-family: 'Inter', sans-serif; font-size: 0.83rem; color: #333; min-width: 0;
-  }
-  .cc-input select { cursor: pointer; }
-  .cc-opt { text-transform: none; letter-spacing: 0; font-weight: 500; color: #bbb; }
-  .cc-go {
-    background: #f5a200; color: #000; border: none; border-radius: 8px;
-    font-family: 'Inter', sans-serif; font-size: 0.87rem; font-weight: 800;
-    padding: 0.78rem 1.7rem; cursor: pointer; white-space: nowrap;
-    display: flex; align-items: center; gap: 0.5rem;
-  }
-  .cc-go:hover { background: #d48e00; }
-  @media (max-width: 860px) {
-    .cc-box { margin: 1rem auto 0; flex-direction: column; align-items: stretch; }
-    .cc-go { justify-content: center; }
-  }
-
-  /* ---- Inline booking form ---- */
-
-  .booking-modal-overlay {
-    display: none;
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: 9999;
-    align-items: flex-start; justify-content: center;
-    padding-top: 90px;
-    box-sizing: border-box;
-  }
-  .booking-modal-overlay.open { display: flex; }
-  .booking-modal {
-    position: relative;
-    width: 100%; max-width: 1020px;
-    margin: 0 2vw;
-    height: 480px;
-    background: #fff;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-  }
-  .booking-modal iframe {
-    width: 100%; height: 100%;
-    border: none; display: block;
-  }
-  .booking-modal-close {
-    position: absolute; top: 10px; right: 14px;
-    z-index: 2;
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    border: none;
-    background: #fff;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-    font-size: 1.4rem; line-height: 1;
-    color: #333;
-    cursor: pointer;
-  }
-  body.modal-open { overflow: hidden; }
-  @media (max-width: 700px) {
-    .booking-modal { max-width: 100%; height: 100vh; border-radius: 0; }
-  }
-
-    /* ── MOBILE NAV ── */
-    .nav-hamburger {
-      display: none; flex-direction: column; gap: 4px; cursor: pointer;
-      padding: 4px; background: none; border: none;
-    }
-    .nav-hamburger span { display: block; width: 22px; height: 2px; background: #fff; border-radius: 2px; }
-    .mobile-menu {
-      display: none; position: fixed; top: 56px; left: 0; right: 0; z-index: 998;
-      background: var(--blue-dark); padding: 1rem 2rem; flex-direction: column; gap: 0.2rem;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 0.65rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .mobile-menu a:last-child { border-bottom: none; }
-    .mobile-menu a:hover { color: var(--yellow); }
-    .mobile-menu a.active { color: var(--yellow); }
-    @media (max-width: 960px) {
-      .nav-hamburger { display: flex; }
-    }
-
-    /* The 9-item nav needs ~1044px; below that it wraps to two lines,
-       so hand over to the mobile menu earlier than the old 960px. */
-    @media (max-width: 1200px) {
-      .nav-links { display: none; }
-      .nav-account { display: none; }
-      .nav-hamburger { display: flex; }
-    }
-
-    /* ── MOBILE TYPE FLOOR ──
-       Most traffic is mobile and the desktop scale bottoms out
-       near 9.6px, which is not readable on a phone. Raises only
-       body/label text below 768px; desktop is untouched, and
-       icons + decorative badges are left alone. */
-    @media (max-width: 767px) {
-      .btn-sm { font-size: 13px; }
-      .cc-field label { font-size: 13px; }
-      .cc-search-head { font-size: 13px; }
-      .cc-search-note { font-size: 13px; }
-      .cc-search-sub { font-size: 13px; }
-      .chip { font-size: 13px; }
-      .fleet-price-lbl { font-size: 13px; }
-      .fleet-tag { font-size: 13px; }
-      .footer-bottom { font-size: 13px; }
-      .footer-brand p { font-size: 13px; }
-      .footer-col a { font-size: 13px; }
-      .footer-col h4 { font-size: 13px; }
-      .hero-label { font-size: 13px; }
-      .nav-phone { font-size: 13px; }
-      .ride-dt-field input { font-size: 13px; }
-      .ride-dt-field label { font-size: 13px; }
-      .ride-pill-sub { font-size: 13px; }
-      .route-meta { font-size: 13px; }
-      .route-price-lbl { font-size: 13px; }
-      .trip-tab { font-size: 13px; }
-      .why-card p { font-size: 13px; }
-    }
-
-    /* App is in development - badges are not links yet. */
-    .app-badge[aria-disabled="true"] { cursor: default; opacity: 0.92; }
-    .app-badge-soon {
-      display: block; font-size: 0.58rem; font-weight: 700; line-height: 1;
-      text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; margin-top: 2px;
-    }
-
-    /* ── BOOKING INPUT TAP TARGETS ──
-       The inputs themselves were only 16-18px tall, so the tappable area on
-       a phone was a thin strip inside a taller padded row. Giving the input
-       its own height makes the whole row tappable. Mobile only. */
-    @media (max-width: 767px) {
-      .cc-input, .wfield-row { padding-top: 0.3rem; padding-bottom: 0.3rem; }
-      .cc-input input, .cc-input select,
-      .wfield-row input, .wfield-row select {
-        min-height: 40px; font-size: 16px;
-      }
-    }
-
-    /* ── APP SECTION TYPE FLOOR ──
-       App section was going to be removed, then kept. Same 13px
-       mobile floor as the rest of the body copy. */
-    @media (max-width: 767px) {
-      .app-badge { font-size: 13px; }
-      .app-center p { font-size: 13px; }
-      .app-number small { font-size: 13px; }
-      .app-url { font-size: 13px; }
-      .app-badge-soon { font-size: 11px; }
-    }
-
-    .app-call-label { font-size: 0.65rem; color: #aaa; margin-bottom: 0.15rem; }
-    @media (max-width: 767px) { .app-call-label { font-size: 13px; } }
-</style>
+  <script>document.documentElement.className += ' js';</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Inter:wght@400..700&amp;display=swap" />
+  <link rel="stylesheet" href="css/cc.css" />
+  <link rel="preload" as="image" href="images/opt/innova.webp" fetchpriority="high" />
+  <script src="js/cc-site.js" defer></script>
+  <script src="js/cc-forms.js" defer></script>
+  <script src="js/cc-places.js" defer></script>
   <script type="module" src="js/cc-booking.js"></script>
-  <link rel="stylesheet" href="css/cc-select.css" />
 </head>
 <body>
-<script src="js/cc-site.js"></script>
-
-<!-- NAV -->
-<nav>
-  <a href="/" class="logo">
-    <img src="images/logo-light.png" alt="Click Cabs - Your City, Your Ride" />
-  </a>
-  <ul class="nav-links">
-    <li><a href="/">Home</a></li>
-    <li><a href="local-rental.html">Local Rental</a></li>
-    <li><a href="airport-transfer.html">Airport Transfer</a></li>
-    <li><a href="outstation.html" class="active">Outstation</a></li>
-    <li><a href="tour-packages.html">Tour Packages</a></li>
-    <li><a href="corporate.html">Corporate</a></li>
-    <li><a href="blog.html">Blog</a></li>
-    <li><a href="news.html">News</a></li>
-    <li><a href="contact-us.html">Contact Us</a></li>
-  </ul>
-  <details class="nav-account">
-    <summary class="nav-account-btn"><span class="nav-account-avatar" aria-hidden="true"><i class="fas fa-user"></i></span><span class="nav-account-label">Log in</span><i class="fas fa-chevron-down nav-account-caret" aria-hidden="true"></i></summary>
-    <div class="nav-account-menu">
-      <p class="nav-acct-head">Log in as</p>
-      <a class="nav-acct-role" href="https://portal.clickcabs.in/user-login.html">
-        <span class="nav-acct-icon"><i class="fas fa-user" aria-hidden="true"></i></span>
-        <span class="nav-acct-text"><strong>Customer</strong><small>Book and manage your rides</small></span>
-      </a>
-      <a class="nav-acct-role" href="https://portal.clickcabs.in/vendor-login.html">
-        <span class="nav-acct-icon nav-acct-icon--partner"><i class="fas fa-car" aria-hidden="true"></i></span>
-        <span class="nav-acct-text"><strong>Cab Partner</strong><small>Drivers and cab owners</small></span>
-      </a>
-      <div class="nav-acct-new"><span class="nav-acct-newlabel">New here?</span><a href="https://portal.clickcabs.in/user-signup.html">Create an account</a> <span aria-hidden="true">&middot;</span> <a href="https://portal.clickcabs.in/vendor-signup.html">Become a partner</a></div>
+<a class="skip" href="#main">Skip to content</a>
+<!-- @partial header (edit partials/header.html, then run: node tools/sync-partials.mjs) -->
+<header class="site-head">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="Click Cabs home"><img src="images/logo.jpg" width="577" height="200" alt="Click Cabs — Your City, Your Ride" /></a>
+    <nav class="nav" aria-label="Main">
+      <a href="outstation.html" aria-current="page">Outstation</a>
+      <a href="airport-transfer.html">Airport</a>
+      <a href="local-rental.html">Local rental</a>
+      <a href="tour-packages.html">Tours</a>
+      <a href="corporate.html">Corporate</a>
+      <a href="contact-us.html">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <details class="acct">
+        <summary class="acct-btn"><span class="acct-avatar"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#user"></use></svg></span><span class="acct-label">Log in</span><svg class="i acct-caret" aria-hidden="true" focusable="false"><use href="images/icons.svg#chevron-down"></use></svg></summary>
+        <div class="acct-menu">
+          <p class="acct-label">Log in as</p>
+          <a class="acct-role" href="https://portal.clickcabs.in/user-login.html"><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#user"></use></svg></span><span><strong>Customer</strong><small>Book and manage your rides</small></span></a>
+          <a class="acct-role" href="https://portal.clickcabs.in/vendor-login.html"><span class="sun"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#car"></use></svg></span><span><strong>Cab partner</strong><small>Drivers and cab owners</small></span></a>
+          <p class="acct-new">New here? <a href="https://portal.clickcabs.in/user-signup.html">Create an account</a> &middot; <a href="https://portal.clickcabs.in/vendor-signup.html">Become a partner</a></p>
+        </div>
+      </details>
+      <a href="tel:+919702290804" class="btn btn--call"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#phone"></use></svg><span>+91 97022 90804</span></a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#menu"></use></svg></button>
     </div>
-  </details>
-  <a href="tel:+919702290804" class="nav-phone">
-    <i class="fas fa-phone"></i>&nbsp; +91 97022 90804
-  </a>
-  <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+  </div>
+</header>
 
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="/">Home</a>
-  <a href="local-rental.html">Local Rental</a>
-  <a href="airport-transfer.html">Airport Transfer</a>
-  <a href="outstation.html" class="active">Outstation</a>
-  <a href="tour-packages.html">Tour Packages</a>
-  <a href="corporate.html">Corporate</a>
-  <a href="blog.html">Blog</a>
-  <a href="news.html">News</a>
-  <a href="contact-us.html">Contact Us</a>
-  <span class="mobile-menu-label">Customers</span>
-  <a href="https://portal.clickcabs.in/user-login.html"><i class="fas fa-user" aria-hidden="true"></i>&nbsp; Customer Log In</a>
-  <a href="https://portal.clickcabs.in/user-signup.html">Create an Account</a>
-  <span class="mobile-menu-label">Cab Partners</span>
-  <a href="https://portal.clickcabs.in/vendor-login.html"><i class="fas fa-car" aria-hidden="true"></i>&nbsp; Partner Log In</a>
-  <a href="https://portal.clickcabs.in/vendor-signup.html">Become a Partner</a>
-</div>
-
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-inner">
-    <div class="hero-left">
-      <div class="hero-label">Outstation Cabs</div>
-      <h1 class="hero-h1">
-        Travel Beyond Cities,
-        <span class="yellow">Comfort Beyond Expectations</span>
-      </h1>
-      <p class="hero-p">One-way &amp; round-trip outstation cab services across India with professional drivers and transparent pricing.</p>
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-scrim" data-close-drawer></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer-top">
+      <img src="images/logo.jpg" width="577" height="200" alt="Click Cabs" />
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close menu"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#x"></use></svg></button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="index.html">Home <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="outstation.html" aria-current="page">Outstation <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="airport-transfer.html">Airport <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="local-rental.html">Local rental <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="tour-packages.html">Tours <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="corporate.html">Corporate <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="contact-us.html">Contact <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+    </nav>
+    <div class="drawer-group" data-acct-signedout>
+      <h3>Customers</h3>
+      <a href="https://portal.clickcabs.in/user-login.html"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#user"></use></svg> Customer log in</a>
+      <a href="https://portal.clickcabs.in/user-signup.html">Create an account</a>
+      <h3>Cab partners</h3>
+      <a href="https://portal.clickcabs.in/vendor-login.html"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#car"></use></svg> Partner log in</a>
+      <a href="https://portal.clickcabs.in/vendor-signup.html">Become a partner</a>
+    </div>
+    <div class="drawer-group" data-acct-signedin hidden>
+      <a href="#"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#logout"></use></svg> Log out</a>
+    </div>
+    <div class="drawer-cta">
+      <a class="btn btn--sun btn--block" href="tel:+919702290804"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#phone"></use></svg> Call +91 97022 90804</a>
+      <a class="btn btn--wa btn--block" href="https://wa.me/919702290804?text=Hi%20Click%20Cabs%2C%20I%20would%20like%20to%20book%20a%20cab." target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#whatsapp"></use></svg> Book on WhatsApp</a>
     </div>
   </div>
 </div>
+<!-- /@partial -->
 
-<!-- BOOKING BAR -->
-<div class="cc-box-wrap">
-  <div class="cc-box">
-    <div class="cc-field">
-      <label>Pickup City</label>
-      <div class="cc-input">
-        <i class="fas fa-map-marker-alt"></i>
-        <input aria-label="Pickup City" type="text" data-role="pickup" placeholder="Enter pickup city" />
-      </div>
+<main id="main">
+<section class="phero">
+  <div class="phero-media"><img src="images/opt/innova.webp" width="1600" height="891" alt="" fetchpriority="high" /></div>
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Outstation</span></nav>
+      <span class="eyebrow">Outstation cabs</span>
+      <h1>Travel beyond the city, <span class="hl">comfort beyond expectations</span></h1>
+      <p class="phero-lede">One-way and round-trip outstation cabs across India with professional drivers and transparent pricing. Fares vary by route and vehicle, so we confirm yours on WhatsApp within minutes.</p>
+      <ul class="chips chips--light"><li class="chip"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#refresh"></use></svg> One way &amp; round trip</li><li class="chip"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#tag"></use></svg> Toll-inclusive options</li><li class="chip"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#shield"></use></svg> Verified drivers</li><li class="chip"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#headset"></use></svg> 24&times;7 support</li></ul>
     </div>
-    <div class="cc-field">
-      <label>Drop City</label>
-      <div class="cc-input">
-        <i class="fas fa-map-marker-alt" style="color:#c62828;"></i>
-        <input aria-label="Drop City" type="text" data-role="drop" placeholder="Enter drop city" />
+    <div class="bk-card" id="book">
+    <div class="bk-card-head"><h2>Book an outstation cab</h2><span class="bk-live">Booking 24&times;7</span></div>
+    <form class="bk" id="f-outstation" data-cc-form data-service="outstation" data-label="an OUTSTATION CAB" novalidate>
+      <input type="text" name="hp" class="cc-hp" data-role="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label class="fld"><span class="fld-l">Trip</span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#refresh"></use></svg><select name="trip"><option>Round trip</option><option>One way</option></select></span></label>
+      <div class="bk-route">
+        <label class="fld"><span class="fld-l">Pickup</span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#dot"></use></svg><input name="pickup" type="text" placeholder="Enter pickup city" required data-role="pickup" /></span></label>
+        <label class="fld"><span class="fld-l">Drop</span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#pin"></use></svg><input name="drop" type="text" placeholder="Enter drop city" required data-role="drop" /></span></label>
+        <button type="button" class="bk-swap" data-swap aria-label="Swap pickup and drop"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#swap"></use></svg></button>
       </div>
-    </div>
-    <div class="cc-field" style="max-width:180px;">
-      <label>Date</label>
-      <div class="cc-input">
-        <i class="fas fa-calendar"></i>
-        <input aria-label="Date" type="date" data-role="date" />
+      <div class="bk-row">
+        <label class="fld"><span class="fld-l">Journey date</span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#calendar"></use></svg><input name="date" type="date" required /></span></label>
+        <label class="fld"><span class="fld-l">Time</span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#clock"></use></svg><input name="time" type="time" /></span></label>
       </div>
-    </div>
-    <div class="cc-field" style="max-width:190px;">
-      <label for="osVehicle">Vehicle</label>
-      <div class="cc-input">
-        <i class="fas fa-car"></i>
-        <select id="osVehicle" data-role="vehicle">
-          <option>Dzire</option>
-          <option>WagonR</option>
-          <option>Ertiga</option>
-          <option>Innova Crysta</option>
-          <option>Tempo Traveller</option>
-        </select>
+      <div class="bk-row">
+        <label class="fld"><span class="fld-l">Passengers</span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#users"></use></svg><select name="passengers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></span></label>
+        <label class="fld"><span class="fld-l">Vehicle</span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#car"></use></svg><select name="vehicle"><option selected>Dzire</option><option>WagonR</option><option>Ertiga</option><option>Innova Crysta</option><option>Tempo Traveller</option></select></span></label>
       </div>
-    </div>
-    <div class="cc-field">
-      <label>Your Name</label>
-      <div class="cc-input">
-        <i class="fas fa-user"></i>
-        <input aria-label="Your Name" type="text" data-role="name" placeholder="Full name" autocomplete="name" />
+      <label class="fld"><span class="fld-l">Your name</span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#user"></use></svg><input name="name" type="text" placeholder="Full name" required autocomplete="name" /></span></label>
+      <div class="bk-row">
+        <label class="fld"><span class="fld-l">Mobile</span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#phone"></use></svg><input name="phone" type="tel" placeholder="10-digit mobile" required inputmode="tel" autocomplete="tel" maxlength="16" /></span></label>
+        <label class="fld"><span class="fld-l">Email <em>(optional)</em></span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#mail"></use></svg><input name="email" type="email" placeholder="you@email.com" autocomplete="email" /></span></label>
       </div>
-    </div>
-    <div class="cc-field">
-      <label>Mobile Number</label>
-      <div class="cc-input">
-        <i class="fas fa-phone"></i>
-        <input aria-label="Mobile Number" type="tel" data-role="phone" inputmode="numeric" placeholder="10-digit mobile" autocomplete="tel" />
-      </div>
-    </div>
-    <div class="cc-field">
-      <label>Email <span class="cc-opt">(optional)</span></label>
-      <div class="cc-input">
-        <i class="fas fa-envelope"></i>
-        <input aria-label="Email (optional)" type="email" data-role="email" placeholder="For your confirmation" autocomplete="email" />
-      </div>
-    </div>
-    <input type="text" class="cc-hp" data-role="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-    <button class="cc-go" type="button" onclick="sendOutstationEnquiry()">
-      <i class="fab fa-whatsapp"></i> Book Outstation Cab
-    </button>
+      <div class="bk-submit"><button class="btn btn--sun" type="submit"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#whatsapp"></use></svg> Book on WhatsApp</button></div>
+      <p class="bk-fine"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#check-circle"></use></svg><span>No payment now. We confirm the exact fare on WhatsApp within minutes.</span></p>
+    </form>
   </div>
   </div>
-  <div class="cc-note">
-    <i class="fas fa-info-circle"></i>
-    One-way and round-trip fares vary by route and vehicle — send your details and we’ll confirm the exact fare on WhatsApp within minutes.
-  </div>
+</section>
+<div class="road" aria-hidden="true"></div>
 
-
-
-<!-- WHY CHOOSE OUTSTATION -->
-<section class="section why-section">
-  <div class="section-inner">
-    <div class="sec-head">
-      <h2>Why Choose Outstation</h2>
-      <div class="sec-line"></div>
+<section class="section" aria-labelledby="routes-h">
+  <div class="wrap">
+    <div class="head head--split rv">
+      <div><span class="eyebrow">Popular routes</span><h2 id="routes-h">Where Mumbai goes this weekend</h2></div>
+      <p class="muted" style="max-width:26rem">Distances and times are typical for a car from central Mumbai and change with traffic and pickup point.</p>
     </div>
-    <div class="why-grid">
-      <div class="why-card">
-        <div class="why-icon-wrap"><i class="fas fa-exchange-alt"></i></div>
-        <h3>One Way &amp; Round Trip</h3>
-        <p>Flexible travel options as per your need.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon-wrap"><i class="fas fa-file-invoice-dollar"></i></div>
-        <h3>Toll Included Options</h3>
-        <p>No hidden charges. Toll included in pricing.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon-wrap"><i class="fas fa-user-tie"></i></div>
-        <h3>Experienced Drivers</h3>
-        <p>Verified, trained &amp; experienced for safe travel.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon-wrap"><i class="fas fa-headset"></i></div>
-        <h3>24x7 Support</h3>
-        <p>We're here to assist you anytime, anywhere.</p>
-      </div>
+    <div class="grid grid-4">
+      <article class="icard rv rv-d0">
+        <div class="icard-img"><img src="images/opt/mumbai-pune.webp" width="626" height="351" alt="Mumbai to Pune" loading="lazy" decoding="async" /></div>
+        <div class="icard-body">
+          <p class="route-line">Mumbai <span class="dash" aria-hidden="true"></span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg> Pune</p>
+          <div class="icard-meta"><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#route"></use></svg> ~150 km</span><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#clock"></use></svg> 3&ndash;4 hrs</span></div>
+          <div class="icard-foot"><button type="button" class="btn btn--ghost" data-book data-drop="Pune">Book Mumbai &rarr; Pune</button></div>
+        </div>
+      </article>
+      <article class="icard rv rv-d1">
+        <div class="icard-img"><img src="images/opt/mumbai-nashik.webp" width="900" height="568" alt="Mumbai to Nashik" loading="lazy" decoding="async" /></div>
+        <div class="icard-body">
+          <p class="route-line">Mumbai <span class="dash" aria-hidden="true"></span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg> Nashik</p>
+          <div class="icard-meta"><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#route"></use></svg> ~170 km</span><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#clock"></use></svg> 4&ndash;5 hrs</span></div>
+          <div class="icard-foot"><button type="button" class="btn btn--ghost" data-book data-drop="Nashik">Book Mumbai &rarr; Nashik</button></div>
+        </div>
+      </article>
+      <article class="icard rv rv-d2">
+        <div class="icard-img"><img src="images/opt/mumbai-goa.webp" width="520" height="400" alt="Mumbai to Goa" loading="lazy" decoding="async" /></div>
+        <div class="icard-body">
+          <p class="route-line">Mumbai <span class="dash" aria-hidden="true"></span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg> Goa</p>
+          <div class="icard-meta"><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#route"></use></svg> ~590 km</span><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#clock"></use></svg> 10&ndash;11 hrs</span></div>
+          <div class="icard-foot"><button type="button" class="btn btn--ghost" data-book data-drop="Goa">Book Mumbai &rarr; Goa</button></div>
+        </div>
+      </article>
+      <article class="icard rv rv-d3">
+        <div class="icard-img"><img src="images/opt/mumbai-surat.webp" width="800" height="450" alt="Mumbai to Surat" loading="lazy" decoding="async" /></div>
+        <div class="icard-body">
+          <p class="route-line">Mumbai <span class="dash" aria-hidden="true"></span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg> Surat</p>
+          <div class="icard-meta"><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#route"></use></svg> ~280 km</span><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#clock"></use></svg> 5&ndash;6 hrs</span></div>
+          <div class="icard-foot"><button type="button" class="btn btn--ghost" data-book data-drop="Surat">Book Mumbai &rarr; Surat</button></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- POPULAR ROUTES -->
-<section class="section routes-section">
-  <div class="section-inner">
-    <div class="sec-head">
-      <h2>Popular Routes</h2>
-      <div class="sec-line"></div>
-    </div>
-    <div class="routes-grid">
-      <div class="route-card">
-        <img class="route-img" src="images/mumbai-pune.jpg" alt="Mumbai to Pune" />
-        <div class="route-body">
-          <div class="route-name"><i class="fas fa-arrow-right"></i> Mumbai → Pune</div>
-          <div class="route-meta">
-            <span><i class="fas fa-car"></i> ~150 km</span>
-            <span><i class="fas fa-clock"></i> 3-4 hrs</span>
-          </div>
-          <div class="route-footer">
-            <button class="btn-sm" type="button" onclick="scrollToBooking()">Book Now</button>
-          </div>
-        </div>
-      </div>
-      <div class="route-card">
-        <img class="route-img" src="images/mumbai-nashik.jpg" alt="Mumbai to Nashik" />
-        <div class="route-body">
-          <div class="route-name"><i class="fas fa-arrow-right"></i> Mumbai → Nashik</div>
-          <div class="route-meta">
-            <span><i class="fas fa-car"></i> ~170 km</span>
-            <span><i class="fas fa-clock"></i> 4-5 hrs</span>
-          </div>
-          <div class="route-footer">
-            <button class="btn-sm" type="button" onclick="scrollToBooking()">Book Now</button>
-          </div>
-        </div>
-      </div>
-      <div class="route-card">
-        <img class="route-img" src="images/mumbai-goa.jpg" alt="Mumbai to Goa" />
-        <div class="route-body">
-          <div class="route-name"><i class="fas fa-arrow-right"></i> Mumbai → Goa</div>
-          <div class="route-meta">
-            <span><i class="fas fa-car"></i> ~590 km</span>
-            <span><i class="fas fa-clock"></i> 10-11 hrs</span>
-          </div>
-          <div class="route-footer">
-            <button class="btn-sm" type="button" onclick="scrollToBooking()">Book Now</button>
-          </div>
-        </div>
-      </div>
-      <div class="route-card">
-        <img class="route-img" src="images/mumbai-surat.jpg" alt="Mumbai to Surat" />
-        <div class="route-body">
-          <div class="route-name"><i class="fas fa-arrow-right"></i> Mumbai → Surat</div>
-          <div class="route-meta">
-            <span><i class="fas fa-car"></i> ~280 km</span>
-            <span><i class="fas fa-clock"></i> 5-6 hrs</span>
-          </div>
-          <div class="route-footer">
-            <button class="btn-sm" type="button" onclick="scrollToBooking()">Book Now</button>
-          </div>
-        </div>
-      </div>
+<section class="section section--white" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Why outstation with us</span><h2 id="why-h">Long drives, handled properly</h2></div>
+    <div class="grid grid-4">
+      <div class="feat rv rv-d0"><div class="feat-ico"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#refresh"></use></svg></div><h3>One way &amp; round trip</h3><p>Pay for the trip you are actually taking. Flexible options for every plan.</p></div>
+      <div class="feat rv rv-d1"><div class="feat-ico"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#tag"></use></svg></div><h3>Toll-included options</h3><p>No hidden charges. Ask for a toll-inclusive fare when you book.</p></div>
+      <div class="feat rv rv-d2"><div class="feat-ico"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#steering"></use></svg></div><h3>Experienced drivers</h3><p>Verified, trained and used to long highway runs.</p></div>
+      <div class="feat rv rv-d3"><div class="feat-ico"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#headset"></use></svg></div><h3>24&times;7 support</h3><p>Someone on the phone and on WhatsApp for the whole journey.</p></div>
     </div>
   </div>
 </section>
 
-<!-- FLEET -->
-<section class="section fleet-section">
-  <div class="section-inner">
-    <div class="sec-head">
-      <h2>Our Fleet</h2>
-      <div class="sec-line"></div>
+<section class="section" id="fleet" aria-labelledby="fleet-h">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Our fleet</span><h2 id="fleet-h">Choose your car for the highway</h2></div>
+    <div class="fleet">
+      <article class="car rv rv-d0">
+        <div class="car-img"><img src="images/opt/dzire.webp" width="640" height="412" alt="Click Cabs Dzire" loading="lazy" decoding="async" /></div>
+        <div class="car-body">
+          <span class="car-kicker">Economy sedan</span>
+          <h3>Dzire</h3>
+          <ul class="car-specs"><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#seat"></use></svg> 4 seats</li><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#luggage"></use></svg> 2 bags</li><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#snow"></use></svg> AC</li><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#gps"></use></svg> GPS</li></ul>
+          
+          <div class="car-cta"><button type="button" class="link-arrow" style="background:none;border:0;padding:0" data-book data-vehicle="Dzire">Book a Dzire <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></button></div>
+        </div>
+      </article>
+      <article class="car rv rv-d1">
+        <div class="car-img"><img src="images/opt/wagonr.webp" width="462" height="345" alt="Click Cabs WagonR" loading="lazy" decoding="async" /></div>
+        <div class="car-body">
+          <span class="car-kicker">Budget hatchback</span>
+          <h3>WagonR</h3>
+          <ul class="car-specs"><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#seat"></use></svg> 4 seats</li><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#luggage"></use></svg> 1 bag</li><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#snow"></use></svg> AC</li><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#gps"></use></svg> GPS</li></ul>
+          
+          <div class="car-cta"><button type="button" class="link-arrow" style="background:none;border:0;padding:0" data-book data-vehicle="WagonR">Book a WagonR <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></button></div>
+        </div>
+      </article>
+      <article class="car rv rv-d2">
+        <div class="car-img"><img src="images/opt/ertiga.webp" width="640" height="406" alt="Click Cabs Ertiga" loading="lazy" decoding="async" /></div>
+        <div class="car-body">
+          <span class="car-kicker">Family favourite</span>
+          <h3>Ertiga</h3>
+          <ul class="car-specs"><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#seat"></use></svg> 6 seats</li><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#luggage"></use></svg> 3 bags</li><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#snow"></use></svg> AC</li><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#gps"></use></svg> GPS</li></ul>
+          
+          <div class="car-cta"><button type="button" class="link-arrow" style="background:none;border:0;padding:0" data-book data-vehicle="Ertiga">Book a Ertiga <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></button></div>
+        </div>
+      </article>
+      <article class="car rv rv-d3">
+        <div class="car-img"><img src="images/opt/innova-crysta.webp" width="640" height="345" alt="Click Cabs Innova Crysta" loading="lazy" decoding="async" /></div>
+        <div class="car-body">
+          <span class="car-kicker">Premium MPV</span>
+          <h3>Innova Crysta</h3>
+          <ul class="car-specs"><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#seat"></use></svg> 7 seats</li><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#luggage"></use></svg> 4 bags</li><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#snow"></use></svg> AC</li><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#gps"></use></svg> GPS</li></ul>
+          
+          <div class="car-cta"><button type="button" class="link-arrow" style="background:none;border:0;padding:0" data-book data-vehicle="Innova Crysta">Book a Innova Crysta <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></button></div>
+        </div>
+      </article>
+      <article class="car rv rv-d4">
+        <div class="car-img"><img src="images/opt/tempo-local.webp" width="531" height="414" alt="Click Cabs Tempo Traveller" loading="lazy" decoding="async" /></div>
+        <div class="car-body">
+          <span class="car-kicker">Group travel</span>
+          <h3>Tempo Traveller</h3>
+          <ul class="car-specs"><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#seat"></use></svg> 12 seats</li><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#luggage"></use></svg> 8+ bags</li><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#snow"></use></svg> AC</li><li><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#gps"></use></svg> GPS</li></ul>
+          
+          <div class="car-cta"><button type="button" class="link-arrow" style="background:none;border:0;padding:0" data-book data-vehicle="Tempo Traveller">Book a Tempo Traveller <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></button></div>
+        </div>
+      </article>
     </div>
-    <div class="fleet-grid">
-      <div class="fleet-card">
-        <div class="fleet-img-box">
-          <img class="fleet-car" src="images/innova-crysta.jpg" alt="Click Cabs Innova Crysta" />
-        </div>
-        <div class="fleet-body">
-          <div class="fleet-tag">Premium</div>
-          <div class="fleet-name">Innova Crysta</div>
-          <div class="fleet-chips"><span class="chip">7 Seats</span><span class="chip">AC</span><span class="chip">GPS Tracked</span><span class="chip">Recliner Seats</span></div>
-          <div class="fleet-footer">
-            <button class="btn-sm" type="button" onclick="scrollToBooking()">Book Now</button>
-          </div>
-        </div>
-      </div>
-      <div class="fleet-card">
-        <div class="fleet-img-box">
-          <img class="fleet-car" src="images/ertiga.jpg" alt="Click Cabs Ertiga" />
-        </div>
-        <div class="fleet-body">
-          <div class="fleet-tag">Family Favourite</div>
-          <div class="fleet-name">Ertiga</div>
-          <div class="fleet-chips"><span class="chip">7 Seats</span><span class="chip">AC</span><span class="chip">GPS Tracked</span><span class="chip">Extra Luggage</span></div>
-          <div class="fleet-footer">
-            <button class="btn-sm" type="button" onclick="scrollToBooking()">Book Now</button>
-          </div>
-        </div>
-      </div>
-      <div class="fleet-card">
-        <div class="fleet-img-box">
-          <img class="fleet-car" src="images/dzire.jpg" alt="Click Cabs Dzire" />
-        </div>
-        <div class="fleet-body">
-          <div class="fleet-tag">Economy</div>
-          <div class="fleet-name">Dzire</div>
-          <div class="fleet-chips"><span class="chip">4 Seats</span><span class="chip">AC</span><span class="chip">GPS Tracked</span><span class="chip">Music System</span></div>
-          <div class="fleet-footer">
-            <button class="btn-sm" type="button" onclick="scrollToBooking()">Book Now</button>
-          </div>
-        </div>
-      </div>
-      <div class="fleet-card">
-        <div class="fleet-img-box">
-          <img class="fleet-car" src="images/wagonr.jpg" alt="Click Cabs WagonR" />
-        </div>
-        <div class="fleet-body">
-          <div class="fleet-tag">Budget Friendly</div>
-          <div class="fleet-name">WagonR</div>
-          <div class="fleet-chips"><span class="chip">4 Seats</span><span class="chip">AC</span><span class="chip">GPS Tracked</span><span class="chip">City Compact</span></div>
-          <div class="fleet-footer">
-            <button class="btn-sm" type="button" onclick="scrollToBooking()">Book Now</button>
-          </div>
-        </div>
-      </div>
-      <div class="fleet-card">
-        <div class="fleet-img-box">
-          <img class="fleet-car" src="images/tempo-local.jpg" alt="Click Cabs Tempo Traveller" />
-        </div>
-        <div class="fleet-body">
-          <div class="fleet-tag">Group Travel</div>
-          <div class="fleet-name">Tempo Traveller</div>
-          <div class="fleet-chips"><span class="chip">12 Seats</span><span class="chip">AC</span><span class="chip">GPS Tracked</span><span class="chip">Recliner Seats</span></div>
-          <div class="fleet-footer">
-            <button class="btn-sm" type="button" onclick="scrollToBooking()">Book Now</button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <p class="muted" style="font-size:.8rem;margin-top:1.2rem">Seats include the passenger seats only. Luggage space is a guide; tell us if you are carrying more.</p>
   </div>
 </section>
 
-<!-- APP STRIP -->
-<div class="app-strip">
-  <div class="app-strip-inner">
-    <div style="display:flex;align-items:center;gap:0.8rem;">
-      <i class="fas fa-phone-alt" style="color:var(--yellow);font-size:1.4rem;"></i>
-      <div>
-        <div class="app-call-label">Call for Bookings</div>
-        <div class="app-number">+91 97022 90804</div>
-        <div class="app-url">www.clickcabs.in</div>
-      </div>
-    </div>
-    <div class="app-center">
-      <h4>Download Our App</h4>
-      <p>Quick bookings, exclusive offers &amp; easy cancellations.</p>
-      <div class="app-badges">
-        <span class="app-badge" aria-disabled="true"><i class="fab fa-google-play"></i> <span>Google Play<span class="app-badge-soon">Coming soon</span></span></span>
-        <span class="app-badge" aria-disabled="true"><i class="fab fa-apple"></i> <span>App Store<span class="app-badge-soon">Coming soon</span></span></span>
-      </div>
-    </div>
-    <div class="app-right">
-      <img class="app-logo" src="images/logo-light.png" alt="Click Cabs — Your City, Your Ride" width="623" height="200" />
+<section class="cta" aria-label="Book a cab">
+  <div class="cta-media"><img src="images/opt/app-strip2.webp" width="1600" height="533" alt="" loading="lazy" decoding="async" /></div>
+  <div class="wrap">
+    <div class="rv"><h2>Ready for your <span>next journey?</span></h2><p>Call us any time. We take bookings and answer questions 24&times;7.</p></div>
+    <div class="cta-actions rv rv-d1">
+      <a class="btn btn--sun btn--lg" href="tel:+919702290804"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#phone"></use></svg> +91 97022 90804</a>
+      <a class="btn btn--wa btn--lg" href="https://wa.me/919702290804?text=Hi%20Click%20Cabs%2C%20I%20would%20like%20to%20book%20a%20cab." target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#whatsapp"></use></svg> WhatsApp us</a>
     </div>
   </div>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a href="/" class="logo">
-        <img src="images/logo-light.png" alt="Click Cabs - Your City, Your Ride" />
-      </a>
-      <p>Reliable, comfortable and affordable cab services across India with professional drivers.</p>
+</section>
+</main>
+<!-- @partial footer (edit partials/footer.html, then run: node tools/sync-partials.mjs) -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="images/logo-light.png" width="623" height="200" alt="Click Cabs — Your City, Your Ride" loading="lazy" />
+        <p>Chauffeur-driven cabs from Mumbai: outstation trips, airport transfers, local rentals, tours and corporate travel.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/clickcabsofficial/" target="_blank" rel="noopener" aria-label="Click Cabs on Facebook"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#facebook"></use></svg></a>
+          <a href="https://www.instagram.com/clickcabs/" target="_blank" rel="noopener" aria-label="Click Cabs on Instagram"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#instagram"></use></svg></a>
+          <a href="https://www.linkedin.com/company/click-cabs/" target="_blank" rel="noopener" aria-label="Click Cabs on LinkedIn"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#linkedin"></use></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="outstation.html">Outstation cabs</a></li>
+          <li><a href="airport-transfer.html">Airport transfers</a></li>
+          <li><a href="local-rental.html">Local rentals</a></li>
+          <li><a href="tour-packages.html">Tour packages</a></li>
+          <li><a href="corporate.html">Corporate travel</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="index.html#fleet">Our fleet</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="contact-us.html">Contact us</a></li>
+          <li><a href="contact-us.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>Partners</h2>
+        <ul>
+          <li><a href="https://portal.clickcabs.in/vendor-signup.html">Driver registration</a></li>
+          <li><a href="https://portal.clickcabs.in/vendor-signup.html">Fleet owner partnership</a></li>
+          <li><a href="https://portal.clickcabs.in/vendor-login.html">Partner log in</a></li>
+          <li><a href="partner-terms.html">Partner terms</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="tel:+919702290804">+91 97022 90804</a></li>
+          <li><a href="mailto:bookings@clickcabs.in">bookings@clickcabs.in</a></li>
+          <li><a href="https://wa.me/919702290804?text=Hi%20Click%20Cabs%2C%20I%20would%20like%20to%20book%20a%20cab." target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li>Mumbai, Maharashtra</li>
+          <li>Open 24&times;7</li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-col">
-      <h4>Our Services</h4>
-      <ul>
-        <li><a href="outstation.html">Outstation Cabs</a></li>
-        <li><a href="airport-transfer.html">Airport Transfers</a></li>
-        <li><a href="local-rental.html">Local Rentals</a></li>
-        <li><a href="corporate.html">Corporate Travel</a></li>
-        <li><a href="tour-packages.html">Tour Packages</a></li>
-      </ul>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Click Cabs, operated by Gold E Fleet Solutions. All rights reserved.</span>
+      <span><a href="terms.html">Terms</a> &middot; <a href="terms.html#cancellation">Cancellation</a> &middot; <a href="privacy.html">Privacy</a></span>
     </div>
-    <div class="footer-col">
-      <h4>Company</h4>
-      <ul>
-        <li><a href="#">About Us</a></li>
-        <li><a href="index.html#fleet">Our Fleet</a></li>
-        <li><a href="#">Careers</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="news.html">News</a></li>
-        <li><a href="contact-us.html">Contact Us</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Support</h4>
-      <ul>
-        <li><a href="contact-us.html">Help Center</a></li>
-        <li><a href="terms.html">Terms &amp; Conditions</a></li>
-        <li><a href="privacy.html">Privacy Policy</a></li>
-        <li><a href="terms.html#cancellation">Cancellation Policy</a></li>
-        <li><a href="contact-us.html#faq">FAQ</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Become a Partner</h4>
-      <ul>
-        <li><a href="https://portal.clickcabs.in/vendor-signup.html">Driver Partner Registration</a></li>
-        <li><a href="https://portal.clickcabs.in/vendor-signup.html">Fleet Owner Partnership</a></li>
-        <li><a href="contact-us.html">Corporate Partnership Inquiry</a></li>
-        <li><a href="partner-terms.html">Partner Terms</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Click Cabs. All Rights Reserved.</span>
-    <span>www.clickcabs.in</span>
   </div>
 </footer>
 
-<!-- BOOKING MODAL (real QuickCab form) -->
-
-<script>
-
-  /* ---------- inline notices (replaces browser alert popups) ----------
-     A short message that slides in under the booking box and fades out,
-     plus a red outline on whichever field needs attention. Nothing to
-     dismiss, nothing blocking the page. */
-  function ccNotice(message, field) {
-    var host = (field && field.closest('.booking-widget, .cc-box')) ||
-               document.querySelector('.booking-widget, .cc-box');
-    if (!host) return;
-
-    var old = host.querySelector('.cc-notice');
-    if (old) old.remove();
-
-    var n = document.createElement('div');
-    n.className = 'cc-notice';
-    n.innerHTML = '<i class="fas fa-circle-info"></i><span></span>';
-    n.querySelector('span').textContent = message;
-    host.appendChild(n);
-    requestAnimationFrame(function () { n.classList.add('in'); });
-
-    if (field) {
-      field.classList.add('cc-invalid');
-      field.addEventListener('input', function clear() {
-        field.classList.remove('cc-invalid');
-        field.removeEventListener('input', clear);
-      });
-      try { field.focus({ preventScroll: true }); } catch (e) { field.focus(); }
-    }
-
-    clearTimeout(window.__ccNoticeTimer);
-    window.__ccNoticeTimer = setTimeout(function () {
-      n.classList.remove('in');
-      setTimeout(function () { n.remove(); }, 300);
-    }, 4200);
-  }
-
-
-  /* ============================================================
-     ADDRESS SEARCH — modelled on the Uber / Rapido pattern:
-       · suggestions drop straight under the field as you type
-       · "Use current location" pinned to the top of the list
-       · recently used places remembered and shown before typing
-       · the part you typed is highlighted in each result
-       · picking pickup jumps you to the drop field automatically
-
-     Runs on the Places API (New) REST endpoint and draws its own
-     list, so Google never injects markup into the page. If the
-     request fails the field simply stays a normal typing box.
-  ============================================================ */
-  var GOOGLE_MAPS_API_KEY = 'AIzaSyBPXLMtRomjw5kdtWyHKP4qpAvteUsqCzg';
-
-  (function () {
-    'use strict';
-
-    var ENDPOINT = 'https://places.googleapis.com/v1/places:autocomplete';
-    var RECENT_KEY = 'cc_recent_places';
-    var searchOffUntil = 0;   // pause briefly after a failure, then retry
-    var lastWarnAt = 0;
-
-    /* ---------- recent places ---------- */
-    function getRecent() {
-      try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); }
-      catch (e) { return []; }
-    }
-    function addRecent(place) {
-      try {
-        var list = getRecent().filter(function (p) { return p.full !== place.full; });
-        list.unshift(place);
-        localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 4)));
-      } catch (e) { /* private browsing */ }
-    }
-
-    /* ---------- highlight the typed part ---------- */
-    function highlight(text, term) {
-      var frag = document.createDocumentFragment();
-      var i = text.toLowerCase().indexOf(term.toLowerCase());
-      if (!term || i === -1) {
-        frag.appendChild(document.createTextNode(text));
-        return frag;
-      }
-      frag.appendChild(document.createTextNode(text.slice(0, i)));
-      var b = document.createElement('span');
-      b.style.cssText = 'font-weight:800;color:#01456c;';
-      b.textContent = text.slice(i, i + term.length);
-      frag.appendChild(b);
-      frag.appendChild(document.createTextNode(text.slice(i + term.length)));
-      return frag;
-    }
-
-    function fetchSuggestions(text, cb) {
-      if (Date.now() < searchOffUntil) return cb([], 'paused');
-      fetch(ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Goog-Api-Key': GOOGLE_MAPS_API_KEY
-        },
-        body: JSON.stringify({ input: text, includedRegionCodes: ['in'] })
-      })
-      .then(function (r) {
-        if (!r.ok) throw new Error('status ' + r.status);
-        return r.json();
-      })
-      .then(function (data) {
-        cb((data.suggestions || []).map(function (s) {
-          var p = s.placePrediction || {};
-          var sf = p.structuredFormat || {};
-          return {
-            main: (sf.mainText && sf.mainText.text) || (p.text && p.text.text) || '',
-            secondary: (sf.secondaryText && sf.secondaryText.text) || '',
-            full: (p.text && p.text.text) || ''
-          };
-        }).filter(function (x) { return x.main; }));
-      })
-      .catch(function (err) {
-        var m = err && err.message ? err.message : 'unknown';
-        /* Back off for a few seconds rather than giving up for good,
-           so a temporary block or a key change can recover on its own. */
-        searchOffUntil = Date.now() + 8000;
-        console.warn('[ClickCab] Address search failed (' + m + ')');
-        cb([], m);
-      });
-    }
-
-    function wire(input) {
-      if (input.dataset.ccSearch === '1') return;
-      input.dataset.ccSearch = '1';
-      input.setAttribute('autocomplete', 'off');
-
-      var panel = document.createElement('div');
-      panel.className = 'cc-search-panel';
-      document.body.appendChild(panel);
-
-      var timer = null, rows = [], active = -1, lastError = '';
-
-      function place() {
-        var r = input.getBoundingClientRect();
-        panel.style.left = (r.left + window.scrollX) + 'px';
-        panel.style.top = (r.bottom + window.scrollY + 6) + 'px';
-        panel.style.width = Math.max(r.width, 260) + 'px';
-      }
-      function close() { panel.style.display = 'none'; active = -1; }
-
-      function choose(item) {
-        input.value = item.full || item.main;
-        input.dataset.formatted = item.full || item.main;
-        addRecent(item);
-        close();
-        // Uber-style: move straight on to the next field.
-        var pane = input.closest('#tab-outstation, #tab-airport, #tab-local, #tab-oneway, .cc-box, .booking-widget') || document;
-        if (input.dataset.role === 'pickup') {
-          var next = pane.querySelector('[data-role="drop"]');
-          if (next && !next.value) { setTimeout(function () { next.focus(); }, 60); }
-        }
-      }
-
-      function makeRow(opts) {
-        var row = document.createElement('div');
-        row.className = 'cc-search-row';
-        var ico = document.createElement('div');
-        ico.className = 'cc-search-ico';
-        ico.innerHTML = '<i class="' + opts.icon + '"></i>';
-        if (opts.accent) ico.style.color = opts.accent;
-        row.appendChild(ico);
-        var txt = document.createElement('div');
-        txt.className = 'cc-search-txt';
-        var m = document.createElement('div');
-        m.className = 'cc-search-main';
-        m.appendChild(opts.mainNode || document.createTextNode(opts.main));
-        txt.appendChild(m);
-        if (opts.secondary) {
-          var s = document.createElement('div');
-          s.className = 'cc-search-sub';
-          s.textContent = opts.secondary;
-          txt.appendChild(s);
-        }
-        row.appendChild(txt);
-        row.addEventListener('mousedown', function (e) {
-          e.preventDefault();
-          opts.onPick();
-        });
-        return row;
-      }
-
-      function useCurrentLocation(row) {
-        if (!navigator.geolocation) {
-          ccNotice('Location isn\'t available in this browser.');
-          return;
-        }
-        var label = row.querySelector('.cc-search-main');
-        var original = label.textContent;
-        label.textContent = 'Getting your location\u2026';
-
-        function done(text) {
-          label.textContent = original;
-          choose({ main: text, secondary: '', full: text });
-        }
-        function giveUp(reason) {
-          label.textContent = original;
-          console.warn('[ClickCab] Current location failed -> ' + reason);
-          ccNotice('Couldn\'t find your address automatically — please type it in.');
-        }
-
-        navigator.geolocation.getCurrentPosition(function (pos) {
-          var lat = pos.coords.latitude, lng = pos.coords.longitude;
-
-          /* Places API (New) — this one DOES accept browser keys that are
-             locked to a website, which is what our key is. (The Geocoding
-             web service refuses such keys outright, so it isn't used.) */
-          fetch('https://places.googleapis.com/v1/places:searchNearby', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Goog-Api-Key': GOOGLE_MAPS_API_KEY,
-              'X-Goog-FieldMask': 'places.formattedAddress,places.displayName'
-            },
-            body: JSON.stringify({
-              maxResultCount: 5,
-              rankPreference: 'DISTANCE',
-              includedTypes: [
-                'street_address', 'premise', 'subpremise',
-                'point_of_interest', 'establishment'
-              ],
-              locationRestriction: {
-                circle: {
-                  center: { latitude: lat, longitude: lng },
-                  radius: 1000
-                }
-              }
-            })
-          })
-          .then(function (r) {
-            return r.json().then(function (j) { return { status: r.status, body: j }; });
-          })
-          .then(function (res) {
-            var p = (res.body.places || [])[0];
-            if (p && p.formattedAddress) { done(p.formattedAddress); return; }
-            var msg = res.status + (res.body.error && res.body.error.message
-                        ? ' ' + res.body.error.message : ' no results');
-            /* Last resort: the Maps JavaScript library's own geocoder, which
-               also works with website-locked keys. Loaded only if needed. */
-            geocodeViaMapsJs(lat, lng, done, function () { giveUp(msg); });
-          })
-          .catch(function () {
-            geocodeViaMapsJs(lat, lng, done, function () { giveUp('network'); });
-          });
-        }, function (err) {
-          label.textContent = original;
-          if (err && err.code === 1) {
-            ccNotice('Location access was blocked — please type your address.');
-          } else {
-            ccNotice('Couldn\'t get your location — please type your address.');
-          }
-        }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
-      }
-
-      /* Loads the Maps JS library once, on demand, purely for reverse
-         geocoding. No Places widget is used, so Google cannot inject its
-         own markup into the page. */
-      function geocodeViaMapsJs(lat, lng, ok, fail) {
-        function run() {
-          try {
-            new google.maps.Geocoder().geocode(
-              { location: { lat: lat, lng: lng } },
-              function (results, status) {
-                if (status === 'OK' && results && results[0]) {
-                  ok(results[0].formatted_address);
-                } else { fail(); }
-              }
-            );
-          } catch (e) { fail(); }
-        }
-        if (window.google && google.maps && google.maps.Geocoder) { run(); return; }
-        if (window.__ccMapsFailed) { fail(); return; }
-        window.gm_authFailure = function () { window.__ccMapsFailed = true; };
-        var s = document.createElement('script');
-        s.src = 'https://maps.googleapis.com/maps/api/js?key=' +
-                GOOGLE_MAPS_API_KEY + '&callback=__ccMapsReady';
-        s.async = true;
-        window.__ccMapsReady = function () {
-          if (window.__ccMapsFailed) { fail(); return; }
-          run();
-        };
-        s.onerror = function () { window.__ccMapsFailed = true; fail(); };
-        document.head.appendChild(s);
-        setTimeout(function () {
-          if (!(window.google && google.maps && google.maps.Geocoder)) fail();
-        }, 7000);
-      }
-
-      function render(list, term, loading) {
-        panel.innerHTML = '';
-        rows = [];
-
-        // "Use current location" always sits at the top, like Uber.
-        var cur = makeRow({
-          icon: 'fas fa-location-crosshairs',
-          accent: '#01456c',
-          main: 'Use current location',
-          onPick: function () { useCurrentLocation(cur); }
-        });
-        cur.classList.add('cc-search-current');
-        panel.appendChild(cur);
-
-        if (loading) {
-          var l = document.createElement('div');
-          l.className = 'cc-search-note';
-          l.textContent = 'Searching…';
-          panel.appendChild(l);
-        }
-
-        var recents = (!term ? getRecent() : []);
-        if (recents.length) {
-          var rh = document.createElement('div');
-          rh.className = 'cc-search-head';
-          rh.textContent = 'Recent';
-          panel.appendChild(rh);
-          recents.forEach(function (item) {
-            var r = makeRow({
-              icon: 'fas fa-clock-rotate-left',
-              main: item.main,
-              secondary: item.secondary,
-              onPick: function () { choose(item); }
-            });
-            rows.push(r); panel.appendChild(r);
-          });
-        }
-
-        list.forEach(function (item) {
-          var r = makeRow({
-            icon: 'fas fa-location-dot',
-            mainNode: highlight(item.main, term),
-            secondary: item.secondary,
-            onPick: function () { choose(item); }
-          });
-          rows.push(r); panel.appendChild(r);
-        });
-
-        if (!loading && term && term.length >= 3 && !list.length) {
-          var n = document.createElement('div');
-          n.className = 'cc-search-note';
-          n.textContent = lastError
-            ? 'Type your address in full and continue.'
-            : 'No matches — you can type the address in full.';
-          panel.appendChild(n);
-        }
-
-        place();
-        panel.style.display = 'block';
-      }
-
-      input.addEventListener('focus', function () {
-        render([], '', false);
-      });
-
-      input.addEventListener('input', function () {
-        delete input.dataset.formatted;
-        var v = input.value.trim();
-        if (timer) clearTimeout(timer);
-        if (v.length < 3) { render([], '', false); return; }
-        render([], v, true);
-        timer = setTimeout(function () {
-          fetchSuggestions(v, function (list, errCode) {
-            lastError = errCode && errCode !== 'paused' ? errCode : lastError;
-            if (input.value.trim() === v) render(list, v, false);
-          });
-        }, 280);
-      });
-
-      input.addEventListener('keydown', function (e) {
-        if (panel.style.display === 'none' || !rows.length) return;
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-          e.preventDefault();
-          active += (e.key === 'ArrowDown' ? 1 : -1);
-          if (active < 0) active = rows.length - 1;
-          if (active >= rows.length) active = 0;
-          rows.forEach(function (r, i) { r.classList.toggle('on', i === active); });
-          rows[active].scrollIntoView({ block: 'nearest' });
-        } else if (e.key === 'Enter') {
-          e.preventDefault();
-          if (active >= 0 && rows[active]) {
-            rows[active].dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
-          } else { close(); }
-        } else if (e.key === 'Escape') { close(); }
-      });
-
-      input.addEventListener('blur', function () { setTimeout(close, 180); });
-      window.addEventListener('scroll', function () {
-        if (panel.style.display !== 'none') place();
-      }, true);
-      window.addEventListener('resize', function () {
-        if (panel.style.display !== 'none') place();
-      });
-    }
-
-    function wireAll() {
-      document.querySelectorAll('[data-role="pickup"], [data-role="drop"]').forEach(wire);
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', wireAll);
-    } else { wireAll(); }
-
-    document.addEventListener('click', function (e) {
-      if (e.target.closest && e.target.closest('.widget-tab')) setTimeout(wireAll, 80);
-    });
-  })();
-
-
-  /* Outstation Cab enquiries go to WhatsApp. Only the homepage still embeds the
-     QuickCab booking form. */
-  function sendOutstationEnquiry() {
-    var box  = document.querySelector('.cc-box');
-    var q    = function (role) { return box.querySelector('[data-role="' + role + '"]'); };
-    var read = function (role) {
-      var el = q(role);
-      if (!el) return '';
-      return (el.dataset.formatted || el.value || '').trim();
-    };
-
-    var pickup = read('pickup');
-    if (!pickup) {
-      ccNotice('Please enter your pickup location.', q('pickup'));
-      return;
-    }
-    var drop = read('drop');
-    if (!drop) {
-      ccNotice('Please enter your drop city.', q('drop'));
-      return;
-    }
-    var name = read('name');
-    if (name.length < 2) {
-      ccNotice('Please enter your name.', q('name'));
-      return;
-    }
-    var phone = window.ccBooking
-              ? window.ccBooking.normalisePhone(read('phone'))
-              : read('phone');
-    if (!phone) {
-      ccNotice('Please enter a valid 10-digit mobile number.', q('phone'));
-      return;
-    }
-    var email = read('email');
-    if (window.ccBooking && !window.ccBooking.looksLikeEmail(email)) {
-      ccNotice('That email address does not look right.', q('email'));
-      return;
-    }
-    var message = function (ref) {
-      return 'Hi ClickCabs, I would like to book an OUTSTATION CAB.\n\n'
-           + 'Booking Ref: ' + ref + '\n'
-           + 'Name: ' + name + '\n'
-           + 'Mobile: ' + phone + '\n\n'
-           + 'Pickup City: ' + pickup + '\n'
-           + 'Drop City: ' + drop + '\n'
-           + 'Journey Date: ' + read('date') + '\n'
-           + 'Vehicle: ' + read('vehicle') + '\n'
-           + '\nPlease confirm availability and fare.';
-    };
-
-    /* ccBooking records the booking first, then opens WhatsApp. If the
-       shared script failed to load we hand off anyway — a missing database
-       row must never cost the customer their ride. */
-    if (window.ccBooking) {
-      window.ccBooking.send({
-        service: 'outstation',
-        source: 'outstation.html',
-        host: box,
-        fields: { name: name, phone: phone, email: email,
-                  pickup: pickup, drop: drop, date: read('date'),
-                  vehicle: read('vehicle') },
-        message: message
-      });
-    } else {
-      window.open('https://wa.me/919702290804?text=' +
-                  encodeURIComponent(message('not assigned')), '_blank');
-    }
-  }
-
-
-
-  function setTab(btn) {
-    document.querySelectorAll('.trip-tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  }
-
-
-  // Default the date fields to today
-  (function () {
-    var today = new Date().toISOString().split('T')[0];
-    document.querySelectorAll('input[type="date"]').forEach(function (i) {
-      if (!i.value) { i.value = today; i.min = today; }
-    });
-  })();
-
-  // Mobile menu toggle
-  function toggleMenu() {
-    var menu = document.getElementById('mobileMenu');
-    if (menu) menu.classList.toggle('open');
-  }
-  document.addEventListener('click', function (e) {
-    var menu = document.getElementById('mobileMenu');
-    var btn = document.querySelector('.nav-hamburger');
-    if (!menu || !btn) return;
-    if (menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) {
-      menu.classList.remove('open');
-    }
-  });
-
-  /* "Book Now" buttons jump to the booking box at the top of the page. */
-  function scrollToBooking() {
-    var box = document.querySelector('.cc-box');
-    if (!box) return;
-    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    var pickup = box.querySelector('[data-role="pickup"]');
-    if (pickup) {
-      setTimeout(function () {
-        try { pickup.focus({ preventScroll: true }); } catch (e) { pickup.focus(); }
-      }, 520);
-    }
-  }
-</script>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="ab-call" href="tel:+919702290804"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#phone"></use></svg> Call</a>
+  <a class="ab-wa" href="https://wa.me/919702290804?text=Hi%20Click%20Cabs%2C%20I%20would%20like%20to%20book%20a%20cab." target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#whatsapp"></use></svg> WhatsApp</a>
+  <a class="ab-book" href="index.html#book" data-book><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#calendar-check"></use></svg> Book a cab</a>
+</nav>
+<!-- /@partial -->
 </body>
 </html>

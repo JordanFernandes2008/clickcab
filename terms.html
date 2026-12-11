@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Terms &amp; Conditions | Click Cabs</title>
-  <meta name="theme-color" content="#01456c" />
   <meta name="description" content="The Terms &amp; Conditions for booking and using Click Cabs, operated by Gold E Fleet Solutions: bookings, fares, payment, cancellations, conduct and liability." />
   <link rel="canonical" href="https://clickcabs.in/terms.html" />
+  <meta name="theme-color" content="#01456c" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
   <meta property="og:site_name" content="Click Cabs" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content="Terms &amp; Conditions | Click Cabs" />
   <meta property="og:description" content="The Terms &amp; Conditions for booking and using Click Cabs, operated by Gold E Fleet Solutions: bookings, fares, payment, cancellations, conduct and liability." />
   <meta property="og:url" content="https://clickcabs.in/terms.html" />
@@ -17,351 +20,96 @@
   <meta name="twitter:title" content="Terms &amp; Conditions | Click Cabs" />
   <meta name="twitter:description" content="The Terms &amp; Conditions for booking and using Click Cabs, operated by Gold E Fleet Solutions: bookings, fares, payment, cancellations, conduct and liability." />
   <meta name="twitter:image" content="https://clickcabs.in/images/red-car.jpg" />
-  <link rel="icon" type="image/png" href="images/favicon.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --blue: #01456c;
-      --blue-dark: #012e48;
-      --yellow: #f5a200;
-      --yellow-hover: #d48e00;
-      --white: #ffffff;
-      --offwhite: #f5f5f5;
-      --text: #1a1a1a;
-      --gray: #666;
-      --border: #e0e0e0;
-    }
-
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; background: #fff; color: var(--text); overflow-x: hidden; }
-
-    /* NAV */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
-      background: var(--blue); height: 56px;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 2rem;
-    }
-    .logo {
-      display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0;
-    }
-    .logo img { height: 34px; width: auto; display: block; }
-    .nav-links { display: flex; list-style: none; }
-    .nav-links a {
-      color: #d4e3eb; text-decoration: none; font-size: 0.8rem; font-weight: 500;
-      padding: 0.3rem 0.5rem; transition: color 0.2s;
-    }
-    .nav-links a:hover { color: #fff; }
-    .nav-links a.active { color: var(--yellow); border-bottom: 2px solid var(--yellow); }
-    .nav-phone {
-      display: flex; align-items: center; gap: 0.6rem;
-      background: var(--yellow); color: #000;
-      font-size: 0.75rem; font-weight: 700;
-      padding: 0.45rem 1rem; border-radius: 6px; text-decoration: none;
-      white-space: nowrap;
-    }
-    /* ── "Log in" menu. Customers and cab partners get separate doors, the
-       way Uber separates riders from drivers. Staff (admin) log in at their
-       own address and are deliberately not listed here. It is a <details>
-       element, so it opens and works from the keyboard with no JavaScript;
-       js/cc-site.js only adds close-on-outside-click and close-on-Esc. ── */
-    .nav-account { position: relative; margin-right: 0.7rem; }
-    /* An account chip: a pill exactly as tall as the phone button (28px), a
-       yellow avatar disc that echoes it, and a hairline outline so it stays
-       clearly the secondary action. Open, it turns white to join the menu. */
-    .nav-account-btn {
-      list-style: none; cursor: pointer; user-select: none; box-sizing: border-box;
-      display: flex; align-items: center; gap: 0.5rem;
-      height: 28px; padding: 0 0.75rem 0 2px; border-radius: 999px;
-      color: #fff; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap;
-      border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.06);
-      transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
-    }
-    .nav-account-btn::-webkit-details-marker { display: none; }
-    .nav-account-avatar {
-      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--yellow, #f5a200); color: var(--blue, #01456c); font-size: 0.62rem;
-    }
-    .nav-account-btn:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.55); }
-    .nav-account[open] .nav-account-btn {
-      background: #fff; border-color: #fff; color: var(--blue, #01456c);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
-    }
-    .nav-account-btn:focus-visible { outline: 2px solid var(--yellow, #f5a200); outline-offset: 3px; }
-    .nav-account-caret { font-size: 0.56rem; opacity: 0.7; transition: transform 0.2s; }
-    .nav-account[open] .nav-account-caret { transform: rotate(180deg); opacity: 1; }
-    /* the menu grows out of the chip: a small pointer and a short slide-in */
-    .nav-account-menu::before {
-      content: ''; position: absolute; top: -5px; right: 16px; width: 11px; height: 11px;
-      background: #fff; transform: rotate(45deg); border-radius: 2px;
-    }
-    .nav-account[open] .nav-account-menu { animation: ccAcctIn 0.18s ease-out; }
-    @keyframes ccAcctIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) {
-      .nav-account[open] .nav-account-menu { animation: none; }
-      .nav-account-btn, .nav-account-caret { transition: none; }
-    }
-    .nav-account-menu {
-      position: absolute; right: 0; top: calc(100% + 10px); width: 300px; z-index: 1001;
-      background: #fff; border-radius: 12px; padding: 0.6rem;
-      box-shadow: 0 18px 48px rgba(1,30,50,0.28);
-    }
-    .nav-acct-head { font-size: 0.66rem; font-weight: 700; color: #8a97a3; text-transform: uppercase; letter-spacing: 0.08em; margin: 0.35rem 0.6rem 0.4rem; }
-    .nav-acct-role { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.6rem; border-radius: 9px; text-decoration: none; color: var(--text, #1a1a1a); }
-    .nav-acct-role:hover, .nav-acct-role:focus-visible { background: var(--offwhite, #f5f5f5); outline: none; }
-    .nav-acct-icon { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #e8f1f8; color: var(--blue, #01456c); font-size: 0.95rem; }
-    .nav-acct-icon--partner { background: #fff6e0; color: #b87800; }
-    .nav-acct-text { display: flex; flex-direction: column; line-height: 1.3; }
-    .nav-acct-text strong { font-size: 0.86rem; font-weight: 700; }
-    .nav-acct-text small { font-size: 0.74rem; color: var(--gray, #666); }
-    .nav-acct-new { border-top: 1px solid var(--border, #e0e0e0); margin-top: 0.4rem; padding: 0.7rem 0.6rem 0.35rem; font-size: 0.74rem; color: var(--gray, #666); line-height: 1.6; }
-    .nav-acct-new a { color: var(--blue, #01456c); font-weight: 700; text-decoration: none; }
-    .nav-acct-newlabel { display: block; margin-bottom: 0.1rem; }
-    .nav-acct-new a:hover { text-decoration: underline; }
-    .mobile-menu-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--yellow, #f5a200); margin-top: 0.8rem; padding-top: 0.9rem; border-top: 1px solid rgba(255,255,255,0.15); }
-    .nav-phone:hover { background: var(--yellow-hover); }
-
-    /* HERO */
-    .hero {
-      padding-top: 56px;
-      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
-      position: relative; overflow: hidden;
-    }
-    .hero-inner { max-width: 1200px; margin: 0 auto; padding: 3.5rem 2rem 3.8rem; position: relative; z-index: 2; }
-    .hero-label {
-      color: var(--yellow); font-size: 0.7rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1rem;
-      display: flex; align-items: center; gap: 0.5rem;
-    }
-    .hero-label::before { content: ''; display: inline-block; width: 24px; height: 2px; background: var(--yellow); }
-    .hero-h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 900; color: #fff; line-height: 1.15; letter-spacing: -0.03em; }
-    .hero-h1 .yellow { color: var(--yellow); }
-    .hero-p { font-size: 0.88rem; color: #cfe0ea; line-height: 1.75; margin-top: 0.9rem; max-width: 520px; }
-
-    /* SECTIONS */
-    .section { padding: 4.5rem 2rem; }
-    .section-inner { max-width: 1200px; margin: 0 auto; }
-    .sec-head { text-align: center; margin-bottom: 2.8rem; }
-    .sec-label { font-size: 0.68rem; font-weight: 700; color: var(--yellow); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.5rem; }
-    .sec-head h2 { font-size: clamp(1.3rem, 2vw, 1.9rem); font-weight: 900; letter-spacing: -0.02em; color: var(--text); }
-    .sec-line { width: 44px; height: 3px; background: var(--yellow); border-radius: 2px; margin: 0.6rem auto 0; }
-
-    /* COMING SOON */
-    .soon-card {
-      max-width: 640px; margin: 0 auto; text-align: center;
-      background: var(--offwhite); border: 1.5px solid var(--border);
-      border-radius: 16px; padding: 3rem 2rem;
-    }
-    .soon-icon {
-      width: 68px; height: 68px; border-radius: 50%;
-      background: #fff8e1; border: 1.5px solid rgba(245,162,0,0.25);
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 1.3rem; font-size: 1.5rem; color: var(--yellow);
-    }
-    .soon-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.6rem; color: var(--text); }
-    .soon-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.75; max-width: 460px; margin: 0 auto 1.6rem; }
-    .soon-actions { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
-    .btn-yellow {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: var(--yellow); color: #000; border: none; border-radius: 8px;
-      font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 800;
-      padding: 0.75rem 1.5rem; cursor: pointer; text-decoration: none;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .btn-yellow:hover { background: var(--yellow-hover); transform: translateY(-1px); }
-    .btn-outline {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: transparent; color: var(--blue);
-      border: 1.5px solid var(--border); border-radius: 8px;
-      font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 700;
-      padding: 0.75rem 1.5rem; cursor: pointer; text-decoration: none;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .btn-outline:hover { border-color: var(--yellow); background: #fff; }
-
-    /* FOOTER */
-    footer { background: var(--blue-dark); border-top: 1px solid rgba(255,255,255,0.08); padding: 3rem 2rem 1.5rem; }
-    .footer-grid {
-      max-width: 1200px; margin: 0 auto;
-      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem;
-    }
-    .footer-brand .logo img { height: 46px; }
-    .footer-brand p { font-size: 0.78rem; color: #fff; margin-top: 0.85rem; line-height: 1.75; max-width: 230px; }
-    .footer-col h4 { font-size: 0.68rem; font-weight: 700; color: var(--yellow); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.9rem; }
-    .footer-col ul { list-style: none; }
-    .footer-col li { margin-bottom: 0.45rem; }
-    .footer-col a { color: #fff; text-decoration: none; font-size: 0.78rem; transition: color 0.2s; }
-    .footer-col a:hover { color: var(--yellow); }
-    .footer-bottom {
-      max-width: 1200px; margin: 0 auto;
-      border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.3rem;
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 0.72rem; color: #fff;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 960px) {
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      .nav-links { display: none; }
-    }
-    @media (max-width: 520px) {
-      .footer-grid { grid-template-columns: 1fr; }
-      .footer-bottom { flex-direction: column; gap: 0.4rem; text-align: center; }
-    }
-
-    /* MOBILE NAV */
-    .nav-hamburger {
-      display: none; flex-direction: column; gap: 4px; cursor: pointer;
-      padding: 4px; background: none; border: none;
-    }
-    .nav-hamburger span { display: block; width: 22px; height: 2px; background: #fff; border-radius: 2px; }
-    .mobile-menu {
-      display: none; position: fixed; top: 56px; left: 0; right: 0; z-index: 998;
-      background: var(--blue-dark); padding: 1rem 2rem; flex-direction: column; gap: 0.2rem;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 0.65rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .mobile-menu a:last-child { border-bottom: none; }
-    .mobile-menu a:hover { color: var(--yellow); }
-    .mobile-menu a.active { color: var(--yellow); }
-    @media (max-width: 960px) {
-      .nav-hamburger { display: flex; }
-    }
-  
-    /* The 9-item nav needs ~1044px; below that it wraps to two lines,
-       so hand over to the mobile menu earlier than the old 960px. */
-    @media (max-width: 1200px) {
-      .nav-links { display: none; }
-      .nav-account { display: none; }
-      .nav-hamburger { display: flex; }
-    }
-
-    /* ── MOBILE TYPE FLOOR ──
-       Most traffic is mobile and the desktop scale bottoms out
-       near 9.6px, which is not readable on a phone. Raises only
-       body/label text below 768px; desktop is untouched, and
-       icons + decorative badges are left alone. */
-    @media (max-width: 767px) {
-      .footer-bottom { font-size: 13px; }
-      .footer-brand p { font-size: 13px; }
-      .footer-col a { font-size: 13px; }
-      .footer-col h4 { font-size: 13px; }
-      .hero-label { font-size: 13px; }
-      .nav-phone { font-size: 13px; }
-      .sec-label { font-size: 13px; }
-    }
-    .legal { max-width: 820px; margin: 0 auto; }
-    .legal h2 {
-      font-size: 1.08rem; font-weight: 800; color: var(--blue);
-      margin: 2.2rem 0 0.6rem; letter-spacing: -0.01em;
-    }
-    .legal h2:first-of-type { margin-top: 0; }
-    .legal p, .legal li { font-size: 0.9rem; line-height: 1.75; color: #4a5a68; }
-    .legal p { margin-bottom: 0.8rem; }
-    .legal ul { margin: 0 0 0.9rem 1.1rem; }
-    .legal li { margin-bottom: 0.4rem; }
-    .legal strong { color: var(--text); }
-    .legal .updated {
-      font-size: 0.78rem; color: #8a97a3; border-left: 3px solid var(--yellow);
-      padding-left: 0.8rem; margin-bottom: 2rem;
-    }
-    .legal .todo {
-      background: #fff8ec; border: 1px solid #f0d9ad; border-radius: 8px;
-      padding: 0.55rem 0.8rem; font-size: 0.82rem; color: #7a5312;
-      display: inline-block; margin: 0.2rem 0 0.6rem;
-    }
-    .legal a { color: var(--blue); }
-    .legal ol { margin: 0 0 0.9rem 1.3rem; }
-    .legal ol > li { padding-left: 0.2rem; }
-    .legal li > ul { margin: 0.4rem 0 0.2rem 1.1rem; list-style: disc; }
-    .legal-contact { border-left: 3px solid var(--yellow); padding-left: 0.8rem; }
-    @media (max-width: 767px) {
-      .legal p, .legal li { font-size: 13px; }
-      .legal .updated, .legal .todo { font-size: 13px; }
-    }
-</style>
+  <script>document.documentElement.className += ' js';</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Inter:wght@400..700&amp;display=swap" />
+  <link rel="stylesheet" href="css/cc.css" />
+  <script src="js/cc-site.js" defer></script>
 </head>
 <body>
-<script src="js/cc-site.js"></script>
-
-<!-- NAV -->
-<nav>
-  <a href="/" class="logo">
-    <img src="images/logo-light.png" alt="Click Cabs - Your City, Your Ride" />
-  </a>
-  <ul class="nav-links">
-    <li><a href="/">Home</a></li>
-    <li><a href="local-rental.html">Local Rental</a></li>
-    <li><a href="airport-transfer.html">Airport Transfer</a></li>
-    <li><a href="outstation.html">Outstation</a></li>
-    <li><a href="tour-packages.html">Tour Packages</a></li>
-    <li><a href="corporate.html">Corporate</a></li>
-    <li><a href="blog.html">Blog</a></li>
-    <li><a href="news.html">News</a></li>
-    <li><a href="contact-us.html">Contact Us</a></li>
-  </ul>
-  <details class="nav-account">
-    <summary class="nav-account-btn"><span class="nav-account-avatar" aria-hidden="true"><i class="fas fa-user"></i></span><span class="nav-account-label">Log in</span><i class="fas fa-chevron-down nav-account-caret" aria-hidden="true"></i></summary>
-    <div class="nav-account-menu">
-      <p class="nav-acct-head">Log in as</p>
-      <a class="nav-acct-role" href="https://portal.clickcabs.in/user-login.html">
-        <span class="nav-acct-icon"><i class="fas fa-user" aria-hidden="true"></i></span>
-        <span class="nav-acct-text"><strong>Customer</strong><small>Book and manage your rides</small></span>
-      </a>
-      <a class="nav-acct-role" href="https://portal.clickcabs.in/vendor-login.html">
-        <span class="nav-acct-icon nav-acct-icon--partner"><i class="fas fa-car" aria-hidden="true"></i></span>
-        <span class="nav-acct-text"><strong>Cab Partner</strong><small>Drivers and cab owners</small></span>
-      </a>
-      <div class="nav-acct-new"><span class="nav-acct-newlabel">New here?</span><a href="https://portal.clickcabs.in/user-signup.html">Create an account</a> <span aria-hidden="true">&middot;</span> <a href="https://portal.clickcabs.in/vendor-signup.html">Become a partner</a></div>
+<a class="skip" href="#main">Skip to content</a>
+<!-- @partial header (edit partials/header.html, then run: node tools/sync-partials.mjs) -->
+<header class="site-head">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="Click Cabs home"><img src="images/logo.jpg" width="577" height="200" alt="Click Cabs — Your City, Your Ride" /></a>
+    <nav class="nav" aria-label="Main">
+      <a href="outstation.html">Outstation</a>
+      <a href="airport-transfer.html">Airport</a>
+      <a href="local-rental.html">Local rental</a>
+      <a href="tour-packages.html">Tours</a>
+      <a href="corporate.html">Corporate</a>
+      <a href="contact-us.html">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <details class="acct">
+        <summary class="acct-btn"><span class="acct-avatar"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#user"></use></svg></span><span class="acct-label">Log in</span><svg class="i acct-caret" aria-hidden="true" focusable="false"><use href="images/icons.svg#chevron-down"></use></svg></summary>
+        <div class="acct-menu">
+          <p class="acct-label">Log in as</p>
+          <a class="acct-role" href="https://portal.clickcabs.in/user-login.html"><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#user"></use></svg></span><span><strong>Customer</strong><small>Book and manage your rides</small></span></a>
+          <a class="acct-role" href="https://portal.clickcabs.in/vendor-login.html"><span class="sun"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#car"></use></svg></span><span><strong>Cab partner</strong><small>Drivers and cab owners</small></span></a>
+          <p class="acct-new">New here? <a href="https://portal.clickcabs.in/user-signup.html">Create an account</a> &middot; <a href="https://portal.clickcabs.in/vendor-signup.html">Become a partner</a></p>
+        </div>
+      </details>
+      <a href="tel:+919702290804" class="btn btn--call"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#phone"></use></svg><span>+91 97022 90804</span></a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#menu"></use></svg></button>
     </div>
-  </details>
-  <a href="tel:+919702290804" class="nav-phone">
-    <i class="fas fa-phone"></i>&nbsp; +91 97022 90804
-  </a>
-  <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+  </div>
+</header>
 
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="/">Home</a>
-  <a href="local-rental.html">Local Rental</a>
-  <a href="airport-transfer.html">Airport Transfer</a>
-  <a href="outstation.html">Outstation</a>
-  <a href="tour-packages.html">Tour Packages</a>
-  <a href="corporate.html">Corporate</a>
-  <a href="blog.html">Blog</a>
-  <a href="news.html">News</a>
-  <a href="contact-us.html">Contact Us</a>
-  <span class="mobile-menu-label">Customers</span>
-  <a href="https://portal.clickcabs.in/user-login.html"><i class="fas fa-user" aria-hidden="true"></i>&nbsp; Customer Log In</a>
-  <a href="https://portal.clickcabs.in/user-signup.html">Create an Account</a>
-  <span class="mobile-menu-label">Cab Partners</span>
-  <a href="https://portal.clickcabs.in/vendor-login.html"><i class="fas fa-car" aria-hidden="true"></i>&nbsp; Partner Log In</a>
-  <a href="https://portal.clickcabs.in/vendor-signup.html">Become a Partner</a>
-</div>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-inner">
-    <div class="hero-label">Legal</div>
-    <h1 class="hero-h1">Terms &amp; <span class="yellow">Conditions</span></h1>
-    <p class="hero-p">The terms that apply when you use the Click Cabs website or book a cab with us.</p>
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-scrim" data-close-drawer></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer-top">
+      <img src="images/logo.jpg" width="577" height="200" alt="Click Cabs" />
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close menu"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#x"></use></svg></button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="index.html">Home <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="outstation.html">Outstation <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="airport-transfer.html">Airport <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="local-rental.html">Local rental <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="tour-packages.html">Tours <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="corporate.html">Corporate <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="contact-us.html">Contact <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+    </nav>
+    <div class="drawer-group" data-acct-signedout>
+      <h3>Customers</h3>
+      <a href="https://portal.clickcabs.in/user-login.html"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#user"></use></svg> Customer log in</a>
+      <a href="https://portal.clickcabs.in/user-signup.html">Create an account</a>
+      <h3>Cab partners</h3>
+      <a href="https://portal.clickcabs.in/vendor-login.html"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#car"></use></svg> Partner log in</a>
+      <a href="https://portal.clickcabs.in/vendor-signup.html">Become a partner</a>
+    </div>
+    <div class="drawer-group" data-acct-signedin hidden>
+      <a href="#"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#logout"></use></svg> Log out</a>
+    </div>
+    <div class="drawer-cta">
+      <a class="btn btn--sun btn--block" href="tel:+919702290804"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#phone"></use></svg> Call +91 97022 90804</a>
+      <a class="btn btn--wa btn--block" href="https://wa.me/919702290804?text=Hi%20Click%20Cabs%2C%20I%20would%20like%20to%20book%20a%20cab." target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#whatsapp"></use></svg> Book on WhatsApp</a>
+    </div>
   </div>
 </div>
+<!-- /@partial -->
 
-<!-- POLICY -->
+<main id="main">
+<section class="phero phero--text">
+  
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Terms</span></nav>
+      <span class="eyebrow">Legal</span>
+      <h1>Terms &amp; <span class="hl">Conditions</span></h1>
+      <p class="phero-lede">The terms that apply when you use the Click Cabs website or book a cab with us.</p>
+    </div>
+  </div>
+</section>
+<div class="road" aria-hidden="true"></div>
 <section class="section">
-  <div class="section-inner">
-    <div class="legal">
-
-      <p class="updated">Effective date: 4 October 2026 &middot; Last updated: 4 October 2026</p>
+  <div class="wrap prose-wrap">
+    <aside class="toc" aria-label="On this page"><b>On this page</b><ol></ol></aside>
+    <article class="prose">
+<p class="updated">Effective date: 4 October 2026 &middot; Last updated: 4 October 2026</p>
 
       <p>These Terms &amp; Conditions (&ldquo;Terms&rdquo;) govern your access to and use of the Click Cabs website,
       booking services and transportation services provided by Gold E Fleet Solutions, operating under the brand
@@ -638,85 +386,75 @@
       Gold E Fleet Solutions<br>
       Email: <a href="mailto:info@clickcabs.in">info@clickcabs.in</a><br>
       Website: <a href="https://www.clickcabs.in">www.clickcabs.in</a></p>
-
-      <div class="soon-actions" style="margin-top:2.4rem;">
-        <a href="tel:+919702290804" class="btn-yellow"><i class="fas fa-phone"></i> Call Us</a>
-        <a href="contact-us.html" class="btn-outline"><i class="fas fa-envelope"></i> Contact Us</a>
-      </div>
-
-    </div>
+    </article>
   </div>
 </section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a href="/" class="logo">
-        <img src="images/logo-light.png" alt="Click Cabs - Your City, Your Ride" />
-      </a>
-      <p>Reliable, comfortable and affordable cab services across India with professional drivers.</p>
+</main>
+<!-- @partial footer (edit partials/footer.html, then run: node tools/sync-partials.mjs) -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="images/logo-light.png" width="623" height="200" alt="Click Cabs — Your City, Your Ride" loading="lazy" />
+        <p>Chauffeur-driven cabs from Mumbai: outstation trips, airport transfers, local rentals, tours and corporate travel.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/clickcabsofficial/" target="_blank" rel="noopener" aria-label="Click Cabs on Facebook"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#facebook"></use></svg></a>
+          <a href="https://www.instagram.com/clickcabs/" target="_blank" rel="noopener" aria-label="Click Cabs on Instagram"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#instagram"></use></svg></a>
+          <a href="https://www.linkedin.com/company/click-cabs/" target="_blank" rel="noopener" aria-label="Click Cabs on LinkedIn"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#linkedin"></use></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="outstation.html">Outstation cabs</a></li>
+          <li><a href="airport-transfer.html">Airport transfers</a></li>
+          <li><a href="local-rental.html">Local rentals</a></li>
+          <li><a href="tour-packages.html">Tour packages</a></li>
+          <li><a href="corporate.html">Corporate travel</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="index.html#fleet">Our fleet</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="contact-us.html">Contact us</a></li>
+          <li><a href="contact-us.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>Partners</h2>
+        <ul>
+          <li><a href="https://portal.clickcabs.in/vendor-signup.html">Driver registration</a></li>
+          <li><a href="https://portal.clickcabs.in/vendor-signup.html">Fleet owner partnership</a></li>
+          <li><a href="https://portal.clickcabs.in/vendor-login.html">Partner log in</a></li>
+          <li><a href="partner-terms.html">Partner terms</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="tel:+919702290804">+91 97022 90804</a></li>
+          <li><a href="mailto:bookings@clickcabs.in">bookings@clickcabs.in</a></li>
+          <li><a href="https://wa.me/919702290804?text=Hi%20Click%20Cabs%2C%20I%20would%20like%20to%20book%20a%20cab." target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li>Mumbai, Maharashtra</li>
+          <li>Open 24&times;7</li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-col">
-      <h4>Our Services</h4>
-      <ul>
-        <li><a href="outstation.html">Outstation Cabs</a></li>
-        <li><a href="airport-transfer.html">Airport Transfers</a></li>
-        <li><a href="local-rental.html">Local Rentals</a></li>
-        <li><a href="corporate.html">Corporate Travel</a></li>
-        <li><a href="tour-packages.html">Tour Packages</a></li>
-      </ul>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Click Cabs, operated by Gold E Fleet Solutions. All rights reserved.</span>
+      <span><a href="terms.html">Terms</a> &middot; <a href="terms.html#cancellation">Cancellation</a> &middot; <a href="privacy.html">Privacy</a></span>
     </div>
-    <div class="footer-col">
-      <h4>Company</h4>
-      <ul>
-        <li><a href="#">About Us</a></li>
-        <li><a href="index.html#fleet">Our Fleet</a></li>
-        <li><a href="#">Careers</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="news.html">News</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Support</h4>
-      <ul>
-        <li><a href="contact-us.html">Help Center</a></li>
-        <li><a href="terms.html">Terms &amp; Conditions</a></li>
-        <li><a href="privacy.html">Privacy Policy</a></li>
-        <li><a href="terms.html#cancellation">Cancellation Policy</a></li>
-        <li><a href="contact-us.html#faq">FAQ</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Become a Partner</h4>
-      <ul>
-        <li><a href="https://portal.clickcabs.in/vendor-signup.html">Driver Partner Registration</a></li>
-        <li><a href="https://portal.clickcabs.in/vendor-signup.html">Fleet Owner Partnership</a></li>
-        <li><a href="contact-us.html">Corporate Partnership Inquiry</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>&copy; 2026 Click Cabs. All Rights Reserved.</span>
-    <span>www.clickcabs.in</span>
   </div>
 </footer>
 
-<script>
-  // Mobile menu toggle
-  function toggleMenu() {
-    var menu = document.getElementById('mobileMenu');
-    if (menu) menu.classList.toggle('open');
-  }
-  document.addEventListener('click', function (e) {
-    var menu = document.getElementById('mobileMenu');
-    var btn = document.querySelector('.nav-hamburger');
-    if (!menu || !btn) return;
-    if (menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) {
-      menu.classList.remove('open');
-    }
-  });
-</script>
-
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="ab-call" href="tel:+919702290804"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#phone"></use></svg> Call</a>
+  <a class="ab-wa" href="https://wa.me/919702290804?text=Hi%20Click%20Cabs%2C%20I%20would%20like%20to%20book%20a%20cab." target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#whatsapp"></use></svg> WhatsApp</a>
+  <a class="ab-book" href="index.html#book" data-book><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#calendar-check"></use></svg> Book a cab</a>
+</nav>
+<!-- /@partial -->
 </body>
 </html>

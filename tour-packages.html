@@ -1,1530 +1,288 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tour Packages — Goa, Shirdi, Mahabaleshwar &amp; More | Click Cabs</title>
-  <meta name="theme-color" content="#01456c" />
-  <meta name="description" content="Curated tour packages with comfortable transport and trusted drivers. Goa, Kerala, Rajasthan, Shirdi, Lonavala and Mahabaleshwar itineraries." />
+  <meta name="description" content="Tour packages with comfortable transport and trusted drivers: Goa, Kerala, Rajasthan, Shirdi, Lonavala and Mahabaleshwar, each quoted to your dates and group." />
   <link rel="canonical" href="https://clickcabs.in/tour-packages.html" />
+  <meta name="theme-color" content="#01456c" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
   <meta property="og:site_name" content="Click Cabs" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content="Tour Packages — Goa, Shirdi, Mahabaleshwar &amp; More | Click Cabs" />
-  <meta property="og:description" content="Curated tour packages with comfortable transport and trusted drivers. Goa, Kerala, Rajasthan, Shirdi, Lonavala and Mahabaleshwar itineraries." />
+  <meta property="og:description" content="Tour packages with comfortable transport and trusted drivers: Goa, Kerala, Rajasthan, Shirdi, Lonavala and Mahabaleshwar, each quoted to your dates and group." />
   <meta property="og:url" content="https://clickcabs.in/tour-packages.html" />
   <meta property="og:image" content="https://clickcabs.in/images/tour.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tour Packages — Goa, Shirdi, Mahabaleshwar &amp; More | Click Cabs" />
-  <meta name="twitter:description" content="Curated tour packages with comfortable transport and trusted drivers. Goa, Kerala, Rajasthan, Shirdi, Lonavala and Mahabaleshwar itineraries." />
+  <meta name="twitter:description" content="Tour packages with comfortable transport and trusted drivers: Goa, Kerala, Rajasthan, Shirdi, Lonavala and Mahabaleshwar, each quoted to your dates and group." />
   <meta name="twitter:image" content="https://clickcabs.in/images/tour.jpg" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --blue: #01456c;
-      --blue-dark: #012e48;
-      --yellow: #f5a623;
-      --yellow-dark: #d4891a;
-      --hero-bg: #1a1208;
-      --white: #ffffff;
-      --offwhite: #f8f8f8;
-      --gray: #777777;
-      --text-dark: #1a1a1a;
-      --border-light: #e5e5e5;
-    }
-
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--white);
-      color: var(--text-dark);
-      overflow-x: hidden;
-    }
-
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      background: var(--blue);
-      padding: 0 2.5rem;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .logo {
-      display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0;
-    }
-    .logo img { height: 34px; width: auto; display: block; }
-    .footer-brand .logo img { height: 46px; }
-
-    .nav-links { display: flex; gap: 0; list-style: none; }
-    .nav-links a { color: #d4e3eb; text-decoration: none; font-size: 0.82rem; font-weight: 500; padding: 0.3rem 0.5rem; border-radius: 5px; transition: color 0.2s; }
-    .nav-links a:hover { color: #fff; }
-    .nav-links a.active { color: var(--yellow); border-bottom: 2px solid var(--yellow); }
-
-    .nav-phone { display: flex; align-items: center; gap: 0.5rem; background: var(--yellow); color: #111; font-size: 0.78rem; font-weight: 700; padding: 0.45rem 1rem; border-radius: 7px; text-decoration: none; }
-    /* ── "Log in" menu. Customers and cab partners get separate doors, the
-       way Uber separates riders from drivers. Staff (admin) log in at their
-       own address and are deliberately not listed here. It is a <details>
-       element, so it opens and works from the keyboard with no JavaScript;
-       js/cc-site.js only adds close-on-outside-click and close-on-Esc. ── */
-    .nav-account { position: relative; margin-right: 0.7rem; }
-    /* An account chip: a pill exactly as tall as the phone button (28px), a
-       yellow avatar disc that echoes it, and a hairline outline so it stays
-       clearly the secondary action. Open, it turns white to join the menu. */
-    .nav-account-btn {
-      list-style: none; cursor: pointer; user-select: none; box-sizing: border-box;
-      display: flex; align-items: center; gap: 0.5rem;
-      height: 28px; padding: 0 0.75rem 0 2px; border-radius: 999px;
-      color: #fff; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap;
-      border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.06);
-      transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
-    }
-    .nav-account-btn::-webkit-details-marker { display: none; }
-    .nav-account-avatar {
-      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--yellow, #f5a200); color: var(--blue, #01456c); font-size: 0.62rem;
-    }
-    .nav-account-btn:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.55); }
-    .nav-account[open] .nav-account-btn {
-      background: #fff; border-color: #fff; color: var(--blue, #01456c);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
-    }
-    .nav-account-btn:focus-visible { outline: 2px solid var(--yellow, #f5a200); outline-offset: 3px; }
-    .nav-account-caret { font-size: 0.56rem; opacity: 0.7; transition: transform 0.2s; }
-    .nav-account[open] .nav-account-caret { transform: rotate(180deg); opacity: 1; }
-    /* the menu grows out of the chip: a small pointer and a short slide-in */
-    .nav-account-menu::before {
-      content: ''; position: absolute; top: -5px; right: 16px; width: 11px; height: 11px;
-      background: #fff; transform: rotate(45deg); border-radius: 2px;
-    }
-    .nav-account[open] .nav-account-menu { animation: ccAcctIn 0.18s ease-out; }
-    @keyframes ccAcctIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) {
-      .nav-account[open] .nav-account-menu { animation: none; }
-      .nav-account-btn, .nav-account-caret { transition: none; }
-    }
-    .nav-account-menu {
-      position: absolute; right: 0; top: calc(100% + 10px); width: 300px; z-index: 1001;
-      background: #fff; border-radius: 12px; padding: 0.6rem;
-      box-shadow: 0 18px 48px rgba(1,30,50,0.28);
-    }
-    .nav-acct-head { font-size: 0.66rem; font-weight: 700; color: #8a97a3; text-transform: uppercase; letter-spacing: 0.08em; margin: 0.35rem 0.6rem 0.4rem; }
-    .nav-acct-role { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.6rem; border-radius: 9px; text-decoration: none; color: var(--text, #1a1a1a); }
-    .nav-acct-role:hover, .nav-acct-role:focus-visible { background: var(--offwhite, #f5f5f5); outline: none; }
-    .nav-acct-icon { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #e8f1f8; color: var(--blue, #01456c); font-size: 0.95rem; }
-    .nav-acct-icon--partner { background: #fff6e0; color: #b87800; }
-    .nav-acct-text { display: flex; flex-direction: column; line-height: 1.3; }
-    .nav-acct-text strong { font-size: 0.86rem; font-weight: 700; }
-    .nav-acct-text small { font-size: 0.74rem; color: var(--gray, #666); }
-    .nav-acct-new { border-top: 1px solid var(--border, #e0e0e0); margin-top: 0.4rem; padding: 0.7rem 0.6rem 0.35rem; font-size: 0.74rem; color: var(--gray, #666); line-height: 1.6; }
-    .nav-acct-new a { color: var(--blue, #01456c); font-weight: 700; text-decoration: none; }
-    .nav-acct-newlabel { display: block; margin-bottom: 0.1rem; }
-    .nav-acct-new a:hover { text-decoration: underline; }
-    .mobile-menu-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--yellow, #f5a200); margin-top: 0.8rem; padding-top: 0.9rem; border-top: 1px solid rgba(255,255,255,0.15); }
-
-    /* ── HERO (image bg, same shape as homepage's gradient hero) ── */
-    .hero {
-      padding-top: 60px;
-      min-height: 560px;
-      background: linear-gradient(rgba(10,7,2,0.55), rgba(10,7,2,0.75)), url('images/tour.jpg') center/cover no-repeat;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(245,166,35,0.06) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none; }
-
-    .hero-inner { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 3rem 3rem 2rem; position: relative; z-index: 2; max-width: 1300px; margin: 0 auto; width: 100%; }
-
-    .hero-eyebrow { font-size: 0.72rem; font-weight: 700; color: var(--yellow); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1.2rem; }
-
-    .hero-h1 { font-size: clamp(2rem, 3.2vw, 3rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; color: #fff; margin-bottom: 0.3rem; }
-    .hero-h1 .yellow { color: var(--yellow); display: block; }
-
-    .hero-sub { font-size: 0.88rem; color: #ddd; line-height: 1.7; max-width: 460px; margin-top: 1rem; }
-
-    /* ── BOOKING BAR (overlaps bottom of hero, like airport-transfer) ── */
-
-  /* ---- Real booking box (with Google address suggestions) ---- */
-  .cc-box-wrap { padding: 0 2rem; position: relative; z-index: 20; }
-  .cc-box {
-    max-width: 1180px; margin: -45px auto 0;
-    background: #fff; border-radius: 14px; padding: 1.2rem 1.4rem;
-    box-shadow: 0 12px 44px rgba(0,0,0,0.20);
-    display: flex; align-items: flex-end; gap: 0.9rem; flex-wrap: wrap;
-  }
-  .cc-field { flex: 1; min-width: 165px; display: flex; flex-direction: column; gap: 0.3rem; }
-  .cc-field label {
-    font-size: 0.6rem; font-weight: 700; color: #999;
-    text-transform: uppercase; letter-spacing: 0.08em;
-  }
-  .cc-input {
-    display: flex; align-items: center; gap: 0.5rem;
-    border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 0.6rem 0.8rem;
-    background: #fff;
-  }
-  .cc-input:focus-within { border-color: #01456c; }
-  .cc-input i { color: #bbb; font-size: 0.8rem; flex-shrink: 0; }
-  .cc-input input, .cc-input select {
-    border: none; outline: none; flex: 1; background: transparent;
-    font-family: 'Inter', sans-serif; font-size: 0.83rem; color: #333;
-    min-width: 0; appearance: none;
-  }
-  .cc-go {
-    background: #f5a200; color: #000; border: none; border-radius: 8px;
-    font-family: 'Inter', sans-serif; font-size: 0.87rem; font-weight: 800;
-    padding: 0.8rem 1.7rem; cursor: pointer; white-space: nowrap;
-    display: flex; align-items: center; gap: 0.5rem;
-  }
-  .cc-go:hover { background: #d48e00; }
-  .cc-note {
-    max-width: 1180px; margin: 0.7rem auto 0; padding: 0 0.2rem;
-    font-size: 0.72rem; color: #888;
-  }
-  @media (max-width: 900px) {
-    .cc-box-wrap { padding: 0 1rem; }
-    .cc-box { margin: 1rem auto 0; flex-direction: column; align-items: stretch; }
-    .cc-go { justify-content: center; }
-  }
-
-    .booking-bar-wrap { padding: 0 2rem; background: #fff; }
-    .booking-bar {
-      background: #fff;
-      border-radius: 16px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-      padding: 1.4rem 1.6rem;
-      max-width: 1300px;
-      margin: -40px auto 0;
-      position: relative;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-    }
-
-    /* Uber/Rapido style trigger pill */
-    .ride-pill {
-      flex: 1; display: flex; align-items: center; gap: 0.9rem;
-      background: var(--offwhite); border: 1.5px solid var(--border-light);
-      border-radius: 100px; padding: 0.7rem 1.3rem; cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .ride-pill:hover { border-color: var(--blue); background: #eef4f7; }
-    .ride-pill-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; }
-    .ride-pill-text { flex: 1; text-align: left; }
-    .ride-pill-main { font-size: 0.84rem; font-weight: 700; color: var(--text-dark); }
-    .ride-pill-sub { font-size: 0.7rem; color: var(--gray); margin-top: 0.1rem; }
-    .ride-pill-chevron { color: var(--gray); font-size: 0.8rem; }
-
-    /* Modal */
-    .ride-modal-overlay {
-      position: fixed; inset: 0; background: rgba(1,14,22,0.55);
-      display: none; align-items: center; justify-content: center;
-      z-index: 2000; padding: 1rem;
-    }
-    .ride-modal-overlay.open { display: flex; }
-    .ride-modal {
-      background: #fff; border-radius: 18px; width: 100%; max-width: 420px;
-      padding: 1.6rem 1.5rem 1.4rem; box-shadow: 0 30px 80px rgba(0,0,0,0.35);
-      position: relative;
-    }
-    .ride-modal-close {
-      position: absolute; top: 1rem; right: 1rem; width: 32px; height: 32px;
-      border-radius: 50%; background: var(--offwhite); border: none;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-      color: var(--text-dark); font-size: 0.9rem;
-    }
-    .ride-modal h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 1.2rem; color: var(--blue); }
-    .ride-input-group { position: relative; margin-bottom: 0.9rem; }
-    .ride-row { display: flex; align-items: center; gap: 0.7rem; background: var(--offwhite); border: 1.5px solid var(--border-light); border-radius: 10px; padding: 0.75rem 0.9rem; position: relative; z-index: 1; margin-bottom: 0.6rem; }
-    .ride-row:focus-within { border-color: var(--blue); background: #fff; }
-    .ride-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
-    .ride-dot.pickup { background: var(--blue); }
-    .ride-dot.drop { background: #c62828; }
-    .ride-row input { border: none; outline: none; background: transparent; font-family: 'Inter', sans-serif; font-size: 0.85rem; width: 100%; color: var(--text-dark); }
-    .ride-row input::placeholder { color: #999; }
-    .ride-datetime { display: flex; gap: 0.6rem; margin-top: 0.9rem; }
-    .ride-dt-field { flex: 1; background: var(--offwhite); border: 1.5px solid var(--border-light); border-radius: 10px; padding: 0.65rem 0.8rem; }
-    .ride-dt-field label { display: block; font-size: 0.62rem; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.25rem; }
-    .ride-dt-field input { border: none; outline: none; background: transparent; font-family: 'Inter', sans-serif; font-size: 0.8rem; width: 100%; color: var(--text-dark); }
-    .ride-vehicle-field { margin-top: 0.6rem; background: var(--offwhite); border: 1.5px solid var(--border-light); border-radius: 10px; padding: 0.65rem 0.8rem; }
-    .ride-vehicle-field label { display: block; font-size: 0.62rem; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.25rem; }
-    .ride-vehicle-field select { border: none; outline: none; background: transparent; font-family: 'Inter', sans-serif; font-size: 0.8rem; width: 100%; color: var(--text-dark); }
-    .ride-confirm-btn {
-      width: 100%; margin-top: 1.2rem; background: var(--yellow); color: #111; border: none;
-      border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 800;
-      padding: 0.85rem; cursor: pointer; transition: background 0.2s;
-    }
-    .ride-confirm-btn:hover { background: var(--yellow-dark); }
-
-    .book-btn {
-      background: var(--yellow); color: #111; border: none; border-radius: 8px;
-      font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 800;
-      padding: 0.8rem 1.8rem; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-      transition: background 0.2s;
-    }
-    .book-btn:hover { background: var(--yellow-dark); }
-
-    /* ── SECTIONS ── */
-    .section { background: #fff; padding: 5rem 2rem; }
-    .section.tours-section { padding-top: 5rem; }
-    .section h2 { text-align: center; font-size: 2rem; font-weight: 900; margin-bottom: 0.5rem; }
-    .underline { width: 48px; height: 3px; background: var(--yellow); border-radius: 2px; margin: 0.6rem auto 2rem; }
-
-    /* ── POPULAR TOURS ── */
-    .tours-grid { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
-    .tour-card { border: 1.5px solid var(--border-light); border-radius: 12px; overflow: hidden; background: #fff; transition: all 0.25s; }
-    .tour-card:hover { border-color: var(--yellow); box-shadow: 0 8px 30px rgba(245,166,35,0.12); transform: translateY(-4px); }
-    .tour-card img { width: 100%; height: 120px; object-fit: cover; display: block; }
-    .tour-card-body { padding: 0.9rem 1rem 1.1rem; }
-    .tour-card-body h3 { font-weight: 800; margin-bottom: 0.5rem; font-size: 0.85rem; }
-    .tour-meta { display: flex; align-items: flex-start; gap: 0.35rem; font-size: 0.68rem; color: var(--gray); margin-bottom: 0.35rem; line-height: 1.3; }
-    .tour-meta i { color: var(--yellow); width: 12px; margin-top: 0.15rem; flex-shrink: 0; }
-
-    /* ── TOUR BENEFITS ── */
-    .why-section { background: var(--offwhite); }
-    .features { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.6rem; }
-    .feature-card { background: #fff; border: 1.5px solid var(--border-light); border-radius: 14px; padding: 2rem 1.2rem; text-align: center; transition: all 0.25s; }
-    .feature-card:hover { border-color: var(--yellow); box-shadow: 0 8px 30px rgba(245,166,35,0.12); transform: translateY(-4px); }
-    .feature-card i { font-size: 1.8rem; color: var(--blue); margin-bottom: 1rem; }
-    .feature-card h3 { font-weight: 800; margin-bottom: 0.5rem; font-size: 0.92rem; }
-    .feature-card p { color: var(--gray); font-size: 0.8rem; line-height: 1.6; }
-
-    /* ── APP STRIP ── */
-    .app-strip { background: var(--blue-dark); padding: 2.2rem 2rem; }
-    .app-strip-inner { max-width: 1300px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
-    .app-call { display: flex; align-items: center; gap: 0.9rem; }
-    .app-call i { color: var(--yellow); font-size: 1.5rem; }
-    .app-call-label { font-size: 0.7rem; color: #aaa; margin-bottom: 0.15rem; }
-    .app-call-number { font-size: 1.6rem; font-weight: 900; color: #fff; line-height: 1; }
-    .app-call-url { font-size: 0.72rem; color: #888; margin-top: 0.25rem; }
-    .app-center h4 { color: var(--yellow); font-size: 0.84rem; font-weight: 700; margin-bottom: 0.3rem; }
-    .app-center p { font-size: 0.74rem; color: #aaa; margin-bottom: 0.7rem; }
-    .app-badges { display: flex; gap: 0.6rem; }
-    .app-badge { background: #222; border: 1px solid #333; border-radius: 6px; padding: 0.4rem 0.85rem; display: flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; color: #ccc; text-decoration: none; }
-    .app-badge i { font-size: 1rem; color: #fff; }
-    .app-right img { height: 100px; object-fit: contain; }
-
-    /* ── FOOTER ── */
-    footer { background: var(--blue-dark); border-top: 1px solid rgba(255,255,255,0.08); padding: 3rem 2rem 1.5rem; color: #fff; }
-    .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
-    .footer-col h4 { font-size: 0.72rem; font-weight: 700; color: #f5a200; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 1rem; }
-    .footer-col ul { list-style: none; }
-    .footer-col ul li { margin-bottom: 0.5rem; }
-    .footer-col ul li a { text-decoration: none; color: #fff; font-size: 0.82rem; transition: color 0.2s; }
-    .footer-col ul li a:hover { color: var(--yellow); }
-    .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; color: #fff; }
-
-    @media (max-width: 960px) {
-      .nav-links { display: none; }
-      .booking-bar { flex-wrap: wrap; transform: translateY(20px); }
-      .ride-pill { flex-basis: 100%; order: 1; }
-      .book-btn { flex-basis: 100%; order: 2; }
-      .tours-grid { grid-template-columns: repeat(3, 1fr); }
-      .features { grid-template-columns: 1fr 1fr; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      .app-strip-inner { flex-direction: column; text-align: center; }
-      .app-badges { justify-content: center; }
-    }
-    @media (max-width: 600px) {
-      .tours-grid { grid-template-columns: repeat(2, 1fr); }
-      .features { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ---- Address search panel (Uber / Rapido style) ---- */
-    .cc-search-panel {
-      position: absolute; z-index: 100000; display: none;
-      background: #fff; border-radius: 12px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.22);
-      overflow: hidden auto; max-height: 320px;
-      font-family: 'Inter', sans-serif;
-      border: 1px solid #ececec;
-    }
-    .cc-search-row {
-      display: flex; align-items: flex-start; gap: 0.7rem;
-      padding: 0.65rem 0.9rem; cursor: pointer;
-      border-top: 1px solid #f4f4f4;
-    }
-    .cc-search-row:first-child { border-top: none; }
-    .cc-search-row:hover, .cc-search-row.on { background: #f6f8fa; }
-    .cc-search-ico {
-      width: 30px; height: 30px; border-radius: 50%;
-      background: #f1f3f5; color: #666;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; flex-shrink: 0; margin-top: 1px;
-    }
-    .cc-search-current .cc-search-ico { background: #e7f0f6; }
-    .cc-search-current .cc-search-main { color: #01456c; font-weight: 700; }
-    .cc-search-txt { min-width: 0; flex: 1; }
-    .cc-search-main {
-      font-size: 0.84rem; color: #1a1a1a; font-weight: 600;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .cc-search-sub {
-      font-size: 0.72rem; color: #8a8a8a; margin-top: 1px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .cc-search-head {
-      font-size: 0.62rem; font-weight: 800; color: #aaa;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      padding: 0.6rem 0.9rem 0.3rem; background: #fafafa;
-    }
-    .cc-search-note {
-      padding: 0.65rem 0.9rem; font-size: 0.76rem; color: #999;
-    }
-
-
-    /* ---- inline notice (instead of browser alert popups) ---- */
-    .cc-notice {
-      display: flex; align-items: center; gap: 0.5rem;
-      margin-top: 0.85rem; padding: 0.65rem 0.85rem;
-      background: #fff4f4; border: 1px solid #f3c9c9; border-radius: 8px;
-      color: #b3261e; font-size: 0.8rem; font-weight: 600;
-      font-family: 'Inter', sans-serif;
-      opacity: 0; transform: translateY(-4px);
-      transition: opacity .25s ease, transform .25s ease;
-    }
-    .cc-notice.in { opacity: 1; transform: translateY(0); }
-    .cc-notice i { font-size: 0.85rem; flex-shrink: 0; }
-    .cc-invalid {
-      outline: none !important;
-      box-shadow: 0 0 0 2px rgba(179,38,30,0.35) !important;
-      border-radius: 6px;
-    }
-
-  
-    /* ── MOBILE NAV ── */
-    .nav-hamburger {
-      display: none; flex-direction: column; gap: 4px; cursor: pointer;
-      padding: 4px; background: none; border: none;
-    }
-    .nav-hamburger span { display: block; width: 22px; height: 2px; background: #fff; border-radius: 2px; }
-    .mobile-menu {
-      display: none; position: fixed; top: 60px; left: 0; right: 0; z-index: 998;
-      background: var(--blue-dark); padding: 1rem 2rem; flex-direction: column; gap: 0.2rem;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 0.65rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .mobile-menu a:last-child { border-bottom: none; }
-    .mobile-menu a:hover { color: var(--yellow); }
-    .mobile-menu a.active { color: var(--yellow); }
-    @media (max-width: 960px) {
-      .nav-hamburger { display: flex; }
-    }
-
-    /* The 9-item nav needs ~1044px; below that it wraps to two lines,
-       so hand over to the mobile menu earlier than the old 960px. */
-    @media (max-width: 1200px) {
-      .nav-links { display: none; }
-      .nav-account { display: none; }
-      .nav-hamburger { display: flex; }
-    }
-
-    /* ── MOBILE TYPE FLOOR ──
-       Most traffic is mobile and the desktop scale bottoms out
-       near 9.6px, which is not readable on a phone. Raises only
-       body/label text below 768px; desktop is untouched, and
-       icons + decorative badges are left alone. */
-    @media (max-width: 767px) {
-      .cc-field label { font-size: 13px; }
-      .cc-note { font-size: 13px; }
-      .cc-search-head { font-size: 13px; }
-      .cc-search-note { font-size: 13px; }
-      .cc-search-sub { font-size: 13px; }
-      .feature-card p { font-size: 13px; }
-      .footer-bottom { font-size: 13px; }
-      .footer-col h4 { font-size: 13px; }
-      .hero-eyebrow { font-size: 13px; }
-      .nav-phone { font-size: 13px; }
-      .ride-dt-field input { font-size: 13px; }
-      .ride-dt-field label { font-size: 13px; }
-      .ride-pill-sub { font-size: 13px; }
-      .ride-vehicle-field label { font-size: 13px; }
-      .ride-vehicle-field select { font-size: 13px; }
-      .tour-meta { font-size: 13px; }
-    }
-
-    /* App is in development - badges are not links yet. */
-    .app-badge[aria-disabled="true"] { cursor: default; opacity: 0.92; }
-    .app-badge-soon {
-      display: block; font-size: 0.58rem; font-weight: 700; line-height: 1;
-      text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; margin-top: 2px;
-    }
-
-    /* ── BOOKING INPUT TAP TARGETS ──
-       The inputs themselves were only 16-18px tall, so the tappable area on
-       a phone was a thin strip inside a taller padded row. Giving the input
-       its own height makes the whole row tappable. Mobile only. */
-    @media (max-width: 767px) {
-      .cc-input, .wfield-row { padding-top: 0.3rem; padding-bottom: 0.3rem; }
-      .cc-input input, .cc-input select,
-      .wfield-row input, .wfield-row select {
-        min-height: 40px; font-size: 16px;
-      }
-    }
-
-    /* ── APP SECTION TYPE FLOOR ──
-       App section was going to be removed, then kept. Same 13px
-       mobile floor as the rest of the body copy. */
-    @media (max-width: 767px) {
-      .app-badge { font-size: 13px; }
-      .app-call-label { font-size: 13px; }
-      .app-call-url { font-size: 13px; }
-      .app-center p { font-size: 13px; }
-      .app-badge-soon { font-size: 11px; }
-    }
-
-    /* ── TOUR DETAIL + ENQUIRY MODAL ── */
-    .tour-card { cursor: pointer; }
-    .tour-card:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
-    .tm-overlay {
-      position: fixed; inset: 0; z-index: 3000;
-      background: rgba(1,14,22,0.62); backdrop-filter: blur(2px);
-      display: none; align-items: center; justify-content: center; padding: 1.2rem;
-    }
-    .tm-overlay.open { display: flex; }
-    .tm {
-      background: #fff; border-radius: 16px; width: 100%; max-width: 860px;
-      max-height: 92vh; overflow: hidden auto; position: relative;
-      box-shadow: 0 30px 90px rgba(0,0,0,0.4);
-      display: grid; grid-template-columns: 1fr 1fr;
-    }
-    .tm-close {
-      position: absolute; top: 12px; right: 12px; z-index: 3;
-      width: 34px; height: 34px; border-radius: 50%; border: none; cursor: pointer;
-      background: rgba(0,0,0,0.55); color: #fff; font-size: 1.1rem; line-height: 1;
-    }
-    .tm-close:hover { background: rgba(0,0,0,0.78); }
-    .tm-left { background: var(--offwhite); }
-    .tm-left img { width: 100%; height: 190px; object-fit: cover; display: block; }
-    .tm-info { padding: 1.3rem 1.4rem; }
-    .tm-info h3 { font-size: 1.15rem; font-weight: 900; margin-bottom: 0.35rem; }
-    .tm-dur {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      background: #fff8e1; border: 1px solid rgba(245,166,35,0.35); color: #8a5d00;
-      border-radius: 20px; padding: 0.25rem 0.7rem;
-      font-size: 0.7rem; font-weight: 700; margin-bottom: 0.85rem;
-    }
-    .tm-blurb { font-size: 0.82rem; color: var(--gray); line-height: 1.75; margin-bottom: 1rem; }
-    .tm-hi { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
-    .tm-hi span {
-      background: #fff; border: 1px solid var(--border-light, #e5e5e5);
-      border-radius: 4px; padding: 0.2rem 0.5rem; font-size: 0.7rem; color: #444;
-    }
-    .tm-note {
-      font-size: 0.72rem; color: #888; line-height: 1.6;
-      border-top: 1px solid #e5e5e5; padding-top: 0.8rem;
-    }
-    .tm-right { padding: 1.4rem 1.4rem 1.5rem; }
-    .tm-right h4 { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.15rem; }
-    .tm-right > p { font-size: 0.75rem; color: var(--gray); margin-bottom: 1rem; }
-    .tm-field { margin-bottom: 0.7rem; }
-    .tm-field label {
-      display: block; font-size: 0.65rem; font-weight: 700; color: #888;
-      text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.25rem;
-    }
-    .tm-field input, .tm-field select, .tm-field textarea {
-      width: 100%; border: 1.5px solid #e0e0e0; border-radius: 8px;
-      padding: 0.6rem 0.75rem; font-family: 'Inter', sans-serif;
-      font-size: 0.83rem; color: #333; outline: none; background: #fff;
-    }
-    .tm-field textarea { resize: vertical; min-height: 62px; }
-    .tm-field input:focus, .tm-field select:focus, .tm-field textarea:focus { border-color: var(--blue); }
-    .tm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-    .tm-send {
-      width: 100%; margin-top: 0.5rem; background: var(--yellow); color: #111;
-      border: none; border-radius: 9px; font-family: 'Inter', sans-serif;
-      font-size: 0.88rem; font-weight: 800; padding: 0.8rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
-    }
-    .tm-send:hover { background: var(--yellow-dark, #d4891a); }
-    .tm-send[disabled] { opacity: 0.6; cursor: default; }
-    .tm-status { font-size: 0.75rem; margin-top: 0.6rem; line-height: 1.6; display: none; }
-    .tm-status.show { display: block; }
-    .tm-status.ok { color: #1b7f3b; }
-    .tm-status.err { color: #b3261e; }
-    @media (max-width: 780px) {
-      .tm { grid-template-columns: 1fr; }
-      .tm-left img { height: 150px; }
-    }
-    @media (max-width: 767px) {
-      .tm-field input, .tm-field select, .tm-field textarea { font-size: 16px; min-height: 40px; }
-      .tm-blurb, .tm-note, .tm-right > p { font-size: 13px; }
-    }
-</style>
+  <script>document.documentElement.className += ' js';</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Inter:wght@400..700&amp;display=swap" />
+  <link rel="stylesheet" href="css/cc.css" />
+  <link rel="preload" as="image" href="images/opt/tour.webp" fetchpriority="high" />
+  <script src="js/cc-site.js" defer></script>
+  <script src="js/cc-forms.js" defer></script>
+  <script src="js/cc-places.js" defer></script>
   <script type="module" src="js/cc-booking.js"></script>
-  <link rel="stylesheet" href="css/cc-select.css" />
 </head>
 <body>
-<script src="js/cc-site.js"></script>
-
-<nav>
-  <a href="/" class="logo">
-    <img src="images/logo-light.png" alt="Click Cabs - Your City, Your Ride" />
-  </a>
-  <ul class="nav-links">
-    <li><a href="/">Home</a></li>
-    <li><a href="local-rental.html">Local Rental</a></li>
-    <li><a href="airport-transfer.html">Airport Transfer</a></li>
-    <li><a href="outstation.html">Outstation</a></li>
-    <li><a href="tour-packages.html" class="active">Tour Packages</a></li>
-    <li><a href="corporate.html">Corporate</a></li>
-    <li><a href="blog.html">Blog</a></li>
-    <li><a href="news.html">News</a></li>
-    <li><a href="contact-us.html">Contact Us</a></li>
-  </ul>
-  <details class="nav-account">
-    <summary class="nav-account-btn"><span class="nav-account-avatar" aria-hidden="true"><i class="fas fa-user"></i></span><span class="nav-account-label">Log in</span><i class="fas fa-chevron-down nav-account-caret" aria-hidden="true"></i></summary>
-    <div class="nav-account-menu">
-      <p class="nav-acct-head">Log in as</p>
-      <a class="nav-acct-role" href="https://portal.clickcabs.in/user-login.html">
-        <span class="nav-acct-icon"><i class="fas fa-user" aria-hidden="true"></i></span>
-        <span class="nav-acct-text"><strong>Customer</strong><small>Book and manage your rides</small></span>
-      </a>
-      <a class="nav-acct-role" href="https://portal.clickcabs.in/vendor-login.html">
-        <span class="nav-acct-icon nav-acct-icon--partner"><i class="fas fa-car" aria-hidden="true"></i></span>
-        <span class="nav-acct-text"><strong>Cab Partner</strong><small>Drivers and cab owners</small></span>
-      </a>
-      <div class="nav-acct-new"><span class="nav-acct-newlabel">New here?</span><a href="https://portal.clickcabs.in/user-signup.html">Create an account</a> <span aria-hidden="true">&middot;</span> <a href="https://portal.clickcabs.in/vendor-signup.html">Become a partner</a></div>
+<a class="skip" href="#main">Skip to content</a>
+<!-- @partial header (edit partials/header.html, then run: node tools/sync-partials.mjs) -->
+<header class="site-head">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="Click Cabs home"><img src="images/logo.jpg" width="577" height="200" alt="Click Cabs — Your City, Your Ride" /></a>
+    <nav class="nav" aria-label="Main">
+      <a href="outstation.html">Outstation</a>
+      <a href="airport-transfer.html">Airport</a>
+      <a href="local-rental.html">Local rental</a>
+      <a href="tour-packages.html" aria-current="page">Tours</a>
+      <a href="corporate.html">Corporate</a>
+      <a href="contact-us.html">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <details class="acct">
+        <summary class="acct-btn"><span class="acct-avatar"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#user"></use></svg></span><span class="acct-label">Log in</span><svg class="i acct-caret" aria-hidden="true" focusable="false"><use href="images/icons.svg#chevron-down"></use></svg></summary>
+        <div class="acct-menu">
+          <p class="acct-label">Log in as</p>
+          <a class="acct-role" href="https://portal.clickcabs.in/user-login.html"><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#user"></use></svg></span><span><strong>Customer</strong><small>Book and manage your rides</small></span></a>
+          <a class="acct-role" href="https://portal.clickcabs.in/vendor-login.html"><span class="sun"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#car"></use></svg></span><span><strong>Cab partner</strong><small>Drivers and cab owners</small></span></a>
+          <p class="acct-new">New here? <a href="https://portal.clickcabs.in/user-signup.html">Create an account</a> &middot; <a href="https://portal.clickcabs.in/vendor-signup.html">Become a partner</a></p>
+        </div>
+      </details>
+      <a href="tel:+919702290804" class="btn btn--call"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#phone"></use></svg><span>+91 97022 90804</span></a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#menu"></use></svg></button>
     </div>
-  </details>
-  <a href="tel:+919702290804" class="nav-phone">
-    <i class="fas fa-phone"></i>&nbsp; +91 97022 90804
-  </a>
-  <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+  </div>
+</header>
 
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="/">Home</a>
-  <a href="local-rental.html">Local Rental</a>
-  <a href="airport-transfer.html">Airport Transfer</a>
-  <a href="outstation.html">Outstation</a>
-  <a href="tour-packages.html" class="active">Tour Packages</a>
-  <a href="corporate.html">Corporate</a>
-  <a href="blog.html">Blog</a>
-  <a href="news.html">News</a>
-  <a href="contact-us.html">Contact Us</a>
-  <span class="mobile-menu-label">Customers</span>
-  <a href="https://portal.clickcabs.in/user-login.html"><i class="fas fa-user" aria-hidden="true"></i>&nbsp; Customer Log In</a>
-  <a href="https://portal.clickcabs.in/user-signup.html">Create an Account</a>
-  <span class="mobile-menu-label">Cab Partners</span>
-  <a href="https://portal.clickcabs.in/vendor-login.html"><i class="fas fa-car" aria-hidden="true"></i>&nbsp; Partner Log In</a>
-  <a href="https://portal.clickcabs.in/vendor-signup.html">Become a Partner</a>
-</div>
-
-
-<div class="hero">
-  <div class="hero-inner">
-    <div class="hero-eyebrow">Tour Packages</div>
-    <h1 class="hero-h1">
-      Discover India
-      <span class="yellow">One Journey At A Time</span>
-    </h1>
-    <p class="hero-sub">Curated travel experiences with comfortable transportation and trusted drivers.</p>
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-scrim" data-close-drawer></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer-top">
+      <img src="images/logo.jpg" width="577" height="200" alt="Click Cabs" />
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close menu"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#x"></use></svg></button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="index.html">Home <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="outstation.html">Outstation <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="airport-transfer.html">Airport <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="local-rental.html">Local rental <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="tour-packages.html" aria-current="page">Tours <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="corporate.html">Corporate <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+      <a href="contact-us.html">Contact <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></a>
+    </nav>
+    <div class="drawer-group" data-acct-signedout>
+      <h3>Customers</h3>
+      <a href="https://portal.clickcabs.in/user-login.html"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#user"></use></svg> Customer log in</a>
+      <a href="https://portal.clickcabs.in/user-signup.html">Create an account</a>
+      <h3>Cab partners</h3>
+      <a href="https://portal.clickcabs.in/vendor-login.html"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#car"></use></svg> Partner log in</a>
+      <a href="https://portal.clickcabs.in/vendor-signup.html">Become a partner</a>
+    </div>
+    <div class="drawer-group" data-acct-signedin hidden>
+      <a href="#"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#logout"></use></svg> Log out</a>
+    </div>
+    <div class="drawer-cta">
+      <a class="btn btn--sun btn--block" href="tel:+919702290804"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#phone"></use></svg> Call +91 97022 90804</a>
+      <a class="btn btn--wa btn--block" href="https://wa.me/919702290804?text=Hi%20Click%20Cabs%2C%20I%20would%20like%20to%20book%20a%20cab." target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#whatsapp"></use></svg> Book on WhatsApp</a>
+    </div>
   </div>
 </div>
+<!-- /@partial -->
 
-<div class="cc-box-wrap">
-  <div class="cc-box">
-    <div class="cc-field">
-      <label for="tpPickup">Pickup City</label>
-      <div class="cc-input">
-        <i class="fas fa-map-marker-alt"></i>
-        <input type="text" data-role="pickup" id="tpPickup" placeholder="Where do we pick you up?" />
-      </div>
+<main id="main">
+<section class="phero">
+  <div class="phero-media"><img src="images/opt/tour.webp" width="1600" height="885" alt="" fetchpriority="high" /></div>
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Tour packages</span></nav>
+      <span class="eyebrow">Tour packages</span>
+      <h1>Discover India, <span class="hl">one journey at a time</span></h1>
+      <p class="phero-lede">Curated trips with comfortable transport and trusted drivers. Every tour is quoted to your itinerary, dates and group size, so send your details and we come back with a package price.</p>
+      <ul class="chips chips--light"><li class="chip"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#map"></use></svg> Custom itineraries</li><li class="chip"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#steering"></use></svg> Professional drivers</li><li class="chip"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#users"></use></svg> Family-friendly</li><li class="chip"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#tag"></use></svg> Transparent packages</li></ul>
     </div>
-    <div class="cc-field">
-      <label for="tpDest">Destination</label>
-      <div class="cc-input">
-        <i class="fas fa-route"></i>
-        <select id="tpDest">
-          <option>Goa Tour</option>
-          <option>Mahabaleshwar Tour</option>
-          <option>Lonavala Tour</option>
-          <option>Shirdi Tour</option>
-          <option>Rajasthan Tour</option>
-          <option>Kerala Tour</option>
-          <option>Custom Itinerary</option>
-        </select>
+    <div class="bk-card" id="book">
+    <div class="bk-card-head"><h2>Plan my tour</h2><span class="bk-live">Booking 24&times;7</span></div>
+    <form class="bk" id="f-tour" data-cc-form data-service="tour" data-label="a TOUR PACKAGE" data-intro="Hi ClickCabs, I would like to enquire about a TOUR PACKAGE." data-outro="Please share the itinerary and package price." data-date-label="Start date" data-pax-label="Travellers" novalidate>
+      <input type="text" name="hp" class="cc-hp" data-role="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label class="fld"><span class="fld-l">Tour</span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#map"></use></svg><select name="tour" required><option selected>Goa Tour</option><option>Mahabaleshwar Tour</option><option>Lonavala Tour</option><option>Shirdi Tour</option><option>Rajasthan Tour</option><option>Kerala Tour</option><option>Custom tour</option></select></span></label>
+      <div class="bk-row">
+        <label class="fld"><span class="fld-l">Start date</span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#calendar"></use></svg><input name="date" type="date" required /></span></label>
+        <label class="fld"><span class="fld-l">Travellers</span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#users"></use></svg><select name="passengers"><option>1-2</option><option selected>3-4</option><option>5-7</option><option>8-12</option><option>12+</option></select></span></label>
       </div>
-    </div>
-    <div class="cc-field" style="max-width:165px;">
-      <label for="tpDate">Start Date</label>
-      <div class="cc-input">
-        <i class="fas fa-calendar"></i>
-        <input type="date" data-role="date" id="tpDate" />
+      <label class="fld"><span class="fld-l">Vehicle</span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#car"></use></svg><select name="vehicle"><option>Dzire</option><option>WagonR</option><option>Ertiga</option><option selected>Innova Crysta</option><option>Tempo Traveller</option></select></span></label>
+      <label class="fld"><span class="fld-l">Your name</span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#user"></use></svg><input name="name" type="text" placeholder="Full name" required autocomplete="name" /></span></label>
+      <div class="bk-row">
+        <label class="fld"><span class="fld-l">Mobile</span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#phone"></use></svg><input name="phone" type="tel" placeholder="10-digit mobile" required inputmode="tel" autocomplete="tel" maxlength="16" /></span></label>
+        <label class="fld"><span class="fld-l">Email <em>(optional)</em></span><span class="fld-c"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#mail"></use></svg><input name="email" type="email" placeholder="you@email.com" autocomplete="email" /></span></label>
       </div>
-    </div>
-    <div class="cc-field" style="max-width:130px;">
-      <label for="tpPax">Travellers</label>
-      <div class="cc-input">
-        <i class="fas fa-users"></i>
-        <select id="tpPax">
-          <option>1-2</option><option selected>3-4</option>
-          <option>5-7</option><option>8-12</option><option>12+</option>
-        </select>
-      </div>
-    </div>
-    <div class="cc-field" style="max-width:130px;">
-      <label for="tpNights">Nights</label>
-      <div class="cc-input">
-        <i class="fas fa-moon"></i>
-        <select id="tpNights">
-          <option>1</option><option selected>2</option>
-          <option>3</option><option>4</option><option>5+</option>
-        </select>
-      </div>
-    </div>
-    <div class="cc-field" style="max-width:190px;">
-      <label for="tpVehicle">Vehicle</label>
-      <div class="cc-input">
-        <i class="fas fa-car"></i>
-        <select id="tpVehicle" data-role="vehicle">
-          <option>Dzire</option>
-          <option>WagonR</option>
-          <option>Ertiga</option>
-          <option>Innova Crysta</option>
-          <option>Tempo Traveller</option>
-        </select>
-      </div>
-    </div>
-    <button class="cc-go" type="button" onclick="sendTourEnquiry()">
-      <i class="fab fa-whatsapp"></i> Plan My Tour
-    </button>
+      <label class="fld"><span class="fld-l">Anything else? <em>(optional)</em></span><span class="fld-c fld-c--plain"><textarea name="message" rows="2" placeholder="Pickup city, hotel preference, special requests…"></textarea></span></label>
+      <div class="bk-submit"><button class="btn btn--sun" type="submit"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#whatsapp"></use></svg> Get my tour quote</button></div>
+      <p class="bk-fine"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#check-circle"></use></svg><span>No payment now. We confirm the exact fare on WhatsApp within minutes.</span></p>
+    </form>
   </div>
-  <div class="cc-note">
-    <i class="fas fa-info-circle"></i>
-    Every tour is quoted to your itinerary — send your details and we'll come back with a package price.
   </div>
-</div>
+</section>
+<div class="road" aria-hidden="true"></div>
 
-
-<section class="section tours-section">
-  <h2>Popular Tours</h2>
-  <div class="underline"></div>
-  <div class="tours-grid">
-    <div class="tour-card" role="button" tabindex="0" onclick="openTour('Goa Tour')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTour('Goa Tour');}">
-      <img src="images/goa-tour.jpg" alt="Goa Tour" />
-      <div class="tour-card-body">
-        <h3>Goa Tour</h3>
-        <div class="tour-meta"><i class="fas fa-clock"></i> 3 Nights / 4 Days</div>
-        <div class="tour-meta"><i class="fas fa-map-marker-alt"></i> Beach, Sightseeing &amp; Water Activities</div>
-      </div>
-    </div>
-    <div class="tour-card" role="button" tabindex="0" onclick="openTour('Mahabaleshwar Tour')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTour('Mahabaleshwar Tour');}">
-      <img src="images/mahableshwar-tour.jpg" alt="Mahabaleshwar Tour" />
-      <div class="tour-card-body">
-        <h3>Mahabaleshwar Tour</h3>
-        <div class="tour-meta"><i class="fas fa-clock"></i> 2 Nights / 3 Days</div>
-        <div class="tour-meta"><i class="fas fa-map-marker-alt"></i> Hills, Points &amp; Strawberry Farms</div>
-      </div>
-    </div>
-    <div class="tour-card" role="button" tabindex="0" onclick="openTour('Lonavala Tour')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTour('Lonavala Tour');}">
-      <img src="images/lonavla-tour.jpg" alt="Lonavala Tour" />
-      <div class="tour-card-body">
-        <h3>Lonavala Tour</h3>
-        <div class="tour-meta"><i class="fas fa-clock"></i> 1 Night / 2 Days</div>
-        <div class="tour-meta"><i class="fas fa-map-marker-alt"></i> Adventure, Camps &amp; Sightseeing</div>
-      </div>
-    </div>
-    <div class="tour-card" role="button" tabindex="0" onclick="openTour('Shirdi Tour')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTour('Shirdi Tour');}">
-      <img src="images/shirdi-tour.jpg" alt="Shirdi Tour" />
-      <div class="tour-card-body">
-        <h3>Shirdi Tour</h3>
-        <div class="tour-meta"><i class="fas fa-clock"></i> 1 Night / 2 Days</div>
-        <div class="tour-meta"><i class="fas fa-map-marker-alt"></i> Temple Visit &amp; Local Sightseeing</div>
-      </div>
-    </div>
-    <div class="tour-card" role="button" tabindex="0" onclick="openTour('Rajasthan Tour')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTour('Rajasthan Tour');}">
-      <img src="images/rajesthan-tour.jpg" alt="Rajasthan Tour" />
-      <div class="tour-card-body">
-        <h3>Rajasthan Tour</h3>
-        <div class="tour-meta"><i class="fas fa-clock"></i> 4 Nights / 5 Days</div>
-        <div class="tour-meta"><i class="fas fa-map-marker-alt"></i> Heritage, Forts &amp; Cultural Experience</div>
-      </div>
-    </div>
-    <div class="tour-card" role="button" tabindex="0" onclick="openTour('Kerala Tour')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTour('Kerala Tour');}">
-      <img src="images/kerla-tour.jpg" alt="Kerala Tour" />
-      <div class="tour-card-body">
-        <h3>Kerala Tour</h3>
-        <div class="tour-meta"><i class="fas fa-clock"></i> 3 Nights / 4 Days</div>
-        <div class="tour-meta"><i class="fas fa-map-marker-alt"></i> Backwaters, Hills &amp; Nature</div>
-      </div>
+<section class="section" aria-labelledby="tours-h">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Popular tours</span><h2 id="tours-h">Six trips our customers keep coming back for</h2><p>Itinerary, inclusions and pricing are confirmed on enquiry. Pick a tour to pre-fill the form.</p></div>
+    <div class="grid grid-3">
+      <article class="icard rv rv-d0">
+        <div class="icard-img"><img src="images/opt/goa-tour.webp" width="900" height="600" alt="Goa Tour" loading="lazy" decoding="async" /></div>
+        <div class="icard-body">
+          <div class="icard-meta"><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#calendar"></use></svg> 3 nights / 4 days</span></div>
+          <h3>Goa Tour</h3>
+          <p>Beach, sightseeing &amp; water activities</p>
+          <div class="icard-foot"><button type="button" class="btn btn--ghost" data-book data-tour="Goa Tour">Get a quote <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></button></div>
+        </div>
+      </article>
+      <article class="icard rv rv-d1">
+        <div class="icard-img"><img src="images/opt/mahableshwar-tour.webp" width="900" height="600" alt="Mahabaleshwar Tour" loading="lazy" decoding="async" /></div>
+        <div class="icard-body">
+          <div class="icard-meta"><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#calendar"></use></svg> 2 nights / 3 days</span></div>
+          <h3>Mahabaleshwar Tour</h3>
+          <p>Hills, viewpoints &amp; strawberry farms</p>
+          <div class="icard-foot"><button type="button" class="btn btn--ghost" data-book data-tour="Mahabaleshwar Tour">Get a quote <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></button></div>
+        </div>
+      </article>
+      <article class="icard rv rv-d2">
+        <div class="icard-img"><img src="images/opt/lonavla-tour.webp" width="880" height="567" alt="Lonavala Tour" loading="lazy" decoding="async" /></div>
+        <div class="icard-body">
+          <div class="icard-meta"><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#calendar"></use></svg> 1 night / 2 days</span></div>
+          <h3>Lonavala Tour</h3>
+          <p>Adventure, camps &amp; sightseeing</p>
+          <div class="icard-foot"><button type="button" class="btn btn--ghost" data-book data-tour="Lonavala Tour">Get a quote <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></button></div>
+        </div>
+      </article>
+      <article class="icard rv rv-d0">
+        <div class="icard-img"><img src="images/opt/shirdi-tour.webp" width="900" height="591" alt="Shirdi Tour" loading="lazy" decoding="async" /></div>
+        <div class="icard-body">
+          <div class="icard-meta"><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#calendar"></use></svg> 1 night / 2 days</span></div>
+          <h3>Shirdi Tour</h3>
+          <p>Temple visit &amp; local sightseeing</p>
+          <div class="icard-foot"><button type="button" class="btn btn--ghost" data-book data-tour="Shirdi Tour">Get a quote <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></button></div>
+        </div>
+      </article>
+      <article class="icard rv rv-d1">
+        <div class="icard-img"><img src="images/opt/rajesthan-tour.webp" width="900" height="502" alt="Rajasthan Tour" loading="lazy" decoding="async" /></div>
+        <div class="icard-body">
+          <div class="icard-meta"><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#calendar"></use></svg> 4 nights / 5 days</span></div>
+          <h3>Rajasthan Tour</h3>
+          <p>Heritage, forts &amp; cultural experiences</p>
+          <div class="icard-foot"><button type="button" class="btn btn--ghost" data-book data-tour="Rajasthan Tour">Get a quote <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></button></div>
+        </div>
+      </article>
+      <article class="icard rv rv-d2">
+        <div class="icard-img"><img src="images/opt/kerla-tour.webp" width="900" height="501" alt="Kerala Tour" loading="lazy" decoding="async" /></div>
+        <div class="icard-body">
+          <div class="icard-meta"><span><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#calendar"></use></svg> 3 nights / 4 days</span></div>
+          <h3>Kerala Tour</h3>
+          <p>Backwaters, hills &amp; nature</p>
+          <div class="icard-foot"><button type="button" class="btn btn--ghost" data-book data-tour="Kerala Tour">Get a quote <svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#arrow-right"></use></svg></button></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="section why-section">
-  <h2>Tour Benefits</h2>
-  <div class="underline"></div>
-  <div class="features">
-    <div class="feature-card">
-      <i class="fas fa-map-location-dot"></i>
-      <h3>Custom Itineraries</h3>
-      <p>Tailor-made itineraries to match your interests and schedule.</p>
-    </div>
-    <div class="feature-card">
-      <i class="fas fa-user-tie"></i>
-      <h3>Professional Drivers</h3>
-      <p>Experienced, polite and verified drivers for a safe journey.</p>
-    </div>
-    <div class="feature-card">
-      <i class="fas fa-car-side"></i>
-      <h3>Comfortable Vehicles</h3>
-      <p>Well-maintained, spacious and hygienic vehicles.</p>
-    </div>
-    <div class="feature-card">
-      <i class="fas fa-tags"></i>
-      <h3>Affordable Packages</h3>
-      <p>Best value for money with transparent, no hidden charges.</p>
-    </div>
-    <div class="feature-card">
-      <i class="fas fa-users"></i>
-      <h3>Family-Friendly Travel</h3>
-      <p>Perfect for families, groups and solo travelers.</p>
+<section class="section section--white" aria-labelledby="ben-h">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Tour benefits</span><h2 id="ben-h">You plan the memories. We handle the road.</h2></div>
+    <div class="grid grid-3">
+      <div class="feat rv rv-d0"><div class="feat-ico"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#map"></use></svg></div><h3>Custom itineraries</h3><p>Tailor-made plans to match your interests and schedule.</p></div>
+      <div class="feat rv rv-d1"><div class="feat-ico"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#steering"></use></svg></div><h3>Professional drivers</h3><p>Experienced, polite and verified drivers for a safe journey.</p></div>
+      <div class="feat rv rv-d2"><div class="feat-ico"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#car"></use></svg></div><h3>Comfortable vehicles</h3><p>Well-maintained, spacious and hygienic vehicles.</p></div>
+      <div class="feat rv rv-d3"><div class="feat-ico"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#tag"></use></svg></div><h3>Affordable packages</h3><p>Good value with transparent pricing and no hidden charges.</p></div>
+      <div class="feat rv rv-d0"><div class="feat-ico"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#users"></use></svg></div><h3>Family-friendly travel</h3><p>Perfect for families, groups and solo travellers.</p></div>
+      <div class="feat rv rv-d1"><div class="feat-ico"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#headset"></use></svg></div><h3>Support on the road</h3><p>Reach our team 24&times;7 for the whole trip.</p></div>
     </div>
   </div>
 </section>
 
-<div class="app-strip">
-  <div class="app-strip-inner">
-    <div class="app-call">
-      <i class="fas fa-phone-alt"></i>
-      <div>
-        <div class="app-call-label">Call for Bookings</div>
-        <div class="app-call-number">+91 97022 90804</div>
-        <div class="app-call-url">www.clickcabs.in</div>
-      </div>
-    </div>
-    <div class="app-center">
-      <h4>Download Our App</h4>
-      <p>Quick bookings, exclusive offers &amp; easy cancellations.</p>
-      <div class="app-badges">
-        <span class="app-badge" aria-disabled="true"><i class="fab fa-google-play"></i> <span>Google Play<span class="app-badge-soon">Coming soon</span></span></span>
-        <span class="app-badge" aria-disabled="true"><i class="fab fa-apple"></i> <span>App Store<span class="app-badge-soon">Coming soon</span></span></span>
-      </div>
+<section class="cta" aria-label="Book a cab">
+  <div class="cta-media"><img src="images/opt/mahableshwar-tour.webp" width="900" height="600" alt="" loading="lazy" decoding="async" /></div>
+  <div class="wrap">
+    <div class="rv"><h2>Have a trip in mind <span>that is not listed?</span></h2><p>We plan custom tours too. Tell us where and when, and we will quote it.</p></div>
+    <div class="cta-actions rv rv-d1">
+      <a class="btn btn--sun btn--lg" href="tel:+919702290804"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#phone"></use></svg> +91 97022 90804</a>
+      <a class="btn btn--wa btn--lg" href="https://wa.me/919702290804?text=Hi%20Click%20Cabs%2C%20I%20would%20like%20to%20book%20a%20cab." target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#whatsapp"></use></svg> WhatsApp us</a>
     </div>
   </div>
-</div>
-
-
-<!-- TOUR DETAIL + ENQUIRY MODAL -->
-<div class="tm-overlay" id="tourModal" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
-  <div class="tm">
-    <button class="tm-close" onclick="closeTour()" aria-label="Close">&times;</button>
-    <div class="tm-left">
-      <img id="tmImg" alt="" />
-      <div class="tm-info">
-        <h3 id="tmTitle"></h3>
-        <div class="tm-dur"><i class="fas fa-clock"></i> <span id="tmDur"></span></div>
-        <p class="tm-blurb" id="tmBlurb"></p>
-        <div class="tm-hi" id="tmHi"></div>
-        <p class="tm-note">
-          Itinerary, inclusions and pricing are confirmed on enquiry &mdash; every tour
-          is quoted to your dates, group size and preferred vehicle.
-        </p>
-      </div>
-    </div>
-    <div class="tm-right">
-      <h4>Enquire about this tour</h4>
-      <p>Send your details and we&rsquo;ll come back with a package price.</p>
-      <div class="tm-field">
-        <label for="tmName">Your Name</label>
-        <input type="text" id="tmName" placeholder="Full name" />
-      </div>
-      <div class="tm-row">
-        <div class="tm-field">
-          <label for="tmPhone">Phone</label>
-          <input type="tel" id="tmPhone" placeholder="10-digit mobile" />
-        </div>
-        <div class="tm-field">
-          <label for="tmEmail">Email <span style="text-transform:none;font-weight:400;">(optional)</span></label>
-          <input type="email" id="tmEmail" placeholder="you@example.com" />
+</section>
+</main>
+<!-- @partial footer (edit partials/footer.html, then run: node tools/sync-partials.mjs) -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="images/logo-light.png" width="623" height="200" alt="Click Cabs — Your City, Your Ride" loading="lazy" />
+        <p>Chauffeur-driven cabs from Mumbai: outstation trips, airport transfers, local rentals, tours and corporate travel.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/clickcabsofficial/" target="_blank" rel="noopener" aria-label="Click Cabs on Facebook"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#facebook"></use></svg></a>
+          <a href="https://www.instagram.com/clickcabs/" target="_blank" rel="noopener" aria-label="Click Cabs on Instagram"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#instagram"></use></svg></a>
+          <a href="https://www.linkedin.com/company/click-cabs/" target="_blank" rel="noopener" aria-label="Click Cabs on LinkedIn"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#linkedin"></use></svg></a>
         </div>
       </div>
-      <div class="tm-row">
-        <div class="tm-field">
-          <label for="tmDate">Start Date</label>
-          <input type="date" id="tmDate" />
-        </div>
-        <div class="tm-field">
-          <label for="tmPax">Travellers</label>
-          <select id="tmPax">
-            <option>1-2</option><option selected>3-4</option>
-            <option>5-7</option><option>8-12</option><option>12+</option>
-          </select>
-        </div>
+      <div class="foot-col">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="outstation.html">Outstation cabs</a></li>
+          <li><a href="airport-transfer.html">Airport transfers</a></li>
+          <li><a href="local-rental.html">Local rentals</a></li>
+          <li><a href="tour-packages.html">Tour packages</a></li>
+          <li><a href="corporate.html">Corporate travel</a></li>
+        </ul>
       </div>
-      <div class="tm-field">
-        <label for="tmVehicle">Vehicle</label>
-        <select id="tmVehicle">
-          <option>Dzire</option>
-          <option>WagonR</option>
-          <option>Ertiga</option>
-          <option>Innova Crysta</option>
-          <option>Tempo Traveller</option>
-        </select>
+      <div class="foot-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="index.html#fleet">Our fleet</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="contact-us.html">Contact us</a></li>
+          <li><a href="contact-us.html#faq">FAQ</a></li>
+        </ul>
       </div>
-      <div class="tm-field">
-        <label for="tmMsg">Anything else? <span style="text-transform:none;font-weight:400;">(optional)</span></label>
-        <textarea id="tmMsg" placeholder="Pickup city, hotel preference, special requests..."></textarea>
+      <div class="foot-col">
+        <h2>Partners</h2>
+        <ul>
+          <li><a href="https://portal.clickcabs.in/vendor-signup.html">Driver registration</a></li>
+          <li><a href="https://portal.clickcabs.in/vendor-signup.html">Fleet owner partnership</a></li>
+          <li><a href="https://portal.clickcabs.in/vendor-login.html">Partner log in</a></li>
+          <li><a href="partner-terms.html">Partner terms</a></li>
+        </ul>
       </div>
-      <input type="text" class="cc-hp" data-role="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <button class="tm-send" id="tmSend" type="button" onclick="submitTourEnquiry()">
-        <i class="fab fa-whatsapp"></i> Send Enquiry
-      </button>
-      <div class="tm-status" id="tmStatus"></div>
+      <div class="foot-col">
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="tel:+919702290804">+91 97022 90804</a></li>
+          <li><a href="mailto:bookings@clickcabs.in">bookings@clickcabs.in</a></li>
+          <li><a href="https://wa.me/919702290804?text=Hi%20Click%20Cabs%2C%20I%20would%20like%20to%20book%20a%20cab." target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li>Mumbai, Maharashtra</li>
+          <li>Open 24&times;7</li>
+        </ul>
+      </div>
     </div>
-  </div>
-</div>
-
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a href="/" class="logo">
-        <img src="images/logo-light.png" alt="Click Cabs - Your City, Your Ride" />
-      </a>
-      <p style="font-size: 0.82rem; color: #fff; margin-top: 0.9rem; line-height: 1.7; max-width: 240px;">Reliable, comfortable and affordable cab services across India with professional drivers.</p>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Click Cabs, operated by Gold E Fleet Solutions. All rights reserved.</span>
+      <span><a href="terms.html">Terms</a> &middot; <a href="terms.html#cancellation">Cancellation</a> &middot; <a href="privacy.html">Privacy</a></span>
     </div>
-    <div class="footer-col">
-      <h4>Our Services</h4>
-      <ul>
-        <li><a href="outstation.html">Outstation Cabs</a></li>
-        <li><a href="airport-transfer.html">Airport Transfers</a></li>
-        <li><a href="local-rental.html">Local Rentals</a></li>
-        <li><a href="corporate.html">Corporate</a></li>
-        <li><a href="tour-packages.html">Tour Packages</a></li>
-        <li><a href="contact-us.html">Contact Us</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Company</h4>
-      <ul>
-        <li><a href="#">About Us</a></li>
-        <li><a href="index.html#fleet">Our Fleet</a></li>
-        <li><a href="#">Careers</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="news.html">News</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Support</h4>
-      <ul>
-        <li><a href="contact-us.html">Help Center</a></li>
-        <li><a href="terms.html">Terms &amp; Conditions</a></li>
-        <li><a href="privacy.html">Privacy Policy</a></li>
-        <li><a href="contact-us.html#faq">FAQ</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Become a Partner</h4>
-      <ul>
-        <li><a href="https://portal.clickcabs.in/vendor-signup.html">Driver Partner Registration</a></li>
-        <li><a href="https://portal.clickcabs.in/vendor-signup.html">Fleet Owner Partnership</a></li>
-        <li><a href="contact-us.html">Corporate Partnership Inquiry</a></li>
-        <li><a href="partner-terms.html">Partner Terms</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Click Cabs. All Rights Reserved.</span>
-    <span>www.clickcabs.in</span>
   </div>
 </footer>
 
-<script>
-
-  /* ---------- inline notices (replaces browser alert popups) ----------
-     A short message that slides in under the booking box and fades out,
-     plus a red outline on whichever field needs attention. Nothing to
-     dismiss, nothing blocking the page. */
-  function ccNotice(message, field) {
-    var host = (field && field.closest('.booking-widget, .cc-box')) ||
-               document.querySelector('.booking-widget, .cc-box');
-    if (!host) return;
-
-    var old = host.querySelector('.cc-notice');
-    if (old) old.remove();
-
-    var n = document.createElement('div');
-    n.className = 'cc-notice';
-    n.innerHTML = '<i class="fas fa-circle-info"></i><span></span>';
-    n.querySelector('span').textContent = message;
-    host.appendChild(n);
-    requestAnimationFrame(function () { n.classList.add('in'); });
-
-    if (field) {
-      field.classList.add('cc-invalid');
-      field.addEventListener('input', function clear() {
-        field.classList.remove('cc-invalid');
-        field.removeEventListener('input', clear);
-      });
-      try { field.focus({ preventScroll: true }); } catch (e) { field.focus(); }
-    }
-
-    clearTimeout(window.__ccNoticeTimer);
-    window.__ccNoticeTimer = setTimeout(function () {
-      n.classList.remove('in');
-      setTimeout(function () { n.remove(); }, 300);
-    }, 4200);
-  }
-
-
-  /* ============================================================
-     ADDRESS SEARCH — modelled on the Uber / Rapido pattern:
-       · suggestions drop straight under the field as you type
-       · "Use current location" pinned to the top of the list
-       · recently used places remembered and shown before typing
-       · the part you typed is highlighted in each result
-       · picking pickup jumps you to the drop field automatically
-
-     Runs on the Places API (New) REST endpoint and draws its own
-     list, so Google never injects markup into the page. If the
-     request fails the field simply stays a normal typing box.
-  ============================================================ */
-  var GOOGLE_MAPS_API_KEY = 'AIzaSyBPXLMtRomjw5kdtWyHKP4qpAvteUsqCzg';
-
-  (function () {
-    'use strict';
-
-    var ENDPOINT = 'https://places.googleapis.com/v1/places:autocomplete';
-    var RECENT_KEY = 'cc_recent_places';
-    var searchOffUntil = 0;   // pause briefly after a failure, then retry
-    var lastWarnAt = 0;
-
-    /* ---------- recent places ---------- */
-    function getRecent() {
-      try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); }
-      catch (e) { return []; }
-    }
-    function addRecent(place) {
-      try {
-        var list = getRecent().filter(function (p) { return p.full !== place.full; });
-        list.unshift(place);
-        localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 4)));
-      } catch (e) { /* private browsing */ }
-    }
-
-    /* ---------- highlight the typed part ---------- */
-    function highlight(text, term) {
-      var frag = document.createDocumentFragment();
-      var i = text.toLowerCase().indexOf(term.toLowerCase());
-      if (!term || i === -1) {
-        frag.appendChild(document.createTextNode(text));
-        return frag;
-      }
-      frag.appendChild(document.createTextNode(text.slice(0, i)));
-      var b = document.createElement('span');
-      b.style.cssText = 'font-weight:800;color:#01456c;';
-      b.textContent = text.slice(i, i + term.length);
-      frag.appendChild(b);
-      frag.appendChild(document.createTextNode(text.slice(i + term.length)));
-      return frag;
-    }
-
-    function fetchSuggestions(text, cb) {
-      if (Date.now() < searchOffUntil) return cb([], 'paused');
-      fetch(ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Goog-Api-Key': GOOGLE_MAPS_API_KEY
-        },
-        body: JSON.stringify({ input: text, includedRegionCodes: ['in'] })
-      })
-      .then(function (r) {
-        if (!r.ok) throw new Error('status ' + r.status);
-        return r.json();
-      })
-      .then(function (data) {
-        cb((data.suggestions || []).map(function (s) {
-          var p = s.placePrediction || {};
-          var sf = p.structuredFormat || {};
-          return {
-            main: (sf.mainText && sf.mainText.text) || (p.text && p.text.text) || '',
-            secondary: (sf.secondaryText && sf.secondaryText.text) || '',
-            full: (p.text && p.text.text) || ''
-          };
-        }).filter(function (x) { return x.main; }));
-      })
-      .catch(function (err) {
-        var m = err && err.message ? err.message : 'unknown';
-        /* Back off for a few seconds rather than giving up for good,
-           so a temporary block or a key change can recover on its own. */
-        searchOffUntil = Date.now() + 8000;
-        console.warn('[ClickCab] Address search failed (' + m + ')');
-        cb([], m);
-      });
-    }
-
-    function wire(input) {
-      if (input.dataset.ccSearch === '1') return;
-      input.dataset.ccSearch = '1';
-      input.setAttribute('autocomplete', 'off');
-
-      var panel = document.createElement('div');
-      panel.className = 'cc-search-panel';
-      document.body.appendChild(panel);
-
-      var timer = null, rows = [], active = -1, lastError = '';
-
-      function place() {
-        var r = input.getBoundingClientRect();
-        panel.style.left = (r.left + window.scrollX) + 'px';
-        panel.style.top = (r.bottom + window.scrollY + 6) + 'px';
-        panel.style.width = Math.max(r.width, 260) + 'px';
-      }
-      function close() { panel.style.display = 'none'; active = -1; }
-
-      function choose(item) {
-        input.value = item.full || item.main;
-        input.dataset.formatted = item.full || item.main;
-        addRecent(item);
-        close();
-        // Uber-style: move straight on to the next field.
-        var pane = input.closest('#tab-outstation, #tab-airport, #tab-local, #tab-oneway, .cc-box, .booking-widget') || document;
-        if (input.dataset.role === 'pickup') {
-          var next = pane.querySelector('[data-role="drop"]');
-          if (next && !next.value) { setTimeout(function () { next.focus(); }, 60); }
-        }
-      }
-
-      function makeRow(opts) {
-        var row = document.createElement('div');
-        row.className = 'cc-search-row';
-        var ico = document.createElement('div');
-        ico.className = 'cc-search-ico';
-        ico.innerHTML = '<i class="' + opts.icon + '"></i>';
-        if (opts.accent) ico.style.color = opts.accent;
-        row.appendChild(ico);
-        var txt = document.createElement('div');
-        txt.className = 'cc-search-txt';
-        var m = document.createElement('div');
-        m.className = 'cc-search-main';
-        m.appendChild(opts.mainNode || document.createTextNode(opts.main));
-        txt.appendChild(m);
-        if (opts.secondary) {
-          var s = document.createElement('div');
-          s.className = 'cc-search-sub';
-          s.textContent = opts.secondary;
-          txt.appendChild(s);
-        }
-        row.appendChild(txt);
-        row.addEventListener('mousedown', function (e) {
-          e.preventDefault();
-          opts.onPick();
-        });
-        return row;
-      }
-
-      function useCurrentLocation(row) {
-        if (!navigator.geolocation) {
-          ccNotice('Location isn\'t available in this browser.');
-          return;
-        }
-        var label = row.querySelector('.cc-search-main');
-        var original = label.textContent;
-        label.textContent = 'Getting your location\u2026';
-
-        function done(text) {
-          label.textContent = original;
-          choose({ main: text, secondary: '', full: text });
-        }
-        function giveUp(reason) {
-          label.textContent = original;
-          console.warn('[ClickCab] Current location failed -> ' + reason);
-          ccNotice('Couldn\'t find your address automatically — please type it in.');
-        }
-
-        navigator.geolocation.getCurrentPosition(function (pos) {
-          var lat = pos.coords.latitude, lng = pos.coords.longitude;
-
-          /* Places API (New) — this one DOES accept browser keys that are
-             locked to a website, which is what our key is. (The Geocoding
-             web service refuses such keys outright, so it isn't used.) */
-          fetch('https://places.googleapis.com/v1/places:searchNearby', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Goog-Api-Key': GOOGLE_MAPS_API_KEY,
-              'X-Goog-FieldMask': 'places.formattedAddress,places.displayName'
-            },
-            body: JSON.stringify({
-              maxResultCount: 5,
-              rankPreference: 'DISTANCE',
-              includedTypes: [
-                'street_address', 'premise', 'subpremise',
-                'point_of_interest', 'establishment'
-              ],
-              locationRestriction: {
-                circle: {
-                  center: { latitude: lat, longitude: lng },
-                  radius: 1000
-                }
-              }
-            })
-          })
-          .then(function (r) {
-            return r.json().then(function (j) { return { status: r.status, body: j }; });
-          })
-          .then(function (res) {
-            var p = (res.body.places || [])[0];
-            if (p && p.formattedAddress) { done(p.formattedAddress); return; }
-            var msg = res.status + (res.body.error && res.body.error.message
-                        ? ' ' + res.body.error.message : ' no results');
-            /* Last resort: the Maps JavaScript library's own geocoder, which
-               also works with website-locked keys. Loaded only if needed. */
-            geocodeViaMapsJs(lat, lng, done, function () { giveUp(msg); });
-          })
-          .catch(function () {
-            geocodeViaMapsJs(lat, lng, done, function () { giveUp('network'); });
-          });
-        }, function (err) {
-          label.textContent = original;
-          if (err && err.code === 1) {
-            ccNotice('Location access was blocked — please type your address.');
-          } else {
-            ccNotice('Couldn\'t get your location — please type your address.');
-          }
-        }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
-      }
-
-      /* Loads the Maps JS library once, on demand, purely for reverse
-         geocoding. No Places widget is used, so Google cannot inject its
-         own markup into the page. */
-      function geocodeViaMapsJs(lat, lng, ok, fail) {
-        function run() {
-          try {
-            new google.maps.Geocoder().geocode(
-              { location: { lat: lat, lng: lng } },
-              function (results, status) {
-                if (status === 'OK' && results && results[0]) {
-                  ok(results[0].formatted_address);
-                } else { fail(); }
-              }
-            );
-          } catch (e) { fail(); }
-        }
-        if (window.google && google.maps && google.maps.Geocoder) { run(); return; }
-        if (window.__ccMapsFailed) { fail(); return; }
-        window.gm_authFailure = function () { window.__ccMapsFailed = true; };
-        var s = document.createElement('script');
-        s.src = 'https://maps.googleapis.com/maps/api/js?key=' +
-                GOOGLE_MAPS_API_KEY + '&callback=__ccMapsReady';
-        s.async = true;
-        window.__ccMapsReady = function () {
-          if (window.__ccMapsFailed) { fail(); return; }
-          run();
-        };
-        s.onerror = function () { window.__ccMapsFailed = true; fail(); };
-        document.head.appendChild(s);
-        setTimeout(function () {
-          if (!(window.google && google.maps && google.maps.Geocoder)) fail();
-        }, 7000);
-      }
-
-      function render(list, term, loading) {
-        panel.innerHTML = '';
-        rows = [];
-
-        // "Use current location" always sits at the top, like Uber.
-        var cur = makeRow({
-          icon: 'fas fa-location-crosshairs',
-          accent: '#01456c',
-          main: 'Use current location',
-          onPick: function () { useCurrentLocation(cur); }
-        });
-        cur.classList.add('cc-search-current');
-        panel.appendChild(cur);
-
-        if (loading) {
-          var l = document.createElement('div');
-          l.className = 'cc-search-note';
-          l.textContent = 'Searching…';
-          panel.appendChild(l);
-        }
-
-        var recents = (!term ? getRecent() : []);
-        if (recents.length) {
-          var rh = document.createElement('div');
-          rh.className = 'cc-search-head';
-          rh.textContent = 'Recent';
-          panel.appendChild(rh);
-          recents.forEach(function (item) {
-            var r = makeRow({
-              icon: 'fas fa-clock-rotate-left',
-              main: item.main,
-              secondary: item.secondary,
-              onPick: function () { choose(item); }
-            });
-            rows.push(r); panel.appendChild(r);
-          });
-        }
-
-        list.forEach(function (item) {
-          var r = makeRow({
-            icon: 'fas fa-location-dot',
-            mainNode: highlight(item.main, term),
-            secondary: item.secondary,
-            onPick: function () { choose(item); }
-          });
-          rows.push(r); panel.appendChild(r);
-        });
-
-        if (!loading && term && term.length >= 3 && !list.length) {
-          var n = document.createElement('div');
-          n.className = 'cc-search-note';
-          n.textContent = lastError
-            ? 'Type your address in full and continue.'
-            : 'No matches — you can type the address in full.';
-          panel.appendChild(n);
-        }
-
-        place();
-        panel.style.display = 'block';
-      }
-
-      input.addEventListener('focus', function () {
-        render([], '', false);
-      });
-
-      input.addEventListener('input', function () {
-        delete input.dataset.formatted;
-        var v = input.value.trim();
-        if (timer) clearTimeout(timer);
-        if (v.length < 3) { render([], '', false); return; }
-        render([], v, true);
-        timer = setTimeout(function () {
-          fetchSuggestions(v, function (list, errCode) {
-            lastError = errCode && errCode !== 'paused' ? errCode : lastError;
-            if (input.value.trim() === v) render(list, v, false);
-          });
-        }, 280);
-      });
-
-      input.addEventListener('keydown', function (e) {
-        if (panel.style.display === 'none' || !rows.length) return;
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-          e.preventDefault();
-          active += (e.key === 'ArrowDown' ? 1 : -1);
-          if (active < 0) active = rows.length - 1;
-          if (active >= rows.length) active = 0;
-          rows.forEach(function (r, i) { r.classList.toggle('on', i === active); });
-          rows[active].scrollIntoView({ block: 'nearest' });
-        } else if (e.key === 'Enter') {
-          e.preventDefault();
-          if (active >= 0 && rows[active]) {
-            rows[active].dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
-          } else { close(); }
-        } else if (e.key === 'Escape') { close(); }
-      });
-
-      input.addEventListener('blur', function () { setTimeout(close, 180); });
-      window.addEventListener('scroll', function () {
-        if (panel.style.display !== 'none') place();
-      }, true);
-      window.addEventListener('resize', function () {
-        if (panel.style.display !== 'none') place();
-      });
-    }
-
-    function wireAll() {
-      document.querySelectorAll('[data-role="pickup"], [data-role="drop"]').forEach(wire);
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', wireAll);
-    } else { wireAll(); }
-
-    document.addEventListener('click', function (e) {
-      if (e.target.closest && e.target.closest('.widget-tab')) setTimeout(wireAll, 80);
-    });
-  })();
-
-
-  /* Tour enquiry -> WhatsApp (tours are itinerary-priced, so they
-     are quoted rather than auto-calculated). */
-  function sendTourEnquiry() {
-    var pickupEl = document.getElementById('tpPickup');
-    var pickup = pickupEl ? (pickupEl.dataset.formatted || pickupEl.value || '').trim() : '';
-    if (!pickup) {
-      ccNotice('Please enter your pickup city.', pickupEl);
-      return;
-    }
-    var dest = document.getElementById('tpDest').value;
-    var date = document.getElementById('tpDate').value;
-    var pax = document.getElementById('tpPax').value;
-    var nights = document.getElementById('tpNights').value;
-    var vehicle = document.getElementById('tpVehicle').value;
-
-    var msg = 'Hi ClickCabs, I would like to plan a TOUR PACKAGE.\n\n'
-            + 'Pickup City: ' + pickup + '\n'
-            + 'Destination: ' + dest + '\n'
-            + 'Start Date: ' + date + '\n'
-            + 'Travellers: ' + pax + '\n'
-            + 'Nights: ' + nights + '\n'
-            + 'Vehicle: ' + vehicle + '\n\n'
-            + 'Please share the package details and price.';
-
-    window.open('https://wa.me/919702290804?text=' + encodeURIComponent(msg), '_blank');
-  }
-
-
-
-  // Default the date fields to today
-  (function () {
-    var today = new Date().toISOString().split('T')[0];
-    document.querySelectorAll('input[type="date"]').forEach(function (i) {
-      if (!i.value) { i.value = today; i.min = today; }
-    });
-  })();
-
-  // Mobile menu toggle
-  function toggleMenu() {
-    var menu = document.getElementById('mobileMenu');
-    if (menu) menu.classList.toggle('open');
-  }
-  document.addEventListener('click', function (e) {
-    var menu = document.getElementById('mobileMenu');
-    var btn = document.querySelector('.nav-hamburger');
-    if (!menu || !btn) return;
-    if (menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) {
-      menu.classList.remove('open');
-    }
-  });
-
-  /* ---------------- TOUR DETAIL + ENQUIRY ---------------- */
-  var TOURS = {
-    'Goa Tour': { img: 'images/goa-tour.jpg', dur: '3 Nights / 4 Days', blurb: 'Goa pairs long stretches of coastline with Portuguese-era churches, spice plantations and busy night markets. North Goa leans towards beach shacks and nightlife; the south is quieter and better for families.', hi: ['Beaches &amp; shacks', 'Water sports', 'Old Goa churches', 'Night markets'] },
-    'Mahabaleshwar Tour': { img: 'images/mahableshwar-tour.jpg', dur: '2 Nights / 3 Days', blurb: 'A hill station in the Sahyadris known for its viewpoints, boating at Venna Lake and strawberry farms. Cool through most of the year and an easy drive from Mumbai or Pune.', hi: ['Viewpoints', 'Venna Lake', 'Strawberry farms', 'Pratapgad Fort'] },
-    'Lonavala Tour': { img: 'images/lonavla-tour.jpg', dur: '1 Night / 2 Days', blurb: 'The closest hill getaway to Mumbai, at its best in and just after the monsoon when the waterfalls are running. Good for a short weekend break without a long drive.', hi: ['Bhushi Dam', 'Tiger&rsquo;s Leap', 'Karla Caves', 'Monsoon waterfalls'] },
-    'Shirdi Tour': { img: 'images/shirdi-tour.jpg', dur: '1 Night / 2 Days', blurb: 'A pilgrimage trip to the Sai Baba temple at Shirdi, usually combined with Shani Shingnapur and Nashik. Most travellers prefer an overnight drive to reach for early-morning darshan.', hi: ['Sai Baba Mandir', 'Dwarkamai', 'Shani Shingnapur', 'Early darshan'] },
-    'Rajasthan Tour': { img: 'images/rajesthan-tour.jpg', dur: '4 Nights / 5 Days', blurb: 'Forts, palaces and desert towns across Jaipur, Jodhpur and Udaipur. Distances between cities are long, so a comfortable vehicle and an experienced driver make a real difference.', hi: ['Amber Fort', 'City Palace', 'Mehrangarh', 'Desert &amp; culture'] },
-    'Kerala Tour': { img: 'images/kerla-tour.jpg', dur: '3 Nights / 4 Days', blurb: 'Backwaters, tea country and beaches. Typically Munnar and Alleppey with a houseboat night, and Kochi for its colonial quarter and Chinese fishing nets.', hi: ['Alleppey backwaters', 'Munnar tea estates', 'Houseboat stay', 'Fort Kochi'] }
-  };
-
-  var tmCurrent = null;
-
-  function openTour(name) {
-    var t = TOURS[name];
-    if (!t) return;
-    tmCurrent = name;
-    document.getElementById('tmTitle').textContent = name;
-    document.getElementById('tmDur').textContent = t.dur;
-    document.getElementById('tmBlurb').innerHTML = t.blurb;
-    var img = document.getElementById('tmImg');
-    img.src = t.img; img.alt = name;
-    document.getElementById('tmHi').innerHTML =
-      t.hi.map(function (h) { return '<span>' + h + '</span>'; }).join('');
-    var s = document.getElementById('tmStatus');
-    s.className = 'tm-status'; s.textContent = '';
-    document.getElementById('tmSend').disabled = false;
-    document.getElementById('tourModal').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeTour() {
-    document.getElementById('tourModal').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  document.addEventListener('click', function (e) {
-    if (e.target && e.target.id === 'tourModal') closeTour();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeTour();
-  });
-
-  function submitTourEnquiry() {
-    var val = function (id) {
-      var el = document.getElementById(id);
-      return el ? el.value.trim() : '';
-    };
-    var status = document.getElementById('tmStatus');
-    var show = function (kind, text) {
-      status.className = 'tm-status show ' + kind;
-      status.textContent = text;
-    };
-
-    var name = val('tmName');
-    if (name.length < 2) {
-      show('err', 'Please enter your name.');
-      document.getElementById('tmName').focus(); return;
-    }
-    var phone = window.ccBooking
-              ? window.ccBooking.normalisePhone(val('tmPhone'))
-              : val('tmPhone');
-    if (!phone) {
-      show('err', 'Please enter a valid 10-digit mobile number.');
-      document.getElementById('tmPhone').focus(); return;
-    }
-    var email = val('tmEmail');
-    if (window.ccBooking && !window.ccBooking.looksLikeEmail(email)) {
-      show('err', 'That email address does not look right.');
-      document.getElementById('tmEmail').focus(); return;
-    }
-
-    var start = val('tmDate');
-    var pax   = val('tmPax');
-    var vehicle = val('tmVehicle');
-    var note  = val('tmMsg');
-
-    var message = function (ref) {
-      var lines = ['Hi ClickCabs, I would like to enquire about a TOUR PACKAGE.', ''];
-      lines.push('Booking Ref: ' + ref);
-      lines.push('Tour: ' + tmCurrent);
-      lines.push('Name: ' + name);
-      lines.push('Mobile: ' + phone);
-      if (email) lines.push('Email: ' + email);
-      if (start) lines.push('Start Date: ' + start);
-      lines.push('Travellers: ' + pax);
-      lines.push('Vehicle: ' + vehicle);
-      if (note) lines.push('', 'Notes: ' + note);
-      lines.push('', 'Please share the itinerary and package price.');
-      return lines.join(String.fromCharCode(10));
-    };
-
-    /* Tours are recorded in the same bookings collection as every other
-       service, so the dashboard shows one list. WhatsApp opens either way. */
-    if (window.ccBooking) {
-      var ref = window.ccBooking.send({
-        service: 'tour',
-        source: 'tour-packages.html',
-        host: document.querySelector('.tm-right'),
-        fields: { name: name, phone: phone, email: email, tour: tmCurrent,
-                  date: start, passengers: pax, vehicle: vehicle, message: note },
-        message: message
-      });
-      show('ok', 'Reference ' + ref + ' \u2014 WhatsApp is opening, send the message to finish.');
-    } else {
-      window.open('https://wa.me/919702290804?text=' +
-                  encodeURIComponent(message('not assigned')), '_blank');
-      show('ok', 'WhatsApp is opening \u2014 send the message to finish.');
-    }
-  }
-
-  /* default the tour start date to today */
-  (function () {
-    var d = document.getElementById('tmDate');
-    if (d && !d.value) {
-      var t = new Date().toISOString().split('T')[0];
-      d.value = t; d.min = t;
-    }
-  })();
-</script>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="ab-call" href="tel:+919702290804"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#phone"></use></svg> Call</a>
+  <a class="ab-wa" href="https://wa.me/919702290804?text=Hi%20Click%20Cabs%2C%20I%20would%20like%20to%20book%20a%20cab." target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#whatsapp"></use></svg> WhatsApp</a>
+  <a class="ab-book" href="index.html#book" data-book><svg class="i" aria-hidden="true" focusable="false"><use href="images/icons.svg#calendar-check"></use></svg> Book a cab</a>
+</nav>
+<!-- /@partial -->
 </body>
 </html>

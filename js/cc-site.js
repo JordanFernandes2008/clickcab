@@ -1,297 +1,112 @@
 /* ============================================================
-   Click Cabs — site chrome shared by every page
+   Click Cabs — site chrome shared by every page (v2)
    ============================================================
 
-   1. The loading screen: a cartoon cab that drives in, bounces on its
-      suspension while the page loads, then drives off the right edge.
-   2. The "Log in" menu in the nav: closes on an outside click or Escape.
+   1. Header: shadow once the page scrolls.
+   2. Mobile drawer: open / close, Esc, focus returned to the button.
+   3. "Log in" menu: closes on an outside click or Esc. It is a <details>
+      element, so it already works with no JavaScript at all.
+   4. Signed-in state: "Log in" becomes "Log out" (see below).
+   5. Side docks: the homepage Offers tab and the "Work with us" tab.
+   6. Booking card tabs, and every [data-book] button that jumps to the
+      booking form (optionally picking a vehicle or tour on the way).
+   7. Reveal-on-scroll and the legal pages' table of contents.
 
-   WHY THIS IS A SHARED FILE
-   Like js/cc-booking.js, this breaks the site's inline-everything
-   convention on purpose: the same animation appears on ten pages and ten
-   copies would drift the first time anyone tweaked it. Plain static file,
-   no build step. Upload it with the HTML.
-
-   WHY IT LOADS SYNCHRONOUSLY AT THE TOP OF <body>
-   A loading screen has to be the first thing painted. Loaded any later,
-   the page would flash into view and then get covered. The file is small
-   and cached after the first page, so the cost is one request, once.
-
-   PREVIEW WITHOUT IT DISAPPEARING
-   Add ?ccloader=hold to any page URL and the screen stays up. Useful for
-   showing the client or tweaking the animation.
+   The previous build put a 1.4-second animated loading screen in front of
+   the first page of every visit. It is gone: the page itself is now the
+   first thing a customer sees.
 ============================================================ */
 (function () {
   'use strict';
 
-  /* ---------------------------------------------------------------
-     Shown on the FIRST page of a visit, and on any reload. Not shown when
-     clicking from page to page: on every click it would put a 1.4-second
-     animation in front of every single navigation, which is the quickest
-     way to make a loading screen irritating. Reloads count because that is
-     how people check whether it is there. Set EVERY_PAGE to true to show
-     it on every page load instead.
-  --------------------------------------------------------------- */
-  var EVERY_PAGE = false;
-  var MIN_MS = 1400;   // long enough for the cab to be seen doing its thing
-  var MAX_MS = 3200;   // never hold the page hostage to one slow resource
-  var SEEN_KEY = 'cc_loader_seen';
-
-  var hold = /[?&]ccloader=hold\b/.test(location.search);
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  var seen = false;
-  try { seen = sessionStorage.getItem(SEEN_KEY) === '1'; } catch (e) { /* private mode */ }
-
-  var reloaded = false;
-  try {
-    var nav = performance.getEntriesByType('navigation')[0];
-    reloaded = !!(nav && nav.type === 'reload');
-  } catch (e) { /* very old browser: treat as a normal navigation */ }
-
-  if (hold || EVERY_PAGE || !seen || reloaded) showLoader();
-
-  /* ================= loading screen ================= */
-
-  function showLoader() {
-    var css = document.createElement('style');
-    css.id = 'cc-loader-css';
-    css.textContent = [
-      'html.cc-loading,html.cc-loading body{overflow:hidden!important}',
-      '.cc-loader{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;',
-        'align-items:center;justify-content:center;gap:18px;',
-        'background:radial-gradient(circle at 50% 40%,#0b5f8f 0%,#01456c 48%,#012a41 100%);',
-        'transition:opacity .45s ease;font-family:Inter,system-ui,-apple-system,sans-serif}',
-      '.cc-loader--out{opacity:0;pointer-events:none;transition:opacity .35s ease .3s}',
-      '.cc-loader svg{width:min(340px,82vw);height:auto;overflow:visible}',
-      '.cc-loader-logo{height:40px;width:auto;display:block}',
-      '.cc-loader-text{color:rgba(255,255,255,.78);font-size:14px;font-weight:600;letter-spacing:.02em}',
-      '.cc-loader-dots span{display:inline-block;animation:ccDot 1.1s infinite ease-in-out}',
-      '.cc-loader-dots span:nth-child(2){animation-delay:.15s}',
-      '.cc-loader-dots span:nth-child(3){animation-delay:.3s}',
-      '.cc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
-
-      /* the cab arrives from the left with a little overshoot */
-      '.cc-drive{animation:ccDriveIn .75s cubic-bezier(.2,1.35,.45,1) both}',
-      /* suspension bob: body only, wheels stay planted on the road */
-      '.cc-body{animation:ccBob .36s ease-in-out infinite alternate}',
-      '.cc-wheel{transform-box:fill-box;transform-origin:center;animation:ccSpin .45s linear infinite}',
-      '.cc-road-dashes{animation:ccRoad .42s linear infinite}',
-      '.cc-skyline{animation:ccSky 7s linear infinite}',
-      '.cc-beam{animation:ccBeam 1.2s ease-in-out infinite alternate}',
-      '.cc-speed line{animation:ccSpeed .6s linear infinite}',
-      '.cc-speed line:nth-child(2){animation-delay:.2s}',
-      '.cc-speed line:nth-child(3){animation-delay:.4s}',
-      '.cc-puff{transform-box:fill-box;transform-origin:center;animation:ccPuff .9s ease-out infinite}',
-      '.cc-puff:nth-child(2){animation-delay:.3s}',
-      '.cc-puff:nth-child(3){animation-delay:.6s}',
-      /* exit: floor it off the right-hand edge */
-      '.cc-loader--out .cc-drive{animation:ccDriveOut .5s cubic-bezier(.55,0,.85,.35) forwards}',
-
-      '@keyframes ccDriveIn{from{transform:translateX(-230px)}to{transform:translateX(0)}}',
-      '@keyframes ccDriveOut{from{transform:translateX(0)}to{transform:translateX(360px)}}',
-      '@keyframes ccBob{from{transform:translateY(0) rotate(0)}to{transform:translateY(-3px) rotate(-.6deg)}}',
-      '@keyframes ccSpin{to{transform:rotate(360deg)}}',
-      '@keyframes ccRoad{to{transform:translateX(-48px)}}',
-      '@keyframes ccSky{to{transform:translateX(-260px)}}',
-      '@keyframes ccBeam{from{opacity:.45}to{opacity:.85}}',
-      '@keyframes ccSpeed{0%{transform:translateX(14px);opacity:0}30%{opacity:.9}100%{transform:translateX(-22px);opacity:0}}',
-      '@keyframes ccPuff{0%{transform:translateX(0) scale(.35);opacity:.85}100%{transform:translateX(-28px) scale(1.35);opacity:0}}',
-      '@keyframes ccDot{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-4px);opacity:1}}',
-
-      '@media (prefers-reduced-motion:reduce){',
-        '.cc-loader *{animation:none!important}',
-        '.cc-loader,.cc-loader--out{transition-duration:.15s;transition-delay:0s}',
-      '}'
-    ].join('');
-    document.head.appendChild(css);
-
-    var INK = '#0b2a3f';           // cartoon outline — the brand's darkest navy
-    var CAB = '#f5a800';           // brand yellow
-    var CAB_SHADE = '#d98c00';
-
-    // Checker band along the door line: two staggered rows of squares.
-    var checker = '';
-    for (var i = 0; i < 8; i++) {
-      checker += '<rect x="' + (14 + i * 14) + '" y="45" width="7" height="4.5" fill="' + INK + '"/>';
-      checker += '<rect x="' + (21 + i * 14) + '" y="49.5" width="7" height="4.5" fill="' + INK + '"/>';
-    }
-
-    // A loose Mumbai-ish skyline, repeated twice so the loop is seamless.
-    var sky = '';
-    var towers = [[0,58,22],[26,40,16],[46,64,26],[76,30,14],[94,52,20],[118,70,12],[134,44,24],[162,60,18],[184,36,22],[210,66,16],[230,48,26]];
-    for (var k = 0; k < 2; k++) {
-      towers.forEach(function (t) {
-        sky += '<rect x="' + (t[0] + k * 260) + '" y="' + (118 - t[1]) + '" width="' + t[2] + '" height="' + t[1] + '" rx="2"/>';
-      });
-    }
-
-    var dashes = '';
-    for (var d = 0; d < 9; d++) dashes += '<rect x="' + (d * 48) + '" y="132" width="24" height="4" rx="2"/>';
-
-    var wheel = function (cx) {
-      return '<g class="cc-wheel">' +
-        '<circle cx="' + cx + '" cy="68" r="14" fill="#1e2a33" stroke="' + INK + '" stroke-width="3"/>' +
-        '<circle cx="' + cx + '" cy="68" r="7" fill="#e9eef2" stroke="' + INK + '" stroke-width="2"/>' +
-        '<path d="M' + (cx - 7) + ' 68H' + (cx + 7) + 'M' + cx + ' 61V75" stroke="' + INK + '" stroke-width="2"/>' +
-        '<circle cx="' + cx + '" cy="68" r="2" fill="' + INK + '"/>' +
-      '</g>';
-    };
-
-    var svg =
-      '<svg viewBox="-20 -24 300 170" aria-hidden="true" focusable="false">' +
-        '<defs>' +
-          '<linearGradient id="ccBeamGrad" x1="0" x2="1">' +
-            '<stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/>' +
-            '<stop offset="1" stop-color="#fff3b0" stop-opacity="0"/>' +
-          '</linearGradient>' +
-          '<clipPath id="ccClip"><rect x="-20" y="-24" width="300" height="170"/></clipPath>' +
-          // fade the road and skyline out at both ends so the scene melts into
-          // the background instead of stopping at a hard vertical edge
-          '<linearGradient id="ccFadeGrad" x1="0" x2="1">' +
-            '<stop offset="0" stop-color="#fff" stop-opacity="0"/>' +
-            '<stop offset=".18" stop-color="#fff"/>' +
-            '<stop offset=".82" stop-color="#fff"/>' +
-            '<stop offset="1" stop-color="#fff" stop-opacity="0"/>' +
-          '</linearGradient>' +
-          '<mask id="ccFade"><rect x="-20" y="-24" width="300" height="170" fill="url(#ccFadeGrad)"/></mask>' +
-        '</defs>' +
-        '<g clip-path="url(#ccClip)" mask="url(#ccFade)">' +
-          '<g class="cc-skyline" fill="rgba(255,255,255,.07)">' + sky + '</g>' +
-          '<rect x="-20" y="118" width="300" height="28" fill="#012233"/>' +
-          '<g class="cc-road-dashes" fill="' + CAB + '">' + dashes + '</g>' +
-        '</g>' +
-
-        '<g transform="translate(66 36)">' +
-          '<g class="cc-drive">' +
-            '<g class="cc-speed" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linecap="round">' +
-              '<line x1="-34" y1="30" x2="-14" y2="30"/>' +
-              '<line x1="-42" y1="44" x2="-18" y2="44"/>' +
-              '<line x1="-30" y1="58" x2="-12" y2="58"/>' +
-            '</g>' +
-            '<g fill="#dfe8ee">' +
-              '<circle class="cc-puff" cx="-4" cy="64" r="6"/>' +
-              '<circle class="cc-puff" cx="-4" cy="64" r="6"/>' +
-              '<circle class="cc-puff" cx="-4" cy="64" r="6"/>' +
-            '</g>' +
-            '<ellipse cx="69" cy="83" rx="66" ry="5" fill="rgba(0,0,0,.28)"/>' +
-            '<polygon class="cc-beam" points="134,38 212,20 212,66 134,48" fill="url(#ccBeamGrad)"/>' +
-
-            '<g class="cc-body">' +
-              // roof sign: white box, the C-pin in yellow, two lines of "text"
-              '<rect x="52" y="-9" width="36" height="13" rx="5" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
-              '<circle cx="60" cy="-2.5" r="3.6" fill="' + CAB + '" stroke="' + INK + '" stroke-width="1.6"/>' +
-              '<path d="M67 -5H83M67 0H79" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>' +
-              // cabin
-              '<path d="M24 38 L39 10 Q42 4 49 4 L90 4 Q97 4 100 10 L116 38 Z" fill="' + CAB + '" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>' +
-              '<path d="M35 36 L46 14 Q48 10 52 10 L66 10 L66 36 Z" fill="#bfe6ff" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
-              '<path d="M72 10 L87 10 Q91 10 93 14 L105 36 L72 36 Z" fill="#bfe6ff" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
-              '<path d="M84 15 L79 30 M90 19 L88 25" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>' +
-              // lower body
-              '<rect x="4" y="34" width="130" height="34" rx="13" fill="' + CAB + '" stroke="' + INK + '" stroke-width="3.5"/>' +
-              '<rect x="8" y="56" width="122" height="8" rx="4" fill="' + CAB_SHADE + '"/>' +
-              checker +
-              // wheel wells
-              '<circle cx="34" cy="68" r="17.5" fill="' + INK + '"/>' +
-              '<circle cx="104" cy="68" r="17.5" fill="' + INK + '"/>' +
-              // door, handle, lights, bumper
-              '<path d="M69 37 V56 M75 41 H83" stroke="' + INK + '" stroke-width="2.5" stroke-linecap="round"/>' +
-              '<circle cx="130" cy="42" r="5.5" fill="#fffbe6" stroke="' + INK + '" stroke-width="3"/>' +
-              '<rect x="1" y="39" width="7" height="9" rx="2" fill="#ff5a4f" stroke="' + INK + '" stroke-width="2"/>' +
-            '</g>' +
-            wheel(34) + wheel(104) +
-          '</g>' +
-        '</g>' +
-      '</svg>';
-
-    var box = document.createElement('div');
-    box.className = 'cc-loader';
-    box.id = 'ccLoader';
-    box.setAttribute('role', 'status');
-    box.setAttribute('aria-live', 'polite');
-    box.innerHTML = svg +
-      '<img class="cc-loader-logo" src="images/logo-light.png" alt="" width="125" height="40" />' +
-      '<div class="cc-loader-text" aria-hidden="true">Getting your ride ready' +
-        '<span class="cc-loader-dots"><span>.</span><span>.</span><span>.</span></span></div>' +
-      '<span class="cc-sr">Loading Click Cabs</span>';
-
-    document.documentElement.classList.add('cc-loading');
-    (document.body || document.documentElement).insertBefore(box, (document.body || document.documentElement).firstChild);
-
-    try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
-
-    if (hold) return;
-
-    var start = Date.now();
-    var min = reduce ? 250 : MIN_MS;
-    var gone = false;
-
-    function dismiss() {
-      if (gone) return;
-      gone = true;
-      box.classList.add('cc-loader--out');
-      document.documentElement.classList.remove('cc-loading');
-      setTimeout(function () {
-        if (box.parentNode) box.parentNode.removeChild(box);
-        if (css.parentNode) css.parentNode.removeChild(css);
-      }, reduce ? 200 : 750);   // outlives the 0.3 s delay + 0.35 s fade
-    }
-
-    function whenReady() {
-      setTimeout(dismiss, Math.max(0, min - (Date.now() - start)));
-    }
-
-    if (document.readyState === 'complete') whenReady();
-    else window.addEventListener('load', whenReady);
-    setTimeout(dismiss, MAX_MS);
+  function ready(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+    else fn();
   }
 
-  /* ================= "Log in" menu in the nav ================= */
-  // It is a <details> element, so it opens, closes and works from the
-  // keyboard with no JavaScript at all. This only adds the two things
-  // <details> does not do by itself: close on an outside click, and on Esc.
+  /* Build an icon from the sprite. Used by the scripts that create markup. */
+  window.ccIcon = function (name, cls) {
+    return '<svg class="i' + (cls ? ' ' + cls : '') + '" aria-hidden="true" focusable="false"><use href="images/icons.svg#' + name + '"></use></svg>';
+  };
 
-  document.addEventListener('click', function (e) {
-    var open = document.querySelectorAll('details.nav-account[open]');
-    for (var i = 0; i < open.length; i++) {
-      if (!open[i].contains(e.target)) open[i].removeAttribute('open');
+  /* ================= 1. header ================= */
+  ready(function () {
+    var head = $('.site-head');
+    if (!head) return;
+    var on = false;
+    function check() {
+      var s = window.scrollY > 8;
+      if (s !== on) { on = s; head.classList.toggle('is-scrolled', s); }
     }
+    window.addEventListener('scroll', check, { passive: true });
+    check();
   });
 
+  /* ================= 2. mobile drawer ================= */
+  ready(function () {
+    var drawer = $('#drawer');
+    var btn = $('.burger');
+    if (!drawer || !btn) return;
+    function shut() {
+      drawer.classList.remove('open');
+      drawer.setAttribute('hidden', '');
+      btn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    btn.addEventListener('click', function () {
+      drawer.classList.add('open');
+      drawer.removeAttribute('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      var first = $('.drawer-close', drawer);
+      if (first) first.focus();
+    });
+    $$('[data-close-drawer]', drawer).forEach(function (el) {
+      el.addEventListener('click', function () { shut(); btn.focus(); });
+    });
+    $$('a', drawer).forEach(function (a) { a.addEventListener('click', shut); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) { shut(); btn.focus(); }
+    });
+  });
+
+  /* ================= 3. log-in menu ================= */
+  document.addEventListener('click', function (e) {
+    $$('details.acct[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    var open = document.querySelector('details.nav-account[open]');
-    if (!open) return;
-    open.removeAttribute('open');
-    var s = open.querySelector('summary');
+    var d = $('details.acct[open]');
+    if (!d) return;
+    d.removeAttribute('open');
+    var s = $('summary', d);
     if (s) s.focus();
   });
 
-  /* ================= "Log in" becomes "Log out" when signed in =========
+  /* ================= 4. "Log in" becomes "Log out" =================
      Where the portals live:
-       production  https://portal.clickcabs.in/   (a Hostinger subdomain)
+       production  https://portal.clickcabs.in/
        staging     /account/ on this same address (a Vercel rewrite)
      Links in the HTML point at production. On any other host they are
-     pointed at /account/ below, so the Vercel copy behaves the same way.
+     pointed at /account/ below, so a preview copy behaves the same way.
 
-     How this page knows someone is signed in: the portal's login pages set a
-     small cookie, cc_auth, holding only the user's initial. In production it
-     is set for the whole of .clickcabs.in. Browsers keep each address's own
-     storage separate — which is why a login on portal.clickcabs.in was
-     invisible here — but a cookie on the parent domain is shared by design.
-     No Firebase code runs on this page for any of it.
-
+     The portal's login pages set a small cookie, cc_auth, holding only the
+     user's initial. In production it is set for the whole of .clickcabs.in,
+     so this page can see it. No Firebase code runs here for any of it.
      "Log out" goes to the portal's logout page, which signs out where the
-     login actually lives, clears the cookie, and brings the visitor back.
-  ===================================================================== */
-
+     login actually lives, clears the cookie, and brings the visitor back. */
   var ON_PROD = /(^|\.)clickcabs\.in$/i.test(location.hostname);
   var PROD_PORTAL = 'https://portal.clickcabs.in/';
   var PORTAL = ON_PROD ? PROD_PORTAL : '/account/';
+  window.ccPortal = PORTAL;
 
   function retargetPortalLinks() {
     if (ON_PROD) return;
-    Array.prototype.forEach.call(document.querySelectorAll('a[href^="' + PROD_PORTAL + '"]'), function (a) {
+    $$('a[href^="' + PROD_PORTAL + '"]').forEach(function (a) {
       a.setAttribute('href', PORTAL + a.getAttribute('href').slice(PROD_PORTAL.length));
     });
   }
@@ -304,186 +119,220 @@
     return v.replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase();
   }
 
-  var OUT_CSS = '.nav-account-out{font-family:inherit;-webkit-appearance:none;appearance:none}' +
-                '.nav-account-out .nav-account-avatar{font-size:.72rem;font-weight:800;font-style:normal}' +
-                '.nav-account-out[disabled]{opacity:.7;cursor:wait}';
+  function logOut() {
+    var b = $('.acct-out');
+    if (b) { b.disabled = true; $('.acct-label', b).textContent = 'Logging out…'; }
+    location.href = PORTAL + 'logout.html?next=' + encodeURIComponent(location.href);
+  }
 
   function render(user) {
-    var menu = document.querySelector('details.nav-account');
-    var existing = document.querySelector('.nav-account--in');
-    var mobile = document.getElementById('mobileMenu');
+    var menu = $('details.acct');
+    var existing = $('.acct--in');
+    var drawerAcct = $('[data-acct-signedout]');
+    var drawerOut = $('[data-acct-signedin]');
 
     if (!user) {
       if (existing) existing.parentNode.removeChild(existing);
       if (menu) menu.style.display = '';
-      if (mobile) {
-        Array.prototype.forEach.call(mobile.querySelectorAll('[data-cc-signedout]'), function (el) {
-          el.style.display = ''; el.removeAttribute('data-cc-signedout');
-        });
-        var ml = mobile.querySelector('.mobile-logout');
-        if (ml) ml.parentNode.removeChild(ml);
-      }
+      if (drawerAcct) drawerAcct.hidden = false;
+      if (drawerOut) drawerOut.hidden = true;
       return;
     }
-
-    if (!document.getElementById('cc-account-css')) {
-      var st = document.createElement('style');
-      st.id = 'cc-account-css';
-      st.textContent = OUT_CSS;
-      document.head.appendChild(st);
-    }
-
-    // Desktop: swap the "Log in" menu for a "Log out" chip in the same spot.
-    // It keeps the nav-account class, so it hides at 1200px like the menu.
     if (menu) {
       menu.style.display = 'none';
       menu.removeAttribute('open');
       if (!existing) {
         existing = document.createElement('div');
-        existing.className = 'nav-account nav-account--in';
+        existing.className = 'acct acct--in';
         existing.innerHTML =
-          '<button type="button" class="nav-account-btn nav-account-out">' +
-            '<span class="nav-account-avatar" aria-hidden="true"></span>' +
-            '<span class="nav-account-label">Log out</span>' +
-            '<i class="fas fa-sign-out-alt nav-account-caret" aria-hidden="true"></i>' +
+          '<button type="button" class="acct-btn acct-out">' +
+            '<span class="acct-avatar" aria-hidden="true"></span>' +
+            '<span class="acct-label">Log out</span>' + window.ccIcon('logout', 'acct-caret') +
           '</button>';
         menu.parentNode.insertBefore(existing, menu.nextSibling);
-        existing.querySelector('button').addEventListener('click', logOut);
+        $('button', existing).addEventListener('click', logOut);
       }
-      var b = existing.querySelector('button');
-      b.querySelector('.nav-account-avatar').textContent = user.initial || '?';
+      var b = $('button', existing);
+      $('.acct-avatar', b).textContent = user.initial || '?';
       var who = user.email ? 'Signed in as ' + user.email + '. ' : '';
       b.setAttribute('title', who + 'Log out');
       b.setAttribute('aria-label', who + 'Log out');
     }
-
-    // Phone menu: hide the four login/sign-up links, show one "Log Out".
-    if (mobile) {
-      Array.prototype.forEach.call(
-        mobile.querySelectorAll('.mobile-menu-label, a[href*="-login.html"], a[href*="-signup.html"]'),
-        function (el) { el.style.display = 'none'; el.setAttribute('data-cc-signedout', ''); });
-      if (!mobile.querySelector('.mobile-logout')) {
-        var a = document.createElement('a');
-        a.href = '#';
-        a.className = 'mobile-logout';
-        a.innerHTML = '<i class="fas fa-sign-out-alt" aria-hidden="true"></i>&nbsp; Log Out';
+    if (drawerAcct) drawerAcct.hidden = true;
+    if (drawerOut) {
+      drawerOut.hidden = false;
+      var a = $('a', drawerOut);
+      if (a && !a.dataset.wired) {
+        a.dataset.wired = '1';
         a.addEventListener('click', function (e) { e.preventDefault(); logOut(); });
-        mobile.appendChild(a);
       }
     }
   }
+  window.ccAccount = { render: render };   // for checking both states from the console
 
-  function logOut() {
-    var b = document.querySelector('.nav-account-out');
-    if (b) { b.disabled = true; b.querySelector('.nav-account-label').textContent = 'Logging out\u2026'; }
-    location.href = PORTAL + 'logout.html?next=' + encodeURIComponent(location.href);
-  }
-
-  function startAccount() {
+  ready(function () {
     retargetPortalLinks();
     var initial = readAuthCookie();
     if (initial) render({ initial: initial, email: '' });
-  }
+  });
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startAccount);
-  else startAccount();
-
-  // For checking the two states by hand from the browser console.
-  window.ccAccount = { render: render };
-
-  /* ================= "Want to work with us?" side tab ================
-     Built like the homepage's Offers tab — a tab on the right edge that
-     slides out a panel — but PERMANENT: its × only closes the panel (the
-     Offers × snoozes for 7 days), it never auto-opens, and it is on every
-     page rather than just the homepage. Navy rather than yellow so it is
-     never mistaken for an offer.
-
-     It sits 12px under the Offers tab (measured: that tab is 98px tall,
-     centred, so it ends at 50% + 49px). Opening either one closes the
-     other so the two panels can never overlap. Hidden below 700px, exactly
-     like the Offers tab: on phones the partner links are in the menu.
-  ===================================================================== */
-
-  var WORK_CSS = [
-    '.work-dock{position:fixed;right:0;top:calc(50% + 61px);z-index:900;display:flex;align-items:flex-start;',
-      'transform:translateX(260px);transition:transform .28s ease}',
-    '.work-dock.open{transform:translateX(0)}',
-    '.work-dock-tab{background:#01456c;color:#fff;border:none;cursor:pointer;font-family:Inter,system-ui,sans-serif;',
-      'font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.9rem .5rem;',
-      'border-radius:8px 0 0 8px;display:flex;flex-direction:column;align-items:center;gap:.45rem;',
-      'box-shadow:-2px 2px 12px rgba(0,0,0,.22)}',
-    '.work-dock-tab:hover{background:#012f4a}',
-    '.work-dock-tab:focus-visible{outline:2px solid #f5a200;outline-offset:2px}',
-    '.work-dock-tab span{writing-mode:vertical-rl}',
-    '.work-dock-tab i{font-size:.85rem;color:#f5a200}',
-    /* hidden from keyboard and screen readers while closed, after the slide */
-    '.work-dock-panel{width:260px;flex-shrink:0;box-sizing:border-box;background:#fff;border-radius:10px 0 0 10px;',
-      'box-shadow:-4px 4px 24px rgba(0,0,0,.25);padding:1.1rem 1.2rem;position:relative;',
-      'font-family:Inter,system-ui,sans-serif;visibility:hidden;transition:visibility 0s linear .28s}',
-    '.work-dock.open .work-dock-panel{visibility:visible;transition-delay:0s}',
-    '.work-dock-close{position:absolute;top:6px;right:8px;background:none;border:none;font-size:1.1rem;',
-      'line-height:1;color:#999;cursor:pointer}',
-    '.work-dock-close:hover{color:#333}',
-    '.work-dock-head{font-size:.65rem;font-weight:800;color:#01456c;text-transform:uppercase;letter-spacing:.1em;',
-      'margin-bottom:.5rem;display:flex;align-items:center;gap:.35rem}',
-    '.work-dock-head i{color:#f5a200}',
-    '.work-dock-panel p{font-size:.78rem;color:#1a1a1a;line-height:1.6;margin:0 0 .85rem}',
-    '.work-dock-panel p strong{color:#01456c}',
-    '.work-dock-btn{display:inline-flex;align-items:center;gap:.4rem;background:#f5a200;color:#000;border-radius:6px;',
-      'font-size:.75rem;font-weight:800;padding:.55rem 1rem;text-decoration:none;white-space:nowrap}',
-    '.work-dock-btn:hover{background:#d48e00}',
-    '.work-dock-login{display:block;margin-top:.7rem;font-size:.74rem;color:#666;text-decoration:none}',
-    '.work-dock-login span{color:#01456c;font-weight:700;text-decoration:underline;text-underline-offset:2px}',
-    '@media (max-width:700px){.work-dock{display:none}}',
-    /* short windows: anchor to the bottom so the panel is never cut off */
-    '@media (max-height:600px){.work-dock{top:auto;bottom:14px;align-items:flex-end}}',
-    '@media (prefers-reduced-motion:reduce){.work-dock,.work-dock-panel{transition:none}}'
-  ].join('');
-
-  function buildWorkDock() {
-    if (document.getElementById('ccWorkDock')) return;
-    var st = document.createElement('style');
-    st.id = 'cc-work-css';
-    st.textContent = WORK_CSS;
-    document.head.appendChild(st);
-
-    var dock = document.createElement('div');
-    dock.className = 'work-dock';
-    dock.id = 'ccWorkDock';
-    dock.innerHTML =
-      '<button type="button" class="work-dock-tab" aria-expanded="false" aria-controls="ccWorkPanel">' +
-        '<i class="fas fa-handshake" aria-hidden="true"></i><span>Work With Us</span>' +
-      '</button>' +
-      '<div class="work-dock-panel" id="ccWorkPanel" role="region" aria-label="Work with Click Cabs">' +
-        '<button type="button" class="work-dock-close" aria-label="Close">&times;</button>' +
-        '<div class="work-dock-head"><i class="fas fa-handshake" aria-hidden="true"></i> Want to work with us?</div>' +
-        '<p>Drive with <strong>Click Cabs</strong> or attach your cab to our fleet, and take local, airport and outstation bookings.</p>' +
-        '<a class="work-dock-btn" href="' + PORTAL + 'vendor-signup.html">Become a Partner <i class="fas fa-arrow-right" aria-hidden="true"></i></a>' +
-        '<a class="work-dock-login" href="' + PORTAL + 'vendor-login.html">Already a partner? <span>Log in</span></a>' +
-      '</div>';
-    document.body.appendChild(dock);
-
-    var tab = dock.querySelector('.work-dock-tab');
+  /* ================= 5. side docks ================= */
+  function wireDock(dock, onOpen) {
+    var tab = $('.dock-tab', dock);
     function setOpen(open) {
       dock.classList.toggle('open', open);
       tab.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) {
-        var offers = document.getElementById('offerDock');   // homepage only
-        if (offers) offers.classList.remove('open');
-      }
+      if (open && onOpen) onOpen();
     }
     tab.addEventListener('click', function () { setOpen(!dock.classList.contains('open')); });
-    dock.querySelector('.work-dock-close').addEventListener('click', function () {
-      setOpen(false);
-      tab.focus();
-    });
-    var offersTab = document.querySelector('.offer-dock-tab');
-    if (offersTab) offersTab.addEventListener('click', function () { setOpen(false); });
+    var x = $('.dock-x', dock);
+    if (x) x.addEventListener('click', function () { setOpen(false); tab.focus(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && dock.classList.contains('open')) { setOpen(false); tab.focus(); }
     });
+    return setOpen;
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildWorkDock);
-  else buildWorkDock();
+  ready(function () {
+    if ($('#ccWorkDock')) return;
+    var dock = document.createElement('div');
+    dock.className = 'dock dock--work';
+    dock.id = 'ccWorkDock';
+    dock.innerHTML =
+      '<button type="button" class="dock-tab" aria-expanded="false" aria-controls="ccWorkPanel">' +
+        window.ccIcon('handshake') + '<span>Work with us</span></button>' +
+      '<div class="dock-panel" id="ccWorkPanel" role="region" aria-label="Work with Click Cabs">' +
+        '<button type="button" class="dock-x" aria-label="Close">' + window.ccIcon('x') + '</button>' +
+        '<h3>Drive with Click Cabs</h3>' +
+        '<p>Attach your cab to our fleet and take local, airport and outstation bookings.</p>' +
+        '<a class="btn btn--navy btn--block" href="' + PORTAL + 'vendor-signup.html">Become a partner ' + window.ccIcon('arrow-right') + '</a>' +
+        '<small>Already a partner? <a style="color:var(--navy);font-weight:700;text-decoration:underline" href="' + PORTAL + 'vendor-login.html">Log in</a></small>' +
+      '</div>';
+    document.body.appendChild(dock);
+
+    var offer = $('#offerDock');
+    var setWork = wireDock(dock, function () { if (offer) offer.classList.remove('open'); });
+    if (offer) wireDock(offer, function () { setWork(false); });
+  });
+
+  /* Offers dock: dismissal is remembered per offer, for 7 days.
+     WHEN YOU CHANGE THE OFFER, CHANGE data-offer-id on #offerDock, so a new
+     promotion reappears even for visitors who dismissed the last one. */
+  ready(function () {
+    var d = $('#offerDock');
+    if (!d) return;
+    var id = d.getAttribute('data-offer-id') || 'offer';
+    try {
+      var raw = localStorage.getItem('cc_offer_dismissed');
+      if (raw && raw.charAt(0) === '{') {
+        var s = JSON.parse(raw);
+        if (s && s.id === id && Date.now() < s.until) d.classList.add('gone');
+      }
+    } catch (e) {}
+    var snooze = $('[data-offer-snooze]', d);
+    if (snooze) snooze.addEventListener('click', function () {
+      d.classList.remove('open'); d.classList.add('gone');
+      try { localStorage.setItem('cc_offer_dismissed', JSON.stringify({ id: id, until: Date.now() + 7 * 86400000 })); } catch (e) {}
+    });
+  });
+
+  /* ================= 6. booking tabs and [data-book] ================= */
+  ready(function () {
+    $$('[role="tablist"].bk-tabs').forEach(function (list) {
+      var tabs = $$('[role="tab"]', list);
+      function select(tab, focus) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !on;
+        });
+        if (focus) tab.focus();
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { select(t); });
+        t.addEventListener('keydown', function (e) {
+          var n = null;
+          if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+          if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+          if (e.key === 'Home') n = tabs[0];
+          if (e.key === 'End') n = tabs[tabs.length - 1];
+          if (n) { e.preventDefault(); select(n, true); }
+        });
+      });
+      list.ccSelect = function (name) {
+        var t = tabs.filter(function (x) { return x.dataset.tab === name; })[0];
+        if (t) select(t);
+      };
+    });
+
+    /* <button data-book data-vehicle="Ertiga" data-tab="local" data-tour="Goa Tour"> */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-book]');
+      if (!b) return;
+      var card = document.getElementById('book') || $('.bk-card');
+      if (!card) return;
+      e.preventDefault();
+      if (b.dataset.tab) {
+        var list = $('.bk-tabs', card);
+        if (list && list.ccSelect) list.ccSelect(b.dataset.tab);
+      }
+      var form = $$('form[data-cc-form]', card).filter(function (f) { return !f.closest('[hidden]'); })[0];
+      if (!form) return;
+      ['vehicle', 'tour', 'package', 'drop'].forEach(function (k) {
+        var v = b.getAttribute('data-' + k);
+        var el = form.elements[k];
+        if (!v || !el) return;
+        if (el.tagName === 'SELECT') {
+          Array.prototype.forEach.call(el.options, function (o) { if (o.value === v || o.text === v) el.value = o.value; });
+        } else { el.value = v; }
+      });
+      card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      var first = Array.prototype.filter.call(form.elements, function (el) {
+        return (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && el.type !== 'date' && el.type !== 'time' && !el.classList.contains('cc-hp') && !el.value;
+      })[0];
+      if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (x) { first.focus(); } }, reduce ? 0 : 550);
+    });
+  });
+
+  /* ================= 7. reveal + table of contents ================= */
+  ready(function () {
+    var els = $$('.rv');
+    if (!els.length) return;
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+  });
+
+  ready(function () {
+    var toc = $('.toc ol');
+    var prose = $('.prose');
+    if (!toc || !prose) return;
+    var hs = $$('h2', prose);
+    hs.forEach(function (h, i) {
+      if (!h.id) h.id = 's' + (i + 1) + '-' + h.textContent.toLowerCase().replace(/^[\d.\s]+/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent;
+      li.appendChild(a);
+      toc.appendChild(li);
+    });
+    if (!('IntersectionObserver' in window)) return;
+    var links = $$('a', toc);
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (l) { l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    hs.forEach(function (h) { io.observe(h); });
+  });
+
+  ready(function () {
+    $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  });
 })();
