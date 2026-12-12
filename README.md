@@ -15,10 +15,15 @@ at `/account/` (staging) and `portal.clickcabs.in` (production).
 | `js/cc-forms.js` | Every booking and enquiry form. Validates, writes the WhatsApp message, hands off to `cc-booking.js`. |
 | `js/cc-booking.js` | Saves each booking to Firestore (with an offline retry queue) and opens WhatsApp. WhatsApp always opens, even if the save fails. |
 | `js/cc-places.js` | Google Places address suggestions on pickup and drop fields. |
+| `js/cc-motion.js` | All motion: scroll progress bar, hide-on-scroll header, photo parallax, rotating hero word, sliding tab indicator, ride-picker preview, the scroll-driven WhatsApp chat, drag-to-scroll trip rail. Everything switches off under *reduce motion*. |
 | `images/icons.svg` | Icon sprite. Use `<svg class="i"><use href="images/icons.svg#phone"/></svg>`. |
+| `images/photo/` | The real photos the pages show (from Pexels; sources in `docs/photo-credits.md`). Two sizes each: `name.webp` and `name-sm.webp`. To change a picture, replace both files and keep the name. |
+| `images/art/` | SVG illustrations made by `tools/art.py`: the cars in the ride picker and tiles, plus spare scenes. |
 | `images/opt/` | WebP copies of the photos, resized for the web. The pages use these. The originals stay in `images/` for links that already point at them (social previews, portals). |
 | `partials/` | The shared header and footer. |
 | `tools/sync-partials.mjs` | Copies `partials/` into every page. |
+| `tools/art.py` | Rebuilds `images/art/` (`python3 tools/art.py`). |
+| `docs/design-notes.md` | What a cab-booking site needs and how this one does it. |
 
 ## Common edits
 
