@@ -1,5 +1,5 @@
 /* ============================================================
-   Click Cabs — every booking and enquiry form on the site (v2)
+   Every booking and enquiry form on the site
    ============================================================
 
    The previous build carried six hand-written copies of the same
@@ -8,7 +8,7 @@
 
      <form data-cc-form
            data-service="outstation"          // stored on the booking; max 20 chars
-           data-label="an OUTSTATION CAB"     // "Hi ClickCabs, I would like to book …"
+           data-label="an OUTSTATION CAB"     // "Hi <brand>, I would like to book …"
            data-intro="…"  data-outro="…"     // optional: override first / last line
            novalidate>
        <input name="pickup" required data-msg="Please enter your pickup city.">
@@ -29,7 +29,8 @@
 (function () {
   'use strict';
 
-  var WA_NUMBER = '919702290804';
+  var SITE = window.SITE || {};
+  var WA_NUMBER = String(SITE.whatsapp || '').replace(/\D/g, '');  /* empty: customer picks the chat */
 
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var icon = function (n) { return window.ccIcon ? window.ccIcon(n) : ''; };
@@ -154,7 +155,7 @@
   /* ---------- build the WhatsApp message ---------- */
   function buildMessage(form, data) {
     var ds = form.dataset;
-    var intro = ds.intro || ('Hi ClickCabs, I would like to book ' + (ds.label || 'a cab') + '.');
+    var intro = ds.intro || ('Hi ' + (SITE.brand || 'there') + ', I would like to book ' + (ds.label || 'a cab') + '.');
     var outro = ds.outro || 'Please confirm availability and fare.';
     return function (ref) {
       var L = [intro, ''];

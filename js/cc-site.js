@@ -1,5 +1,5 @@
 /* ============================================================
-   Click Cabs — site chrome shared by every page (v2)
+   Site chrome shared by every page
    ============================================================
 
    1. Header: shadow once the page scrolls.
@@ -89,18 +89,20 @@
 
   /* ================= 4. "Log in" becomes "Log out" =================
      Where the portals live:
-       production  https://portal.clickcabs.in/
+       production  SITE.portal (js/site-config.js)
        staging     /account/ on this same address (a Vercel rewrite)
      Links in the HTML point at production. On any other host they are
      pointed at /account/ below, so a preview copy behaves the same way.
 
      The portal's login pages set a small cookie, cc_auth, holding only the
-     user's initial. In production it is set for the whole of .clickcabs.in,
+     user's initial. In production it is set for the whole site domain,
      so this page can see it. No Firebase code runs here for any of it.
      "Log out" goes to the portal's logout page, which signs out where the
      login actually lives, clears the cookie, and brings the visitor back. */
-  var ON_PROD = /(^|\.)clickcabs\.in$/i.test(location.hostname);
-  var PROD_PORTAL = 'https://portal.clickcabs.in/';
+  var SITE = window.SITE || {};
+  var DOMAIN = String(SITE.domain || '').toLowerCase();
+  var ON_PROD = !!DOMAIN && (location.hostname === DOMAIN || location.hostname.slice(-DOMAIN.length - 1) === '.' + DOMAIN);
+  var PROD_PORTAL = SITE.portal || 'https://portal.example.com/';
   var PORTAL = ON_PROD ? PROD_PORTAL : '/account/';
   window.ccPortal = PORTAL;
 
@@ -201,9 +203,9 @@
     dock.innerHTML =
       '<button type="button" class="dock-tab" aria-expanded="false" aria-controls="ccWorkPanel">' +
         window.ccIcon('handshake') + '<span>Work with us</span></button>' +
-      '<div class="dock-panel" id="ccWorkPanel" role="region" aria-label="Work with Click Cabs">' +
+      '<div class="dock-panel" id="ccWorkPanel" role="region" aria-label="Work with us">' +
         '<button type="button" class="dock-x" aria-label="Close">' + window.ccIcon('x') + '</button>' +
-        '<h3>Drive with Click Cabs</h3>' +
+        '<h3>Drive with ' + (SITE.brand || 'us') + '</h3>' +
         '<p>Attach your cab to our fleet and take local, airport and outstation bookings.</p>' +
         '<a class="btn btn--navy btn--block" href="' + PORTAL + 'vendor-signup.html">Become a partner ' + window.ccIcon('arrow-right') + '</a>' +
         '<small>Already a partner? <a style="color:var(--navy);font-weight:700;text-decoration:underline" href="' + PORTAL + 'vendor-login.html">Log in</a></small>' +

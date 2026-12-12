@@ -1,5 +1,5 @@
 /* ============================================================
-   Click Cabs — address search for pickup and drop fields (v2)
+   Address search for pickup and drop fields
    ============================================================
    Moved here unchanged in behaviour from the inline copy that used to sit
    in six pages. Wires every input with data-role="pickup" or "drop".

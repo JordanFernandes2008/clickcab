@@ -1,5 +1,5 @@
 /* =====================================================================
-   Click Cabs — motion layer
+   Motion layer
    ---------------------------------------------------------------------
    Everything here is progressive: the site works and reads fully
    without it, and "reduce motion" switches the moving parts off.
@@ -31,7 +31,7 @@
     document.body.appendChild(bar);
     var head = $('.site-head'), actionbar = $('.actionbar');
     var lastY = window.scrollY, ticking = false;
-    var parallax = reduce ? [] : $$('[data-parallax]');
+    var parallax = (reduce || !finePointer || innerWidth < 900) ? [] : $$('[data-parallax]');
 
     function onScroll() {
       ticking = false;

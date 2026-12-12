@@ -1,5 +1,5 @@
 /* ============================================================
-   Click Cabs — booking recorder
+   Booking recorder
    ============================================================
 
    Records every booking to Firestore the moment the form is submitted,
@@ -27,10 +27,8 @@
    because WhatsApp opens in a new one, so it always gets the chance.
 ============================================================ */
 
-import { initializeApp }
-  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, collection, addDoc, serverTimestamp }
-  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+/* Brand and contact details live in js/site-config.js (window.SITE). */
+const SITE = window.SITE || {};
 
 /* ------------------------------------------------------------------
    Firebase web config. These values are public by design — they
@@ -54,7 +52,13 @@ const firebaseConfig = {
    booking write. See HOW-IT-WORKS.md for the exact order to do it in. */
 const CC_APPCHECK_SITE_KEY = "";
 
-const WA_NUMBER = "919702290804";
+/* Empty number: WhatsApp opens with the message ready and the customer picks
+   the chat. Set SITE.whatsapp (digits with country code) to send it to you. */
+const WA_NUMBER = String(SITE.whatsapp || "").replace(/\D/g, "");
+
+/* Saving to Firestore is off until SITE.saveBookings is true AND the Firebase
+   config above points at a project you own. WhatsApp works either way. */
+const SAVE = SITE.saveBookings === true;
 
 /* A booking submitted faster than this is almost certainly a script.
    Three seconds is under the time it takes a real person to fill even the
@@ -63,14 +67,29 @@ const MIN_FILL_MS = 3000;
 
 const QUEUE_KEY = "cc_pending_bookings";
 
-const app = initializeApp(firebaseConfig);
-const db  = getFirestore(app);
+/* Firebase is only downloaded when saving is switched on. */
+let fbPromise = null;
+function firebase() {
+  if (!SAVE) return Promise.resolve(null);
+  if (!fbPromise) {
+    fbPromise = Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js")
+    ]).then(function (m) {
+      const app = m[0].initializeApp(firebaseConfig);
+      initAppCheck(app);
+      return { db: m[1].getFirestore(app), collection: m[1].collection, addDoc: m[1].addDoc, serverTimestamp: m[1].serverTimestamp };
+    });
+  }
+  return fbPromise;
+}
 
 const loadedAt = Date.now();
 
 /* App Check is initialised lazily and defensively: if the key is missing or
    the module fails to load, booking must still work. */
-if (CC_APPCHECK_SITE_KEY) {
+function initAppCheck(app) {
+  if (!CC_APPCHECK_SITE_KEY) return;
   import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js")
     .then(function (m) {
       m.initializeAppCheck(app, {
@@ -103,7 +122,7 @@ function newRef() {
       out += REF_ALPHABET[Math.floor(Math.random() * REF_ALPHABET.length)];
     }
   }
-  return "CC-" + out;
+  return String(SITE.refPrefix || "BK") + "-" + out;
 }
 
 
@@ -147,15 +166,18 @@ function enqueue(doc) {
 
 function flushQueue() {
   const q = readQueue();
-  if (!q.length) return;
-  writeQueue([]);
-  q.forEach(function (doc) {
-    /* createdAt cannot survive JSON, so it is re-stamped on retry. The
-       document keeps its original reference, which is what ties it to the
-       WhatsApp conversation the customer already started. */
-    doc.createdAt = serverTimestamp();
-    addDoc(collection(db, "bookings"), doc).catch(function () { enqueue(doc); });
-  });
+  if (!q.length || !SAVE) return;
+  firebase().then(function (F) {
+    if (!F) return;
+    writeQueue([]);
+    q.forEach(function (doc) {
+      /* createdAt cannot survive JSON, so it is re-stamped on retry. The
+         document keeps its original reference, which is what ties it to the
+         WhatsApp conversation the customer already started. */
+      doc.createdAt = F.serverTimestamp();
+      F.addDoc(F.collection(F.db, "bookings"), doc).catch(function () { enqueue(doc); });
+    });
+  }).catch(function () { /* offline: try again on the next page load */ });
 }
 
 
@@ -196,7 +218,9 @@ function showRef(host, ref, saved, waUrl) {
 
   const tail = saved === false
     ? "We could not reach our system just now, so keep this number handy — your WhatsApp message has all the details and we will pick it up from there."
-    : "We have your request. Send the WhatsApp message to confirm, and quote this number if you call us.";
+    : SAVE
+      ? "We have your request. Send the WhatsApp message to confirm, and quote this number if you call us."
+      : "Send the WhatsApp message to confirm your booking, and quote this number if you call us.";
 
   el.classList.toggle("warn", saved === false);
   el.innerHTML =
@@ -225,7 +249,7 @@ function showRef(host, ref, saved, waUrl) {
  *    source  : 'outstation.html',       // which page it came from
  *    host    : someElementInsideTheForm,
  *    fields  : { name, phone, email, pickup, drop, date, ... },
- *    message : function (ref) { return 'Hi ClickCabs...'; }
+ *    message : function (ref) { return 'Hi ...'; }
  *  })
  *
  *  Returns the reference string. Never throws, never returns without
@@ -242,7 +266,7 @@ function send(opts) {
   let waUrl = "";
   try {
     const text = opts.message(ref);
-    waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
+    waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);  /* wa.me/?text= when no number is set */
     window.open(waUrl, "_blank");
     waOpened = true;
   } catch (e) {
@@ -268,8 +292,7 @@ function send(opts) {
     ref: ref,
     service: String(opts.service || "other").slice(0, 20),
     source: String(opts.source || location.pathname).slice(0, 60),
-    status: "new",
-    createdAt: serverTimestamp()
+    status: "new"
   };
   ["name","phone","email","pickup","drop","date","time",
    "passengers","vehicle","package","tour","message"].forEach(function (k) {
@@ -279,12 +302,22 @@ function send(opts) {
     }
   });
 
+  if (!SAVE) {
+    showRef(host, ref, true, waUrl);
+    return ref;
+  }
+
   const panel = showRef(host, ref, null, waUrl);
 
-  addDoc(collection(db, "bookings"), doc)
+  firebase()
+    .then(function (F) {
+      doc.createdAt = F.serverTimestamp();
+      return F.addDoc(F.collection(F.db, "bookings"), doc);
+    })
     .then(function () { if (panel) showRef(host, ref, true); })
     .catch(function (err) {
       console.warn("Booking not saved, queued for retry:", err && err.code);
+      delete doc.createdAt;
       enqueue(doc);
       if (panel) showRef(host, ref, false);
     });

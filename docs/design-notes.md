@@ -46,3 +46,25 @@ Blacklane, Savaari) all share, and why:
 Real photography is the main face of the site: the hero, every route, tour, airport and occasion card, the split sections and the CTA bands. The photos come from Pexels (see `photo-credits.md`). Hand-made SVG art is used only where a photo can't do the job: the car silhouettes in the ride picker and "Ways to ride" tiles, where every car must share one angle and scale and the wheels spin on hover.
 
 The best upgrade from here is a single day of real photography: Click Cabs' own cars, drivers in uniform, and a pickup at the airport kerb. Stock photos can't show the actual fleet.
+
+## v4 direction: "Mumbai night + kaali-peeli" (Dec 2026)
+
+The light, mostly white v3 was replaced after feedback that it looked plain.
+The research behind v4 is in the separate report ("Cab website design research").
+
+- **Colour:** night navy `#0b1020` base, taxi yellow `#ffc21a` used in large
+  blocks (always with dark `#14110a` text, never white), warm cream `#fbf4e6`
+  for cards instead of white. WhatsApp green buttons carry dark text.
+- **Photos behind everything:** each section sets a real photo as its
+  background (`.pbg` + `.pbg-media`), with a dark overlay (`.pbg--night`) or a
+  grey-scale photo multiplied into yellow (`.pbg--sun`). Overlays are at least
+  ~75% so text stays readable over bright patches of a photo. Automated
+  contrast checkers cannot measure text over photos, so check by eye when you
+  change a photo.
+- **Type:** Barlow Condensed (headings, uppercase) and Barlow (body), echoing
+  Indian road signs and taxi lettering.
+- **Booking form:** at most 8 fields, no email and no passenger count; the fare
+  comes back on WhatsApp with inclusions listed (hidden charges are the
+  category's biggest complaint).
+- **No invented proof:** no reviews, ratings, trip counts or offers until real
+  ones exist.
