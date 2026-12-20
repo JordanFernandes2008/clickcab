@@ -464,9 +464,8 @@ main > .section:first-child { padding-top: calc(var(--head-h) + clamp(3rem, 2rem
 .rot > span.on, .rot:not(:has(span)) { color: var(--sun); }
 
 /* marquee: a yellow band with checker edges */
-.marquee { position: relative; overflow: hidden; background: var(--sun); color: var(--ink); padding-block: 1.3rem; border-block: 12px solid transparent; border-image: repeating-conic-gradient(var(--ink) 0 25%, var(--sun) 0 50%) 0 0 / 12px 12px fill; border-image-slice: 12; border-image-width: 12px; border-image-repeat: round; }
-.marquee { border: 0; box-shadow: inset 0 12px 0 -0px transparent; }
-.marquee::before, .marquee::after { content: ""; position: absolute; left: 0; right: 0; height: 12px; background: repeating-conic-gradient(var(--ink) 0 25%, var(--sun) 0 50%) 0 0 / 12px 12px; }
+.marquee { position: relative; overflow: hidden; background: var(--sun); color: var(--ink); padding-block: 1.3rem; }
+.marquee::before, .marquee::after { content: ""; position: absolute; left: 0; right: 0; height: 12px; z-index: 1; background: repeating-conic-gradient(var(--ink) 0 25%, var(--sun) 0 50%) 0 0 / 12px 12px; }
 .marquee::before { top: 0; } .marquee::after { bottom: 0; }
 .marquee-track { display: flex; gap: 2.4rem; width: max-content; animation: marquee 44s linear infinite; padding-block: .5rem; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
